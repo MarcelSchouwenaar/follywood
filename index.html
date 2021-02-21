@@ -1,117 +1,214 @@
 <!DOCTYPE html>
 <html>
-  <head>
-    <title>Dingen om te kijken</title>
-    <link
-      href="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css' rel='stylesheet"
-    />
-    <style type="text/css">
-      body,
-      html {
-        width: 100vw;
-        height: 100vh;
-        padding: 0;
-        margin: 0;
-      }
-      * {
-        box-sizing: border-box;
-      }
-      #map {
-        width: 80vw;
-        height: 100vh;
-      }
-      .marker {
-        background-size: cover;
-        width: 50px;
-        height: 50px;
-        border-radius: 50%;
-        cursor: pointer;
-        font-size: 32px;
-        text-align: center;
-      }
-      .marker_active {
-        background-color: white;
-        box-shadow: 0 0 10px white;
-      }
-    </style>
-    <script src="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js"></script>
-    <script type="text/javascript" src="togeojson.js"></script>
-    <script type="text/javascript">
-      mapboxgl.accessToken =
-        "pk.eyJ1IjoibWFyY2Vsc2NoIiwiYSI6ImNra3NzZGRrMzE5aDAybnMxNTV2OGpzdWwifQ.qJ5pcU95AMQ9DWddfnNPIg";
+<head>
+	<title>Dingen om te kijken</title>
+	<link href='https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css' rel='stylesheet' />
+	<style type="text/css">
+		body, html{
+			width: 100vw;
+			height: 100vh;
+			padding: 0;
+			margin: 0;
+			font-family: sans-serif;
+			font-size: 16px;
+			font-weight: lighter;
+		}
+		*{
+			box-sizing: border-box;
+		}
+		#map{
+			position: fixed;
+			top: 0;
+			left: 0;
+			width: 50vw;
+			height: 100vh;
+		}
+		.marker {
+			background-size: cover;
+			width: 40px;
+			height: 40px;
+			border-radius: 50%;
+			cursor: pointer;
+			font-size: 20px;
+			text-align: center;
 
-      fetch(
-        "https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4"
-      )
-        .then(response => response.text())
-        .then(kml => {
-          return toGeoJSON.kml(
-            new DOMParser().parseFromString(kml, "text/xml")
-          );
-        })
-        .then(processLocations)
-        .then(drawMap)
-        .catch(showError);
+		}
+		.marker_active{
+			background-color: #FF000066;
+		}
 
-      function showError(e) {
-        console.log(e);
-      }
+		#info{
+			position: fixed;
+			right: 0;
+			bottom: 0;
+			height: 100vh;
+			width: 50vw;
+			transition: all .25s;
+			background-color: white;
+			padding: 5vw;
+			overflow: scroll;
+		}
+		#info > img{
+			width: 100%;
+			height: auto;
+		}
+		#info .description img{
+			display: none;
+		}
+		.tag{
+			display: inline-block;
+			line-height: 44px;
+			padding: 0 1em;
+			height: 44px;
+			border-radius: 22px;
+			margin-right: 1em;
+			background-color: #eee;
+		}
 
-      async function processLocations(locations) {
-        let _locations = {
-          type: "geojson",
-          data: locations
-        };
+		@media only screen and (max-width: 768px) {
+		/* For mobile phones: */
+			#info{
+				height: 50vh;
+				width: 100vw;
+			}
+			#map{
+				height: 50vh;
+				width: 100vw;
+			}
+		
 
-        _locations.data.features.forEach(function(_location) {});
 
-        return _locations;
-      }
+		}
+		
 
-      function drawMap(locations) {
-        let map = new mapboxgl.Map({
-          container: "map",
-          style: "mapbox://styles/mapbox/light-v10",
-          center: [5.240625, 52.030845],
-          zoom: 7
-        });
+	</style>
+	<script src='https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js'></script>
+	<script type="text/javascript" src="js/togeojson.js"></script>
+	<script type="text/javascript" src="js/hashtag.js"></script>
+	<script type="text/javascript">
 
-        map.on("load", function() {
-          locations.data.features.forEach(function(marker) {
-            // create a HTML element for each feature
-            
-            let el = document.createElement("div");
-            el.className = "marker";
-            el.innerHTML = "📍";
+		mapboxgl.accessToken = 'pk.eyJ1IjoibWFyY2Vsc2NoIiwiYSI6ImNra3NzZGRrMzE5aDAybnMxNTV2OGpzdWwifQ.qJ5pcU95AMQ9DWddfnNPIg';
 
-            el.addEventListener("click", function() {
-              map.flyTo({
-                center: [
-                  marker.geometry.coordinates[0],
-                  marker.geometry.coordinates[1]
-                ],
-                zoom: 9
-              });
+		fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
+			.then(response => response.text())
+			.then(kml => {
+				return toGeoJSON.kml((new DOMParser()).parseFromString(kml, 'text/xml'));
+			})
+			.then(processLocations)
+			.then(drawMap)
+			.catch(showError);
 
-              // let activeMarkers = document.getElementsByClassName(
-              //   "marker_active"
-              // );
-              // activeMarkers.forEach.call.classList.remove("marker_active");
+		function showError(e){
+			console.log(e);
+		}
 
-              this.classList.add("marker_active");
-            });
+		async function processLocations(locations){
+		
+			let _locations = {
+				type: "geojson",
+				data: locations
+			}
 
-            // make a marker for each feature and add to the map
-            new mapboxgl.Marker(el)
-              .setLngLat(marker.geometry.coordinates)
-              .addTo(map);
-          });
-        });
-      }
-    </script>
-  </head>
-  <body>
-    <div id="map"></div>
-    <pre id="rawData"></pre>
-  </body>
+			_locations.data.features.forEach(function(_location) {
+
+				if(!_location.properties.description){
+					_location.properties.description = "[geen beschrijving]";
+					_location.properties.tags = [];
+					_location.properties.authors = [];
+				}
+				
+				if(_location.properties.description != ""){
+					_location.properties.tags 			= getHashTags(_location.properties.description);
+					_location.properties.authors 		= getAuthors(_location.properties.description);
+					_location.properties.description 	= removeHashTags(_location.properties.description);
+					_location.properties.description 	= removeAuthors(_location.properties.description);
+				} else {
+					_location.properties.tags = [];
+					_location.properties.authors = [];
+				}
+
+				if(!_location.properties.gx_media_links) _location.properties.gx_media_links = "./img/placeholder.svg";
+
+
+			})
+
+			return _locations;
+
+		}
+
+		function drawMap(locations){
+
+		
+			let map = new mapboxgl.Map({
+				container: 'map',
+				style: 'mapbox://styles/mapbox/light-v10',
+				center: [5.240625, 52.030845],
+				zoom: 7
+			});	
+
+			map.on("load", function(){
+
+				locations.data.features.forEach(function(marker) {
+
+					// create a HTML element for each feature
+					var el = document.createElement('div');
+					el.className = 'marker';
+					el.innerHTML = "📍";
+					
+					el.addEventListener("click",function(){
+						
+						const newZoom = 8;
+
+						map.flyTo({
+							center: [ marker.geometry.coordinates[0], marker.geometry.coordinates[1] ],
+							zoom: newZoom
+						});
+						
+						document.querySelectorAll('.marker_active').forEach(el => el.classList.remove('marker_active'))
+
+						const infowindow = document.getElementById("info");
+
+						if(marker.properties.description.indexOf("img") >= 0){
+							console.log(marker.properties.description);
+						}
+
+						infowindow.innerHTML = `
+							<h1>${ marker.properties.name }</h1>
+							<img src='${ marker.properties.gx_media_links }' />
+							<p class="description">
+								${ marker.properties.description} 
+								<br> — ${marker.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}
+							</p>
+							${marker.properties.tags.map(tag => `<span class='tag'>${tag}</span>`).join("")}
+						`
+
+						this.classList.add("marker_active");
+
+
+						
+					})
+
+					// make a marker for each feature and add to the map
+					new mapboxgl.Marker(el)
+						.setLngLat(marker.geometry.coordinates)
+						.addTo(map);
+					});
+
+
+				})
+		
+ 
+
+		}
+
+
+	</script>
+</head>
+<body>
+	<div id='map'></div>
+	<div id='info'>
+		<img src="img/logo.png" />
+	</div>
+	
+</body>
 </html>
