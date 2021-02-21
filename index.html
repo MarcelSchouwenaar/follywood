@@ -1,83 +1,117 @@
 <!DOCTYPE html>
 <html>
-<head>
-	<title>Dingen om te kijken</title>
-	<link href="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css' rel='stylesheet" />
-	<style type="text/css">
-		body, html{
-			width: 100vw;
-			height: 100vh;
-			padding: 0;
-			margin: 0;
-		}
-		*{
-			box-sizing: border-box;
-		}
-		#map{
-			width: 100vw;
-			height: 100vh;
-		}
+  <head>
+    <title>Dingen om te kijken</title>
+    <link
+      href="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css' rel='stylesheet"
+    />
+    <style type="text/css">
+      body,
+      html {
+        width: 100vw;
+        height: 100vh;
+        padding: 0;
+        margin: 0;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      #map {
+        width: 80vw;
+        height: 100vh;
+      }
+      .marker {
+        background-size: cover;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 32px;
+        text-align: center;
+      }
+      .marker_active {
+        background-color: white;
+        box-shadow: 0 0 10px white;
+      }
+    </style>
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js"></script>
+    <script type="text/javascript" src="togeojson.js"></script>
+    <script type="text/javascript">
+      mapboxgl.accessToken =
+        "pk.eyJ1IjoibWFyY2Vsc2NoIiwiYSI6ImNra3NzZGRrMzE5aDAybnMxNTV2OGpzdWwifQ.qJ5pcU95AMQ9DWddfnNPIg";
 
-	</style>
-	<script src="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js"></script>
-	<script type="text/javascript" src="togeojson.js"></script>
-	<script type="text/javascript">
+      fetch(
+        "https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4"
+      )
+        .then(response => response.text())
+        .then(kml => {
+          return toGeoJSON.kml(
+            new DOMParser().parseFromString(kml, "text/xml")
+          );
+        })
+        .then(processLocations)
+        .then(drawMap)
+        .catch(showError);
 
-		mapboxgl.accessToken = 'pk.eyJ1IjoibWFyY2Vsc2NoIiwiYSI6ImNra3NzZGRrMzE5aDAybnMxNTV2OGpzdWwifQ.qJ5pcU95AMQ9DWddfnNPIg';
+      function showError(e) {
+        console.log(e);
+      }
 
-		fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
-			.then(response => response.text())
-			.then(kml => {
-				return toGeoJSON.kml((new DOMParser()).parseFromString(kml, 'text/xml'));
-			})
-			.then(drawMap);
+      async function processLocations(locations) {
+        let _locations = {
+          type: "geojson",
+          data: locations
+        };
 
-		function drawMap(locations){
+        _locations.data.features.forEach(function(_location) {});
 
-			const places = {
-				type: "geojson",
-				data: locations
-			}
+        return _locations;
+      }
 
-			let map = new mapboxgl.Map({
-				container: 'map',
-				style: 'mapbox://styles/mapbox/streets-v11',
-				center: [5.240625, 52.030845],
-				zoom: 7
-			});	
+      function drawMap(locations) {
+        let map = new mapboxgl.Map({
+          container: "map",
+          style: "mapbox://styles/mapbox/light-v10",
+          center: [5.240625, 52.030845],
+          zoom: 7
+        });
 
-			map.on("load", function(){
-				// console.log(locations, places);
-				map.addSource('places',places);
-				map.addLayer({
-					'id': 'places',
-					'type': 'symbol',
-					'source': 'places',
-					'layout': {
-						'icon-image': '{marker-symbol}',
-						'icon-allow-overlap': true,
-						'text-field': ['get', 'name'],
-						'text-font': [
-							'Open Sans Semibold',
-							'Arial Unicode MS Bold'
-						],
-						'text-offset': [0, 1.25],
-						'text-anchor': 'top'
-					}
-				});	
-					
-			})
-		
- 
+        map.on("load", function() {
+          locations.data.features.forEach(function(marker) {
+            // create a HTML element for each feature
+            
+            let el = document.createElement("div");
+            el.className = "marker";
+            el.innerHTML = "📍";
 
-		}
+            el.addEventListener("click", function() {
+              map.flyTo({
+                center: [
+                  marker.geometry.coordinates[0],
+                  marker.geometry.coordinates[1]
+                ],
+                zoom: 9
+              });
 
+              // let activeMarkers = document.getElementsByClassName(
+              //   "marker_active"
+              // );
+              // activeMarkers.forEach.call.classList.remove("marker_active");
 
-	</script>
-</head>
-<body>
-	<div id="map"></div>
-	<pre id="rawData"></pre>
-	
-</body>
+              this.classList.add("marker_active");
+            });
+
+            // make a marker for each feature and add to the map
+            new mapboxgl.Marker(el)
+              .setLngLat(marker.geometry.coordinates)
+              .addTo(map);
+          });
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <div id="map"></div>
+    <pre id="rawData"></pre>
+  </body>
 </html>
