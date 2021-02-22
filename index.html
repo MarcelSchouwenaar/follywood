@@ -70,7 +70,7 @@
 			padding: 0 1em;
 			height: 44px;
 			border-radius: 22px;
-			margin-right: 1em;
+			margin: 0 1em 1em 0;
 			background-color: #eee;
 		}
 
@@ -101,7 +101,7 @@
 	<script type="text/javascript">
 
 		mapboxgl.accessToken = 'pk.eyJ1IjoibWFyY2Vsc2NoIiwiYSI6ImNra3NzZGRrMzE5aDAybnMxNTV2OGpzdWwifQ.qJ5pcU95AMQ9DWddfnNPIg';
-    let allTags = new Seti();
+    let allTags = new Set();
 
 		fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
 			.then(response => response.text())
@@ -151,8 +151,10 @@
 			})
 			
       const infowindow = document.getElementById("info");
-      infowindow.innerHTML = `${allTaghs.forEach(tag => `<span class='tag'>${tag}</span>`).join("")}`;
-
+      const oldInfo = infowindow.innerHTML;
+      const allTagsArr = Array.from(allTags);
+    
+      infowindow.innerHTML = 	`${ oldInfo } <br> ${allTagsArr.map(tag => `<span class='tag'>${tag}</span>`).join("")}`;
 
 			return _locations;
 
