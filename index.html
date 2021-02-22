@@ -1,262 +1,266 @@
 <!DOCTYPE html>
 <html>
-<head>
-	<title>Dingen om te kijken</title>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css" integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w==" crossorigin="anonymous" />
-	<link href="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css" rel="stylesheet" />
-	<style type="text/css">
-		
-    body, html{
-			width: 100vw;
-			height: 100vh;
-			padding: 0;
-			margin: 0;
-			font-family: sans-serif;
-			font-size: 16px;
-      line-height: 1.3em;
-			font-weight: lighter;
-		}
-		*{
-			box-sizing: border-box;
-		}
-    h1, h2, h3{
-      font-weight: lighter;
-    }
-    
-    
-		#map{
-			position: fixed;
-			top: 0;
-			left: 0;
-			width: 50vw;
-			height: 100vh;
-		}
-		.marker {
-			background-size: cover;
-			width: 40px;
-			height: 40px;
-			cursor: pointer;
-			font-size: 32px;
-			text-align: center;
-
-		}
-		.marker_active{
-			position: relative;
-		}
-    .marker_active:before{
-      content: " ";
-      position: absolute;
-      left: 0;
-      bottom: 12px;
-      width: 40px;
-      height: 10px;
-      background-color: #000;
-    	border-radius: 50%;
-      opacity: .5;
-      filter: blur(4px);
-    }
-    
-
-		#info{
-			position: fixed;
-			right: 0;
-			bottom: 0;
-			height: 100vh;
-			width: 50vw;
-			transition: all .25s;
-			background-color: white;
-			padding: 5vw;
-			overflow: scroll;
-		}
-		#info > img{
-			width: 100%;
-			height: auto;
-		}
-		#info .description img{
-			display: none;
-		}
-		.tag{
-			display: inline-block;
-			line-height: 44px;
-			padding: 0 1em;
-			height: 44px;
-			border-radius: 22px;
-			margin: 0 1em 1em 0;
-			background-color: #eee;
-		}
-
-		@media only screen and (max-width: 768px) {
-		/* For mobile phones: */
-      body{
-        font-size: 12px;
+  <head>
+    <title>Dingen om te kijken</title>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+      integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w=="
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css"
+      rel="stylesheet"
+    />
+    <style type="text/css">
+      body,
+      html {
+        width: 100vw;
+        height: 100vh;
+        padding: 0;
+        margin: 0;
+        font-family: sans-serif;
+        font-size: 16px;
+        line-height: 1.3em;
+        font-weight: lighter;
       }
-			#info{
-				height: 50vh;
-				width: 100vw;
-        padding: 1em;
-			}
-			#map{
-				height: 50vh;
-				width: 100vw;
-			}
-		
+      * {
+        box-sizing: border-box;
+      }
+      h1,
+      h2,
+      h3 {
+        font-weight: lighter;
+      }
 
+      #map {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 50vw;
+        height: 100vh;
+      }
+      .marker {
+        background-size: cover;
+        width: 40px;
+        height: 40px;
+        cursor: pointer;
+        font-size: 32px;
+        text-align: center;
+      }
+      .marker_active {
+        position: relative;
+      }
+      .marker_active:before {
+        content: " ";
+        position: absolute;
+        left: 0;
+        bottom: 12px;
+        width: 40px;
+        height: 10px;
+        background-color: #000;
+        border-radius: 50%;
+        opacity: 0.5;
+        filter: blur(4px);
+      }
 
-		}
-		
-
-	</style>
-	<script src="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js"></script>
-	<script type="text/javascript" src="js/togeojson.js"></script>
-	<script type="text/javascript" src="js/hashtag.js"></script>
-	<script type="text/javascript">
-
-		mapboxgl.accessToken = 'pk.eyJ1IjoibWFyY2Vsc2NoIiwiYSI6ImNra3NzZGRrMzE5aDAybnMxNTV2OGpzdWwifQ.qJ5pcU95AMQ9DWddfnNPIg';
-    let allTags = new Set();
-
-		fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
-			.then(response => response.text())
-			.then(kml => {
-				return toGeoJSON.kml((new DOMParser()).parseFromString(kml, 'text/xml'));
-			})
-			.then(processLocations)
-			.then(drawMap)
-			.catch(showError);
-
-		function showError(e){
-			console.log(e);
-		}
-
-		async function processLocations(locations){
-		
-			let _locations = {
-				type: "geojson",
-				data: locations
-			}
+      #info {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        height: 100vh;
+        width: 50vw;
+        transition: all 0.25s;
+        background-color: white;
+        padding: 5vw;
+        overflow: scroll;
+      }
+      #info > img {
+        width: 100%;
+        height: auto;
+      }
+      #info .description img {
+        display: none;
+      }
       
-
-			_locations.data.features.forEach(function(_location) {
-
-				if(!_location.properties.description){
-					_location.properties.description = "[geen beschrijving]";
-					_location.properties.tags = [];
-					_location.properties.authors = [];
-				}
-				
-				if(_location.properties.description != ""){
-					_location.properties.tags 			  = getHashTags(_location.properties.description);
-					_location.properties.authors 		  = getAuthors(_location.properties.description);
-					_location.properties.description 	= removeHashTags(_location.properties.description);
-					_location.properties.description 	= removeAuthors(_location.properties.description);
-          
-          _location.properties.tags.forEach(allTags.add, allTags);
-				
-        } else {
-					_location.properties.tags = [];
-					_location.properties.authors = [];
-				}
-
-				if(!_location.properties.gx_media_links) _location.properties.gx_media_links = "./img/placeholder.svg";
-
-
-			})
-			
-      const infowindow = document.getElementById("info");
-      const oldInfo = infowindow.innerHTML;
-      const allTagsArr = Array.from(allTags);
+      #filter{
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 50vw;
+      }
       
-    
-      infowindow.innerHTML = 	`${ oldInfo } <br> ${allTagsArr.map(
-        tag => {
-          var tag = document.createElement('span');
-          tag.className = 'tag';
-          
-          return `<span class="tag">${tag}</span>`
-        })
-        .join("")
-        
-    }`;
       
+      
+      .tag {
+        display: inline-block;
+        line-height: 44px;
+        padding: 0 1em;
+        height: 44px;
+        border-radius: 22px;
+        margin: 0 1em 1em 0;
+        background-color: #eee;
+      }
 
-			return _locations;
+      @media only screen and (max-width: 768px) {
+        /* For mobile phones: */
+        body {
+          font-size: 12px;
+        }
+        #info {
+          height: 50vh;
+          width: 100vw;
+          padding: 1em;
+        }
+        #map {
+          height: 50vh;
+          width: 100vw;
+        }
+        #filter{
+          position: absolute;
+          left: 0;
+          top: 0;
+          width: 100vw;
+        }
+      }
+    </style>
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js"></script>
+    <script type="text/javascript" src="js/togeojson.js"></script>
+    <script type="text/javascript" src="js/hashtag.js"></script>
+    <script type="text/javascript" src="js/filter.js"></script>
 
-		}
+    <script type="text/javascript">
 
-		function drawMap(locations){
+      mapboxgl.accessToken = 'pk.eyJ1IjoibWFyY2Vsc2NoIiwiYSI6ImNra3NzZGRrMzE5aDAybnMxNTV2OGpzdWwifQ.qJ5pcU95AMQ9DWddfnNPIg';
 
-		
-			let map = new mapboxgl.Map({
-				container: 'map',
-				style: 'mapbox://styles/mapbox/light-v10',
-				center: [5.240625, 52.030845],
-				zoom: 7
-			});	
+      fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
+      	.then(response => response.text())
+      	.then(kml => {
+      		return toGeoJSON.kml((new DOMParser()).parseFromString(kml, 'text/xml'));
+      	})
+      	.then(processLocations)
+        .then(createTagList)
+      	.then(drawMap)
+      	.catch(showError);
 
-			map.on("load", function(){
+      function showError(e){
+      	console.log(e);
+      }
 
-				locations.data.features.forEach(function(marker) {
+      async function processLocations(locations){
 
-					// create a HTML element for each feature
-					var el = document.createElement('div');
-					el.className = 'marker';
-					el.innerHTML = "📍";
-					
-					el.addEventListener("click",function(){
-						
-						const newZoom = 8;
-
-						map.flyTo({
-							center: [ marker.geometry.coordinates[0], marker.geometry.coordinates[1] ],
-							zoom: newZoom
-						});
-						
-						document.querySelectorAll('.marker_active').forEach(el => el.classList.remove('marker_active'))
-
-						const infowindow = document.getElementById("info");
-
-						if(marker.properties.description.indexOf("img") >= 0){
-							console.log(marker.properties.description);
-						}
-
-						infowindow.innerHTML = `
-							<h1>${ marker.properties.name }</h1>
-							<img src='${ marker.properties.gx_media_links }' />
-							<p class="description">
-								${ marker.properties.description} 
-								<br> — ${marker.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}
-							</p>
-							${marker.properties.tags.map(tag => `<span class='tag'>${tag}</span>`).join("")}
-						`
-
-						this.classList.add("marker_active");
-
-
-						
-					})
-
-					// make a marker for each feature and add to the map
-					new mapboxgl.Marker(el)
-						.setLngLat(marker.geometry.coordinates)
-						.addTo(map);
-					});
-
-
-				})
-		
- 
-
-		}
+      	let _locations = {
+      		type: "geojson",
+      		data: locations
+      	}
 
 
-	</script>
-</head>
-<body>
-	<div id="map"></div>
-	<div id="info">
-		<img src="img/logo.png" />
-	</div>
-	
-</body>
+      	_locations.data.features.forEach(function(_location) {
+
+      		if(!_location.properties.description){
+      			_location.properties.description = "[geen beschrijving]";
+      			_location.properties.tags = [];
+      			_location.properties.authors = [];
+      		}
+
+      		if(_location.properties.description != ""){
+      			_location.properties.tags 			  = getHashTags(_location.properties.description);
+      			_location.properties.authors 		  = getAuthors(_location.properties.description);
+      			_location.properties.description 	= removeHashTags(_location.properties.description);
+      			_location.properties.description 	= removeAuthors(_location.properties.description);
+
+            } else {
+      			_location.properties.tags = [];
+      			_location.properties.authors = [];
+      		}
+
+      		if(!_location.properties.gx_media_links) _location.properties.gx_media_links = "./img/placeholder.svg";
+
+
+      	})
+
+      	return _locations;
+
+      }
+
+      function drawMap(locations){
+
+
+      	let map = new mapboxgl.Map({
+      		container: 'map',
+      		style: 'mapbox://styles/mapbox/light-v10',
+      		center: [5.240625, 52.030845],
+      		zoom: 7
+      	});
+
+      	map.on("load", function(){
+
+      		locations.data.features.forEach(function(marker) {
+
+      			// create a HTML element for each feature
+      			var el = document.createElement('div');
+      			el.className = 'marker';
+      			el.innerHTML = "📍";
+
+      			el.addEventListener("click",function(){
+
+      				const newZoom = 8;
+
+      				map.flyTo({
+      					center: [ marker.geometry.coordinates[0], marker.geometry.coordinates[1] ],
+      					zoom: newZoom
+      				});
+
+      				document.querySelectorAll('.marker_active').forEach(el => el.classList.remove('marker_active'))
+
+      				const infowindow = document.getElementById("info");
+
+      				if(marker.properties.description.indexOf("img") >= 0){
+      					console.log(marker.properties.description);
+      				}
+
+      				infowindow.innerHTML = `
+      					<h1>${ marker.properties.name }</h1>
+      					<img src='${ marker.properties.gx_media_links }' />
+      					<p class="description">
+      						${ marker.properties.description}
+      						<br> — ${marker.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}
+      					</p>
+      					${marker.properties.tags.map(tag => `<span class='tag'>${tag}</span>`).join("")}
+      				`
+
+      				this.classList.add("marker_active");
+
+
+
+      			})
+
+      			// make a marker for each feature and add to the map
+      			new mapboxgl.Marker(el)
+      				.setLngLat(marker.geometry.coordinates)
+      				.addTo(map);
+      			});
+
+
+      		})
+
+
+
+      }
+    </script>
+  </head>
+  <body>
+    <div id="map"></div>
+    <div id="info">
+      <img src="img/logo.png" />
+    </div>
+    <div id="filter">
+      This is a filter
+    </div>
+  </body>
 </html>
