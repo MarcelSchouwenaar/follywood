@@ -1,33 +1,36 @@
-const filterEl = document.getElementById("filter");
-
+function findCommonTags(arr1, arr2) { 
+    return arr1.some(item => arr2.includes(item)) 
+} 
 
 function filterMarkers() {
-    let selectedTags = filterEl.querySelectorAll("input:checked");
-    let currentFilter = [];
+  const filterEl = document.getElementById("filter");
+
+  let selectedTags = filterEl.querySelectorAll("input:checked");
+  let currentFilter = [];
+
+  selectedTags.forEach(tagEl => {
+    currentFilter.push(tagEl.value);
+  });
+
+  let allMarkers = document.querySelectorAll(".marker");
+
+  allMarkers.forEach(marker => {
     
-    selectedTags.forEach(tagEl => { currentFilter.push(tagEl.value) });
-  
-    let allMarkers = document.querySelectorAll(".marker");
+    // marker.style.visibility = "hidden";
     
-    allMarkers.forEach(marker => {
-      marker.style.display = "none";
-      const tags = marker.dataset.tags;
-      if(tags != ""){
+    const tags = marker.dataset.tags;
         
-      }
+    console.log(tags, currentFilter);
+    // if(findCommonTags(tags, currentFilter)) marker.style.visibility = "visible";
+
       
-    })
-
-
-       
-    
-  }
+  });
+}
 
 async function createTagList(locations) {
   //first we get all Tags
   let allTags = new Set();
-
-
+  const filterEl = document.getElementById("filter");
 
   locations.data.features.forEach(function(_location) {
     _location.properties.tags.forEach(allTags.add, allTags);
@@ -56,9 +59,7 @@ async function createTagList(locations) {
     tagLbl.appendChild(tagSpan);
 
     filterEl.appendChild(tagLbl);
- 
   });
-
 
   return locations;
 }
