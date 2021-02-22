@@ -75,6 +75,8 @@ h3 {
   width: 50vw;
   padding: 1em;
 }
+
+
 .button{
   display: inline-block;
   line-height: 44px;
@@ -101,10 +103,12 @@ h3 {
   opacity: .8;
   transition: all .25s;
 }
-.tag:hover{
+#filter .tag:hover{
   transform: translateY(-4px);
 }
-
+#info .tag{
+  border: 1px solid #ccc;
+}
 
 .tagLbl input[type=checkbox]{
   display: none;
