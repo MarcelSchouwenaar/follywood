@@ -1,7 +1,7 @@
-let allTags = new Set();
-let currentFilter = [];
-
 function filterMarkers(){
+  
+  
+  
   
 }
 
@@ -9,9 +9,11 @@ function filterMarkers(){
 async function createTagList(locations){
   
   //first we get all Tags 
+  let allTags = new Set();
+
 
   
-   locations.data.features.forEach(function(_location) {
+  locations.data.features.forEach(function(_location) {
      
        _location.properties.tags.forEach(allTags.add, allTags);
       
@@ -19,24 +21,31 @@ async function createTagList(locations){
   
   const filterEl = document.getElementById("filter");
 
-
   allTags.forEach((tag, key, allTags) => {
     
     let tagEl = document.createElement("input");
+    let tagLbl = document.createElement("label");
+    let tagSpan = document.createElement("span");
     
     tagEl.type = "checkbox";
     tagEl.name = tag;
     tagEl.value = tag;
-    tagEl.className = "tag";
     tagEl.innerHTML = tag;
     tagEl.checked = true;
     
+    tagLbl.for = tag;
+    tagLbl.className = "tagLbl";
     
-    tagEl.addEventListener("click",e => {
-      
-    })
+    tagSpan.className = "tag";
+    tagSpan.innerHTML = tag;
     
-    filterEl.appendChild(tagEl);
+    tagEl.addEventListener("click",filterMarkers);
+  
+    tagLbl.appendChild(tagEl);
+    tagLbl.appendChild(tagSpan);
+    
+    filterEl.appendChild(tagLbl);
+
   
   })
   
