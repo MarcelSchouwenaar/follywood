@@ -83,11 +83,18 @@ h3 {
   height: 44px;
   border-radius: 22px;
   margin: 0 1em 1em 0;
-  background-color: #eee;
+  background-color: white;
+  color: #ccc;
+  opacity: .8;
 }
 
 .tagLbl input[type=checkbox]{
   display: none;
+}
+.tagLbl input:checked ~ .tag {
+  background-color: #333;
+  color: white;
+  opacity: 1;
 }
 
 
