@@ -38,7 +38,13 @@ async function createTagList(locations) {
 
   function filterMarkers() {
     let selectedTags = filterEl.querySelectorAll("input:checked");
-    selectedTags()
+    let currentFilter = [];
+    
+    selectedTags.forEach(tagEl => {
+      currentFilter.push(tagEl.value);
+    })
+    
+    
     
   }
 

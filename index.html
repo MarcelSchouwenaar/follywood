@@ -58,11 +58,16 @@
       		locations.data.features.forEach(function(marker) {
 
       			// create a HTML element for each feature
-      			var el = document.createElement('div');
-      			el.className = 'marker';
-      			el.innerHTML = "📍";
+      			var markerEl = document.createElement('div');
+      			markerEl.className = 'marker';
+      			markerEl.innerHTML = "📍";
+            markerEl.dataset.tags = marker.properties.tags.join(" ");
+            markerEl.dataset.authors = marker.properties.authors.join(" ");
+            console.log(marker.properties.tags.join(" "), marker.properties.authors.join(" "));
 
-      			el.addEventListener("click",function(){
+            
+
+      			markerEl.addEventListener("click",function(){
 
       				const newZoom = 8;
 
@@ -96,7 +101,7 @@
       			})
 
       			// make a marker for each feature and add to the map
-      			new mapboxgl.Marker(el)
+      			new mapboxgl.Marker(markerEl)
       				.setLngLat(marker.geometry.coordinates)
       				.addTo(map);
       			});
