@@ -93,6 +93,7 @@
         left: 0;
         top: 0;
         width: 50vw;
+        padding: 1em;
       }
       
       
@@ -133,6 +134,7 @@
     <script type="text/javascript" src="js/togeojson.js"></script>
     <script type="text/javascript" src="js/hashtag.js"></script>
     <script type="text/javascript" src="js/filter.js"></script>
+    <script type="text/javascript" src="js/processLocations.js"></script>
 
     <script type="text/javascript">
 
@@ -152,43 +154,8 @@
       	console.log(e);
       }
 
-      async function processLocations(locations){
 
-      	let _locations = {
-      		type: "geojson",
-      		data: locations
-      	}
-
-
-      	_locations.data.features.forEach(function(_location) {
-
-      		if(!_location.properties.description){
-      			_location.properties.description = "[geen beschrijving]";
-      			_location.properties.tags = [];
-      			_location.properties.authors = [];
-      		}
-
-      		if(_location.properties.description != ""){
-      			_location.properties.tags 			  = getHashTags(_location.properties.description);
-      			_location.properties.authors 		  = getAuthors(_location.properties.description);
-      			_location.properties.description 	= removeHashTags(_location.properties.description);
-      			_location.properties.description 	= removeAuthors(_location.properties.description);
-
-            } else {
-      			_location.properties.tags = [];
-      			_location.properties.authors = [];
-      		}
-
-      		if(!_location.properties.gx_media_links) _location.properties.gx_media_links = "./img/placeholder.svg";
-
-
-      	})
-
-      	return _locations;
-
-      }
-
-      function drawMap(locations){
+      async function drawMap(locations){
 
 
       	let map = new mapboxgl.Map({
@@ -260,7 +227,6 @@
       <img src="img/logo.png" />
     </div>
     <div id="filter">
-      This is a filter
     </div>
   </body>
 </html>
