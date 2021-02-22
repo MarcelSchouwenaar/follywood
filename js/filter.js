@@ -59,12 +59,14 @@ async function createTagList(locations) {
   
   const selectAll = document.getElementById("selectAll");
   selectAll.addEventListener("click",e => {
-      filterEl.querySelectorAll("input").forEach(el => el.);
-
+      filterEl.querySelectorAll("input[type=checkbox]").forEach(el => el.checked = true);
+      filterMarkers();
   })
   const deSelectAll = document.getElementById("deSelectAll");
     deSelectAll.addEventListener("click",e => {
-      
+      filterEl.querySelectorAll("input[type=checkbox]").forEach(el => el.checked = false);
+      filterMarkers();
+
   })
   
     
