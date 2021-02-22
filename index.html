@@ -40,13 +40,12 @@
 			cursor: pointer;
 			font-size: 32px;
 			text-align: center;
-      z-index: 99;
 
 		}
 		.marker_active{
 			position: relative;
 		}
-    .marker_active:after{
+    .marker_active:before{
       content: " ";
       position: absolute;
       left: 0;
@@ -54,10 +53,9 @@
       width: 40px;
       height: 10px;
       background-color: #000;
-      box-shadow: 0 0 10px #000;
     	border-radius: 50%;
       opacity: .5;
-      z-index: 90;
+      filter: blur(4px);
     }
     
 
@@ -170,7 +168,17 @@
       const allTagsArr = Array.from(allTags);
       
     
-      infowindow.innerHTML = 	`${ oldInfo } <br> ${allTagsArr.map(tag => `<span class='tag'>${tag}</span>`).join("")}`;
+      infowindow.innerHTML = 	`${ oldInfo } <br> ${allTagsArr.map(
+        tag => {
+          var tag = document.createElement('span');
+          tag.className = 'tag';
+          
+          return `<span class="tag">${tag}</span>`
+        })
+        .join("")
+        
+    }`;
+      
 
 			return _locations;
 
