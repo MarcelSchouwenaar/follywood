@@ -75,6 +75,19 @@ h3 {
   width: 50vw;
   padding: 1em;
 }
+.button{
+  display: inline-block;
+  line-height: 44px;
+  padding: 0 1em;
+  height: 44px;
+  border-radius: 22px;
+  margin: 0 1em 1em 0;
+  background-color: #03F;
+  color: white;
+}
+.button:hover{
+  background-color: #36C;
+}
 
 .tag {
   display: inline-block;
@@ -86,7 +99,12 @@ h3 {
   background-color: white;
   color: #ccc;
   opacity: .8;
+  transition: all .25s;
 }
+.tag:hover{
+  transform: translateY(-4px);
+}
+
 
 .tagLbl input[type=checkbox]{
   display: none;

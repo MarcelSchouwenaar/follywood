@@ -15,13 +15,9 @@ function filterMarkers() {
   let allMarkers = document.querySelectorAll(".marker");
 
   allMarkers.forEach(marker => {
-    
-    // marker.style.visibility = "hidden";
-    
-    const tags = marker.dataset.tags;
-        
-    console.log(tags, currentFilter);
-    // if(findCommonTags(tags, currentFilter)) marker.style.visibility = "visible";
+    const tags = marker.dataset.tags.split(" ");
+    marker.style.visibility = "hidden";
+    if(findCommonTags(tags, currentFilter)) marker.style.visibility = "visible";
 
       
   });
@@ -60,6 +56,18 @@ async function createTagList(locations) {
 
     filterEl.appendChild(tagLbl);
   });
+  
+  const selectAll = document.getElementById("selectAll");
+  selectAll.addEventListener("click",e => {
+      filterEl.querySelectorAll("input").forEach(el => el.);
+
+  })
+  const deSelectAll = document.getElementById("deSelectAll");
+    deSelectAll.addEventListener("click",e => {
+      
+  })
+  
+    
 
   return locations;
 }
