@@ -26,8 +26,11 @@
 
     <script type="text/javascript">
 
-      mapboxgl.accessToken = 'pk.eyJ1IjoibWFyY2Vsc2NoIiwiYSI6ImNra3NzZGRrMzE5aDAybnMxNTV2OGpzdWwifQ.qJ5pcU95AMQ9DWddfnNPIg';
-
+      //mapboxgl.accessToken = 'pk.eyJ1IjoibWFyY2Vsc2NoIiwiYSI6ImNra3NzZGRrMzE5aDAybnMxNTV2OGpzdWwifQ.qJ5pcU95AMQ9DWddfnNPIg';
+      mapboxgl.accessToken = 'pk.eyJ1IjoidG9vbmtvZWhvcnN0IiwiYSI6ImNqb2ZyYjhiZDAweWIzcXM2aWlhMmJxcGYifQ.OGRL7kejFrWD-MEazU8lTg';
+      
+      
+      
       fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
       	.then(response => response.text())
       	.then(kml => {
@@ -48,7 +51,7 @@
 
       	let map = new mapboxgl.Map({
       		container: 'map',
-      		style: 'mapbox://styles/mapbox/light-v10',
+      		style: 'mapbox://styles/toonkoehorst/cklhqajhc0k7b17k30nyoolb6',
       		center: [5.240625, 52.030845],
       		zoom: 7
       	});
