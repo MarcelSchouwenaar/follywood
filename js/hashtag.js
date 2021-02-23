@@ -1,7 +1,7 @@
 function getHashTags(inputText) {  
-    var regex = /(?:^|\s)(?:#)([a-zA-Z\d]+)/gm;
-    var matches = [];
-    var match;
+    let regex = /(?:^|\s)(?:#)([a-zA-Z\d]+)/gm;
+    let matches = [];
+    let match;
 
     while ((match = regex.exec(inputText))) {
         matches.push(match[1]);
@@ -11,9 +11,9 @@ function getHashTags(inputText) {
 }
 
 function getAuthors(inputText) {  
-    var regex = /(?:^|\s)(?:@)([a-zA-Z\d]+)/gm;
-    var matches = [];
-    var match;
+    let regex = /(?:^|\s)(?:@)([a-zA-Z\d]+)/gm;
+    let matches = [];
+    let match;
 
     while ((match = regex.exec(inputText))) {
         matches.push(match[1]);
@@ -23,11 +23,11 @@ function getAuthors(inputText) {
 }
 
 function removeHashTags(inputText){
-    var regexp = new RegExp('#([^\\s]*)','g');
-    return inputText.replace(regexp, '');
+    let regex = new RegExp('#([^\\s]*)','g');
+    return inputText.replace(regex, '');
 }
 
 function removeAuthors(inputText){
-    var regexp = new RegExp('@([^\\s]*)','g');
-    return inputText.replace(regexp, '');
+    let regex = new RegExp('@([^\\s]*)','g');
+    return inputText.replace(regex, '');
 }
