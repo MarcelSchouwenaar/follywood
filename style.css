@@ -59,13 +59,12 @@ h3 {
 #info {
   position: absolute;
   right: 0;
-  tpo: 0;
+  top: 0;
   min-height: 100vh;
   height: auto;
   width: 50vw;
   transition: all 0.25s;
   background-color: #D68E6D;
-  background-color: white;
   padding: 5vw;
   display: flex;
   flex-direction: column;
