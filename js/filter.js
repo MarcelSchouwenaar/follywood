@@ -25,7 +25,7 @@ function filterMarkers() {
 
 async function createTagList(locations) {
   //first we get all Tags
-  let allTags = new Set();
+  let allTags = new Set(["kunst", "uitzicht", "tuin", "folly"]);
   const filterEl = document.getElementById("filter");
 
   locations.data.features.forEach(function(_location) {
