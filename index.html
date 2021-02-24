@@ -105,8 +105,10 @@
       						${ marker.properties.description}
       						<br> — ${marker.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}
       					</p>
-      					${marker.properties.tags.map(tag => `<span class='tag'>${tag}</span>`).join("")}
-      				`
+                <div>
+                  ${marker.properties.tags.map(tag => `<span class='tag'>${tag}</span>`).join("")}
+                </div>
+      				`;
 
       				this.classList.add("marker_active");
 
