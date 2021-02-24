@@ -34,8 +34,8 @@
       </h1>
     </div>
     <div id="filter">
-      <span id='selectAll' class="button">Select all</span>
-      <span id='deSelectAll' class="button">Deselect all</span>
+      <span id="selectAll" class="button">Select all</span>
+      <span id="deSelectAll" class="button">Deselect all</span>
     </div>
         <script type="text/javascript">
       //kunst, uitzicht, tuin, folly
@@ -56,7 +56,6 @@
       
       const infoEl = document.getElementById("info");
       infoEl.addEventListener("click",e =>{
-        alert(infoEl.style.marginTop);
         if(infoEl.style.marginTop !== "0px") return infoEl.style.marginTop = "0px";
         infoEl.style.marginTop = "70vh";
       })
