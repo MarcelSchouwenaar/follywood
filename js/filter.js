@@ -26,11 +26,12 @@ function filterMarkers() {
 async function createTagList(locations) {
   //first we get all Tags
   let allTags = new Set(["kunst", "uitzicht", "tuin", "folly"]);
+  
   const filterEl = document.getElementById("filter");
 
-  locations.data.features.forEach(function(_location) {
-    _location.properties.tags.forEach(allTags.add, allTags);
-  });
+  // locations.data.features.forEach(function(_location) {
+  //   _location.properties.tags.forEach(allTags.add, allTags);
+  // });
 
   allTags.forEach((tag, key, allTags) => {
     let tagEl = document.createElement("input");
