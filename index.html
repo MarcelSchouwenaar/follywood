@@ -61,9 +61,25 @@
       		locations.data.features.forEach(function(marker) {
 
       			// create a HTML element for each feature
-      			var markerEl = document.createElement('div');
+      			let markerEl = document.createElement('div');
+            
+            let markerIcon =  "📍";
+            switch(marker.properties.tags[0]){
+              case "kunst":
+                markerIcon = "🗿"
+              break;
+              case "uitzicht":
+                  markerIcon = "🗼"
+              break;
+              case "tuin":
+                markerIcon = "🎍"
+              break;
+              case "folly":
+                markerIcon = "🗿"
+              break;
+            }
       			markerEl.className = 'marker';
-      			markerEl.innerHTML = "📍";
+      			markerEl.innerHTML = markerIcon;
             markerEl.dataset.tags = marker.properties.tags.join(" ");
             markerEl.dataset.authors = marker.properties.authors.join(" ");
 
