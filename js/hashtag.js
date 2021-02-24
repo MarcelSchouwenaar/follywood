@@ -4,7 +4,8 @@ function getHashTags(inputText) {
     let match;
 
     while ((match = regex.exec(inputText))) {
-        matches.push(match[1]);
+        const strLowerCase = match[1].toLowerCase();
+        matches.push(strLowerCase);
     }
 
     return matches;
@@ -16,7 +17,9 @@ function getAuthors(inputText) {
     let match;
 
     while ((match = regex.exec(inputText))) {
-        matches.push(match[1]);
+        
+        const strLowerCase = match[1].charAt(0).toUpperCase() + match[1].slice(1);
+        matches.push(strLowerCase);
     }
 
     return matches;
