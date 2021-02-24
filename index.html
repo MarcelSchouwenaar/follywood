@@ -24,7 +24,20 @@
     <script type="text/javascript" src="js/filter.js"></script>
     <script type="text/javascript" src="js/processLocations.js"></script>
 
-    <script type="text/javascript">
+
+  </head>
+  <body>
+    <div id="map"></div>
+    <div id="info">
+      <h1 class="title">
+        Follywood
+      </h1>
+    </div>
+    <div id="filter">
+      <span id='selectAll' class="button">Select all</span>
+      <span id='deSelectAll' class="button">Deselect all</span>
+    </div>
+        <script type="text/javascript">
       //kunst, uitzicht, tuin, folly
       //mapboxgl.accessToken = 'pk.eyJ1IjoibWFyY2Vsc2NoIiwiYSI6ImNra3NzZGRrMzE5aDAybnMxNTV2OGpzdWwifQ.qJ5pcU95AMQ9DWddfnNPIg';
       mapboxgl.accessToken = 'pk.eyJ1IjoidG9vbmtvZWhvcnN0IiwiYSI6ImNqb2ZyYjhiZDAweWIzcXM2aWlhMmJxcGYifQ.OGRL7kejFrWD-MEazU8lTg';
@@ -40,6 +53,13 @@
         .then(createTagList)
       	.then(drawMap)
       	.catch(showError);
+      
+      const infoEl = document.getElementById("info");
+      infoEl.addEventListener("click",e =>{
+        if(infoEl.style.marginTop >= 0) return infoEl.style.marginTop = 0;
+        infoEl.style.marginTop = "70vh";
+      })
+
 
       function showError(e){
       	console.log(e);
@@ -131,17 +151,5 @@
 
       }
     </script>
-  </head>
-  <body>
-    <div id="map"></div>
-    <div id="info">
-      <h1 class="title">
-        Follywood
-      </h1>
-    </div>
-    <div id="filter">
-      <span id='selectAll' class="button">Select all</span>
-      <span id='deSelectAll' class="button">Deselect all</span>
-    </div>
   </body>
 </html>
