@@ -69,11 +69,9 @@
 
       			markerEl.addEventListener("click",function(){
 
-      				const newZoom = 8;
 
       				map.flyTo({
-      					center: [ marker.geometry.coordinates[0], marker.geometry.coordinates[1] ],
-      					zoom: newZoom
+      					center: [ marker.geometry.coordinates[0], marker.geometry.coordinates[1] ]
       				});
 
       				document.querySelectorAll('.marker_active').forEach(el => el.classList.remove('marker_active'))
