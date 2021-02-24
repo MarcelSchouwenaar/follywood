@@ -16,6 +16,15 @@ h1,
 h2,
 h3 {
   font-weight: lighter;
+  line-height: 1.3em;
+}
+.title{
+  font-size: ;
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  justify-content: space-around;
+  font
 }
 
 #map {

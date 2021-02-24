@@ -69,13 +69,13 @@
                 markerIcon = "🗿"
               break;
               case "uitzicht":
-                  markerIcon = "🗼"
+                  markerIcon = "👀"
               break;
               case "tuin":
-                markerIcon = "🎍"
+                markerIcon = "🌳"
               break;
               case "folly":
-                markerIcon = "🗿"
+                markerIcon = "🧱"
               break;
             }
       			markerEl.className = 'marker';
@@ -119,6 +119,8 @@
       				.setLngLat(marker.geometry.coordinates)
       				.addTo(map);
       			});
+          
+            filterMarkers();
 
 
       		})
@@ -131,7 +133,9 @@
   <body>
     <div id="map"></div>
     <div id="info">
-      <img src="img/logo.png" />
+      <h1 class="title">
+        Follywood
+      </h1>
     </div>
     <div id="filter">
       <span id='selectAll' class="button">Select all</span>
