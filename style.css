@@ -70,6 +70,23 @@ h3 {
 }
 #list{
 }
+.listItem{
+  float: left;
+  width: 33%;
+  min-width: 140px;
+}
+.listItemImg{
+  width: 100%;
+  padding-top: 100%;
+  background-position: center center;
+  background-size: cover;
+  background-repeat: none;
+}
+.listItem h3{
+  white-space: nowrap; 
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 #info{
 
 }

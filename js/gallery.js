@@ -29,6 +29,11 @@ function createGallery(map, locations) {
 
   listEl.innerHTML = visibleLocations
     .map(location => {
-        return `<p>${location.properties.name} </p>`;
-    }).join("<br>");
+        return `
+          <div class="listItem">
+            <div class="listItemImg" style="background-image:url('${ location.properties.gx_media_links }')"></div>
+            <h3>${location.properties.name} (${ visibleLocations.length })</h3>
+          </div>
+        `;
+    }).join("");
 }
