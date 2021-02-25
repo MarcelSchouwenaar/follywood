@@ -55,6 +55,7 @@
       	.then(processLocations)
         .then(createTagList)
       	.then(drawMap)
+      	.then(createGallery)
       	.catch(showError);
 
       const infoEl = document.getElementById("info");
@@ -141,10 +142,12 @@
       			});
 
             filterMarkers();
+          
+            return map;
 
 
       		})
-
+        
 
 
       }
