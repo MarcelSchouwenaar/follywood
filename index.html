@@ -58,11 +58,11 @@
       	.then(drawMap)
       	.catch(showError);
 
-      const infoEl = document.getElementById("info");
-      infoEl.addEventListener("click",e =>{
-        if(infoEl.style.marginTop !== "0px") return infoEl.style.marginTop = "0px";
-        infoEl.style.marginTop = "70vh";
-      })
+      // const infoEl = document.getElementById("info");
+      // infoEl.addEventListener("click",e =>{
+      //   if(infoEl.style.marginTop !== "0px") return infoEl.style.marginTop = "0px";
+      //   infoEl.style.marginTop = "70vh";
+      // })
 
 
       function showError(e){
@@ -71,7 +71,6 @@
 
 
       async function drawMap(locations){
-
 
       	let map = new mapboxgl.Map({
       		container: 'map',
@@ -146,17 +145,11 @@
 
           filterMarkers();
 
-          map.on("zoomend",e => {
-            console.log("zoom",e);
-          })
-          map.on("dragend",e => {
-            console.log("Touch", e);
-          }) 
+          map.on("zoomend",createGallery).bind(this);
+          map.on("moveend",createGallery).bind(this);
          
 
       	})
-
-
 
         return map;
         
