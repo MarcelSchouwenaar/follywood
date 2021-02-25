@@ -145,8 +145,8 @@
 
           filterMarkers();
 
-          map.on("zoomend",createGallery).bind(this);
-          map.on("moveend",createGallery).bind(this);
+          map.on("zoomend",e => createGallery(locations));
+          map.on("moveend",e => createGallery(locations));
          
 
       	})
