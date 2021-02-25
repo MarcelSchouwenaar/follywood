@@ -22,6 +22,7 @@
     <script type="text/javascript" src="js/togeojson.js"></script>
     <script type="text/javascript" src="js/hashtag.js"></script>
     <script type="text/javascript" src="js/filter.js"></script>
+    <script type="text/javascript" src="js/gallery.js"></script>
     <script type="text/javascript" src="js/processLocations.js"></script>
   </head>
   <body>
@@ -55,7 +56,6 @@
       	.then(processLocations)
         .then(createTagList)
       	.then(drawMap)
-      	.then(createGallery)
       	.catch(showError);
 
       const infoEl = document.getElementById("info");
@@ -81,21 +81,21 @@
       	});
 
       	map.on("load", function(){
+          
+          
+          let markerIconDefault =  "📍";
+          let markerIcons = {
+              "kunst": "🗿",
+              "uitzicht": "👀",
+              "tuin": "🌳",
+              "folly": "🧱",
+              "pad": "🥾"
+          }
 
       		locations.data.features.forEach(function(marker) {
 
       			// create a HTML element for each feature
       			let markerEl = document.createElement('div');
-
-            let markerIconDefault =  "📍";
-            let markerIcons = {
-                "kunst": "🗿",
-                "uitzicht": "👀",
-                "tuin": "🌳",
-                "folly": "🧱",
-                "pad": "🥾"
-            }
-
 
       			markerEl.className = 'marker';
       			markerEl.innerHTML = markerIcons[marker.properties.tags[0]] || markerIconDefault;
@@ -103,10 +103,12 @@
             markerEl.dataset.authors = marker.properties.authors.join(" ");
 
       			markerEl.addEventListener("click",function(){
-
-
+              
+              let newZoom =       
+  
       				map.flyTo({
-      					center: [ marker.geometry.coordinates[0], marker.geometry.coordinates[1] ]
+      					center: [ marker.geometry.coordinates[0], marker.geometry.coordinates[1] ],
+                
       				});
 
       				document.querySelectorAll('.marker_active').forEach(el => el.classList.remove('marker_active'))
@@ -131,24 +133,34 @@
 
       				this.classList.add("marker_active");
 
-
-
       			})
 
       			// make a marker for each feature and add to the map
       			new mapboxgl.Marker(markerEl)
       				.setLngLat(marker.geometry.coordinates)
       				.addTo(map);
-      			});
+      			
+          });
 
-            filterMarkers();
-          
-            return map;
+          filterMarkers();
+
+          map.on("MapBoxZoomEvent",e => {
+            console.log("zoom",e);
+          })
+          map.on("MapTouchEvent",e => {
+            console.log("Touch", e);
+          }) 
+          map.on("MapMouseEvent",e => {
+            console.log("Mouse", e);
+          })
+            
+
+      	})
 
 
-      		})
+
+        return map;
         
-
 
       }
     </script>
