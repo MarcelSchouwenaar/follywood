@@ -104,11 +104,13 @@
 
       			markerEl.addEventListener("click",function(){
               
-              let newZoom =       
+              let newZoom = (map.getZoom() >= 11) ? map.getZoom() : 11;  
+              
+              console.log("zoom",map.getZoom());
   
       				map.flyTo({
       					center: [ marker.geometry.coordinates[0], marker.geometry.coordinates[1] ],
-                
+                zoom: newZoom
       				});
 
       				document.querySelectorAll('.marker_active').forEach(el => el.classList.remove('marker_active'))
@@ -144,16 +146,13 @@
 
           filterMarkers();
 
-          map.on("MapBoxZoomEvent",e => {
+          map.on("zoomend",e => {
             console.log("zoom",e);
           })
-          map.on("MapTouchEvent",e => {
+          map.on("dragend",e => {
             console.log("Touch", e);
           }) 
-          map.on("MapMouseEvent",e => {
-            console.log("Mouse", e);
-          })
-            
+         
 
       	})
 
