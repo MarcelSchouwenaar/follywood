@@ -17,14 +17,12 @@
       href="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css"
       rel="stylesheet"
     />
-    <link href="style.css" rel="stylesheet">
+    <link href="style.css" rel="stylesheet" />
     <script src="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js"></script>
     <script type="text/javascript" src="js/togeojson.js"></script>
     <script type="text/javascript" src="js/hashtag.js"></script>
     <script type="text/javascript" src="js/filter.js"></script>
     <script type="text/javascript" src="js/processLocations.js"></script>
-
-
   </head>
   <body>
     <div id="map"></div>
@@ -32,25 +30,23 @@
       <h1 class="">
         Follywood
       </h1>
-       <div id="filter">
+      <div id="filter">
+        <!--          
         <span id="selectAll" class="button">Alles</span>
         <span id="deSelectAll" class="button">Geen</span>
+        -->
       </div>
-      <div id="info">
-      
-      </div>
-      <div id="list">
-      </div>
+      <div id="info"></div>
+      <div id="list"></div>
     </div>
-    
-   
-        <script type="text/javascript">
-      //kunst, uitzicht, tuin, folly
+
+    <script type="text/javascript">
+
       //mapboxgl.accessToken = 'pk.eyJ1IjoibWFyY2Vsc2NoIiwiYSI6ImNra3NzZGRrMzE5aDAybnMxNTV2OGpzdWwifQ.qJ5pcU95AMQ9DWddfnNPIg';
       mapboxgl.accessToken = 'pk.eyJ1IjoidG9vbmtvZWhvcnN0IiwiYSI6ImNqb2ZyYjhiZDAweWIzcXM2aWlhMmJxcGYifQ.OGRL7kejFrWD-MEazU8lTg';
-      
-      
-      
+
+
+
       fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
       	.then(response => response.text())
       	.then(kml => {
@@ -60,7 +56,7 @@
         .then(createTagList)
       	.then(drawMap)
       	.catch(showError);
-      
+
       const infoEl = document.getElementById("info");
       infoEl.addEventListener("click",e =>{
         if(infoEl.style.marginTop !== "0px") return infoEl.style.marginTop = "0px";
@@ -89,24 +85,19 @@
 
       			// create a HTML element for each feature
       			let markerEl = document.createElement('div');
-            
-            let markerIcon =  "📍";
-            switch(marker.properties.tags[0]){
-              case "kunst":
-                markerIcon = "🗿"
-              break;
-              case "uitzicht":
-                  markerIcon = "👀"
-              break;
-              case "tuin":
-                markerIcon = "🌳"
-              break;
-              case "folly":
-                markerIcon = "🧱"
-              break;
+
+            let markerIconDefault =  "📍";
+            let markerIcons = {
+                "kunst": "🗿",
+                "uitzicht": "👀",
+                "tuin": "🌳",
+                "folly": "🧱",
+                "pad": "🥾"
             }
+
+
       			markerEl.className = 'marker';
-      			markerEl.innerHTML = markerIcon;
+      			markerEl.innerHTML = markerIcons[marker.properties.tags[0]] || markerIconDefault;
             markerEl.dataset.tags = marker.properties.tags.join(" ");
             markerEl.dataset.authors = marker.properties.authors.join(" ");
 
@@ -148,7 +139,7 @@
       				.setLngLat(marker.geometry.coordinates)
       				.addTo(map);
       			});
-          
+
             filterMarkers();
 
 

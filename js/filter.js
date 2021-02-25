@@ -25,7 +25,7 @@ function filterMarkers() {
 
 async function createTagList(locations) {
   //first we get all Tags
-  let allTags = new Set(["kunst", "uitzicht", "tuin", "folly","gebouw"]);
+  let allTags = new Set(["kunst", "uitzicht", "tuin", "folly","pad"]);
   
   const filterEl = document.getElementById("filter");
 
@@ -58,17 +58,17 @@ async function createTagList(locations) {
     filterEl.appendChild(tagLbl);
   });
   
-  const selectAll = document.getElementById("selectAll");
-  selectAll.addEventListener("click",e => {
-      filterEl.querySelectorAll("input[type=checkbox]").forEach(el => el.checked = true);
-      filterMarkers();
-  })
-  const deSelectAll = document.getElementById("deSelectAll");
-    deSelectAll.addEventListener("click",e => {
-      filterEl.querySelectorAll("input[type=checkbox]").forEach(el => el.checked = false);
-      filterMarkers();
+// const selectAll = document.getElementById("selectAll");
+//   selectAll.addEventListener("click",e => {
+//       filterEl.querySelectorAll("input[type=checkbox]").forEach(el => el.checked = true);
+//       filterMarkers();
+//   })
+//   const deSelectAll = document.getElementById("deSelectAll");
+//     deSelectAll.addEventListener("click",e => {
+//       filterEl.querySelectorAll("input[type=checkbox]").forEach(el => el.checked = false);
+//       filterMarkers();
 
-  })
+//   })
   
     
 
