@@ -1,28 +1,34 @@
+function findCommonTags(arr1, arr2) { 
+    return arr1.some(item => arr2.includes(item)) 
+} 
 
-function createGallery(map, locations){
+function getCurrentFilter() {
+  const filterEl = document.getElementById("filter");
 
+  let selectedTags = filterEl.querySelectorAll("input:checked");
+  let currentFilter = [];
+
+  selectedTags.forEach(tagEl => {
+    currentFilter.push(tagEl.value);
+  });
+
+  return currentFilter;
+}
+
+function createGallery(map, locations) {
   
   var bounds = map.getBounds();
-  
+  const currentFilter = getCurrentFilter();
+
   let visibleLocations = locations.data.features.filter(function(location) {
-    
-      var ll = new mapboxgl.LngLat(location.geometry.coordinates[0], location.geometry.coordinates[1]);
-      return (bounds.contains(ll)); // = true
-    
-  })
-  
-  
+    var ll = new mapboxgl.LngLat(location.geometry.coordinates[0],location.geometry.coordinates[1]);
+    return bounds.contains(ll) && findCommonTags(location.properties.tags, currentFilter); // = true
+  });
+
   const listEl = document.getElementById("list");
-  
-  listEl.innerHTML = visibleLocations.map(location =>{
-    
-  }).j
 
-
-  
-
-  
-  
-    
-  
+  listEl.innerHTML = visibleLocations
+    .map(location => {
+        return `<p>${location.properties.name} </p>`;
+    }).join("<br>");
 }
