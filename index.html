@@ -37,8 +37,8 @@
         <span id="deSelectAll" class="button">Geen</span>
         -->
       </div>
-      <div id="info"></div>
       <div id="list"></div>
+      <div id="info"></div>
     </div>
 
     <script type="text/javascript">
@@ -143,11 +143,12 @@
       			
           });
 
-          filterMarkers();
-
-          map.on("zoomend",e => createGallery(locations));
-          map.on("moveend",e => createGallery(locations));
+          
+          map.on("zoomend",e => createGallery(map, locations));
+          map.on("moveend",e => createGallery(map, locations));
          
+          filterMarkers();
+          createGallery(map, locations);
 
       	})
 

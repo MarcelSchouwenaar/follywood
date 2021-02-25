@@ -1,31 +1,28 @@
-function intersectRect(r1, r2) {
-  return !(r2.left > r1.right ||
-    r2.right < r1.left ||
-    r2.top > r1.bottom ||
-    r2.bottom < r1.top);
-}
 
-function getVisibleMarkers(map) {
-  var cc = map.getContainer();
-  var els = cc.getElementsByClassName('marker');
-  var ccRect = cc.getBoundingClientRect();
-  var visibles = [];
-  for (var i = 0; i < els.length; i++) {
-    var el = els.item(i);
-    var elRect = el.getBoundingClientRect();
-    intersectRect(ccRect, elRect) && visibles.push(el);
-  }
-  if (visibles.length > 0) console.log(visibles);
-}
+function createGallery(map, locations){
 
-function createGallery(locations){
-
-  console.log("CreateGalleryEvent",this);
-  let map = this;
   
-  let visibleLocations = getVisibleMarkers(map);
+  var bounds = map.getBounds();
   
-  console.log(visibleLocations);
+  let visibleLocations = locations.data.features.filter(function(location) {
+    
+      var ll = new mapboxgl.LngLat(location.geometry.coordinates[0], location.geometry.coordinates[1]);
+      return (bounds.contains(ll)); // = true
+    
+  })
+  
+  
+  const listEl = document.getElementById("list");
+  
+  listEl.innerHTML = visibleLocations.map(location =>{
+    
+  }).j
+
+
+  
+
+  
+  
     
   
 }
