@@ -23,6 +23,7 @@
     <script type="text/javascript" src="js/hashtag.js"></script>
     <script type="text/javascript" src="js/taglist.js"></script>
     <script type="text/javascript" src="js/filter.js"></script>
+    <script type="text/javascript" src="js/markers.js"></script>
     <script type="text/javascript" src="js/gallery.js"></script>
     <script type="text/javascript" src="js/processLocations.js"></script>
   </head>
@@ -47,6 +48,14 @@
       //mapboxgl.accessToken = 'pk.eyJ1IjoibWFyY2Vsc2NoIiwiYSI6ImNra3NzZGRrMzE5aDAybnMxNTV2OGpzdWwifQ.qJ5pcU95AMQ9DWddfnNPIg';
       mapboxgl.accessToken = 'pk.eyJ1IjoidG9vbmtvZWhvcnN0IiwiYSI6ImNqb2ZyYjhiZDAweWIzcXM2aWlhMmJxcGYifQ.OGRL7kejFrWD-MEazU8lTg';
       let allTags = new Set(["kunst", "uitzicht", "tuin", "folly","pad"]);
+      let markerIconDefault =  "📍";
+      let markerIcons = {
+          "kunst": "🗿",
+          "uitzicht": "👀",
+          "tuin": "🌳",
+          "folly": "🧱",
+          "pad": "🥾"
+      }
 
       fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
       	.then(response => response.text())
@@ -55,8 +64,8 @@
       	})
       	.then(processLocations)
         .then(createTagList)
-        // .then(createGallery)
       	.then(drawMap)
+        .then(addMarkers)
       	.catch(showError);
 
       function showError(e){
@@ -73,17 +82,15 @@
       		zoom: 7
       	});
 
-      	map.on("load", )
-        
-        map.on("zoomend",e => createGallery(map, locations));
-        map.on("moveend",e => createGallery(map, locations));
+      	map.on("load", addMarkers)
+        map.on("zoomend",e => filter);
+        map.on("moveend",e => filter);
 
-        filterMarkers();
-        createGallery(map, locations);
+        filter();
 
 
 
-        return map;
+        return [map;
         
 
       }

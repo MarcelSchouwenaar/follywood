@@ -1,13 +1,6 @@
-async function addMarkers(){
-
-  let markerIconDefault =  "📍";
-  let markerIcons = {
-      "kunst": "🗿",
-      "uitzicht": "👀",
-      "tuin": "🌳",
-      "folly": "🧱",
-      "pad": "🥾"
-  }
+async function addMarkers(map){
+  
+  console.log(map);
 
   locations.data.features.forEach(function(marker) {
 
@@ -55,4 +48,5 @@ async function addMarkers(){
       .setLngLat(marker.geometry.coordinates)
       .addTo(map);
 
+  })
 }
