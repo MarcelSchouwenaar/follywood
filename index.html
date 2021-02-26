@@ -51,7 +51,8 @@
           "folly": "🧱",
           "pad": "🥾"
       }
-      let locations = 
+      let locations = {};
+      let map = null;
 
       fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
       	.then(response => response.text())
@@ -71,7 +72,7 @@
       
       async function drawMap(locations){
 
-      	let map = new mapboxgl.Map({
+      	map = new mapboxgl.Map({
       		container: 'map',
       		style: 'mapbox://styles/toonkoehorst/cklhqajhc0k7b17k30nyoolb6',
       		center: [5.240625, 52.030845],
@@ -82,7 +83,7 @@
         map.on("zoomend",e => filter);
         map.on("moveend",e => filter);
 
-        return [map, locations];
+        return;
         
 
       }

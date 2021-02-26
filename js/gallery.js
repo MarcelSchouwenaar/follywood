@@ -1,4 +1,4 @@
 
-function createGallery(map, locations) {
-
+async function createGallery() {
+  return;
 }

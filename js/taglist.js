@@ -1,5 +1,4 @@
-
-async function createTagList(locations) {
+async function createTagList() {
   //first we get all Tags
   
   const filterEl = document.getElementById("filter");

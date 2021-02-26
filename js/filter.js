@@ -22,15 +22,9 @@ function getMapBounds(){
 
 
 function filterMarkers() {
-  const filterEl = document.getElementById("filter");
-
-  let selectedTags = filterEl.querySelectorAll("input:checked");
-  let currentFilter = [];
-
-  selectedTags.forEach(tagEl => {
-    currentFilter.push(tagEl.value);
-  });
-
+  
+  const currentFilter = getCurrentFilter();
+  
   let allMarkers = document.querySelectorAll(".marker");
 
   allMarkers.forEach(marker => {
@@ -62,7 +56,7 @@ function filterGallery(){
         `;
     }).join("");
 }
-function filter(locations){
+function filter(){
   
   
   

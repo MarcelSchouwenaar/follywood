@@ -1,11 +1,11 @@
-async function processLocations(locations) {
+async function processLocations(_locations) {
   
-  let _locations = {
+  locations = {
     type: "geojson",
-    data: locations
+    data: _locations
   };
 
-  _locations.data.features.forEach(function(_location) {
+  locations.data.features.forEach(function(_location) {
     
     if (!_location.properties.description || _location.properties.description == "") {
       _location.properties.description   = "";
@@ -25,8 +25,8 @@ async function processLocations(locations) {
     _location.properties.description = removeAuthors(_location.properties.description);
     
     
-    
   });
-
-  return _locations;
+  
+  
+  return;
 }
