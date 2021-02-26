@@ -1,6 +1,7 @@
-async function addMarkers(map){
+async function addMarkers(args){
   
-  console.log(map);
+  let map = args[0];
+  let locations = args[1];
 
   locations.data.features.forEach(function(marker) {
 

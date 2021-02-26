@@ -33,12 +33,7 @@
       <h1 class="">
         Follywood
       </h1>
-      <div id="filter">
-        <!--          
-        <span id="selectAll" class="button">Alles</span>
-        <span id="deSelectAll" class="button">Geen</span>
-        -->
-      </div>
+      <div id="filter"> </div>
       <div id="list"></div>
       <div id="info"></div>
     </div>
@@ -56,6 +51,7 @@
           "folly": "🧱",
           "pad": "🥾"
       }
+      let locations = 
 
       fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
       	.then(response => response.text())
@@ -66,13 +62,13 @@
         .then(createTagList)
       	.then(drawMap)
         .then(addMarkers)
+        .then(filter)
       	.catch(showError);
 
       function showError(e){
       	console.log(e);
       }
-
-
+      
       async function drawMap(locations){
 
       	let map = new mapboxgl.Map({
@@ -86,11 +82,7 @@
         map.on("zoomend",e => filter);
         map.on("moveend",e => filter);
 
-        filter();
-
-
-
-        return [map;
+        return [map, locations];
         
 
       }
