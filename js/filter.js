@@ -33,6 +33,7 @@ async function createTagList(locations) {
   // });
 
   allTags.forEach((tag, key, allTags) => {
+    
     let tagEl = document.createElement("input");
     let tagLbl = document.createElement("label");
     let tagSpan = document.createElement("span");
