@@ -14,11 +14,6 @@ function getCurrentFilter() {
 
   return currentFilter;
 }
-function getMapBounds(){
-  
-  
-}
-
 
 
 function filterMarkers() {
@@ -58,7 +53,8 @@ function filterGallery(){
 }
 function filter(){
   
-  
+  filterMarkers();
+  filterGallery();
   
   
 }

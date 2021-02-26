@@ -79,9 +79,11 @@
       		zoom: 7
       	});
 
-      	map.on("load", addMarkers)
-        map.on("zoomend",e => filter);
-        map.on("moveend",e => filter);
+      	map.on("load", addMarkers);
+      	map.on("load", filter);
+        map.on("zoomend",filter);
+        map.on("moveend",filter);
+        let checkboxes = document.querySelectorAll("input[type='checkbox']").forEach(input => input.addEventListener("change",filter));
 
         return;
         
