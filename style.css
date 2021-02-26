@@ -69,6 +69,7 @@ h3 {
   padding: 2vw;
 }
 #list{
+  background-color: #red;
 }
 .listItem{
   float: left;
@@ -88,7 +89,7 @@ h3 {
   text-overflow: ellipsis;
 }
 #info{
-
+  background-color: blue;
 }
 #info > img {
   width: 100%;
