@@ -36,6 +36,8 @@ async function addMarkers(){
           ${marker.properties.tags.map(tag => `<span class='tag'>${tag}</span>`).join("")}
         </div>
       `;
+      
+      setState("state_open_info");
 
       this.classList.add("marker_active");
 

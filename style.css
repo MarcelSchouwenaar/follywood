@@ -29,7 +29,7 @@ h3 {
   position: fixed;
   top: 0;
   right: 0;
-  width: 100vw;
+  width: calc(100vw - 320px);
   height: 100vh;
   transition: width 1s;
 }
@@ -65,7 +65,7 @@ h3 {
   height: 100vh;
   width: 320px;
   transition: all 0.25s;
-  background-color: #FFEE00EE;
+  background-color: #FFEE00;
   padding: 10px;
   overflow: scroll;
 
@@ -92,13 +92,13 @@ h3 {
 }
 #info{
   position: absolute;
-  left: 320px;
+  left: 0px;
   top: 0;
   min-height: 100vh;
   height: auto;
-  width: 320px;
+  width: 340px;
   padding: 10px;
-  background-color: #FFEE00EE;
+  background-color: #FFEE00;
   overflow: scroll;
   transition: left 1s;
 
@@ -157,6 +157,19 @@ h3 {
   background-color: #03F;
   color: white;
   opacity: 1;
+}
+
+.state_closed_info{
+/*  default state   */
+}
+.state_open_info{
+/*  open info panel  */
+}
+.state_open_info #info{
+  left: 320px;
+}
+.state_open_info #map{
+  width: calc(100vw - 640px);
 }
 
 
