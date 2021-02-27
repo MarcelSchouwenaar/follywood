@@ -90,6 +90,11 @@ h3 {
     line-height: 44px;
     padding: 0 10px;
   }
+#title{
+  border-right: 1px solid black;
+  font-weight: 900;
+  display: none;
+}
 
 #list{
   position: absolute;
@@ -258,7 +263,7 @@ body[data-panel="down"] .toggle-down{
   }
   
   #panel{
-    height: 170px;
+    height: 180px;
   }
   
   body[data-panel="up"] #map{

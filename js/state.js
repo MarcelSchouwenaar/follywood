@@ -4,12 +4,6 @@ function togglePanel() {
   let state = body.dataset.panel;
   body.dataset.panel = (state == "up") ? "down" : "up";
   panel.scrollTop = 0;
-  
-  let mapCenter = map.getCenter();
-  setTimeout(() => {
-    console.log("recenter",mapCenter);
-     map.setCenter(mapCenter);
-  }, 1500);
 
 }
 
