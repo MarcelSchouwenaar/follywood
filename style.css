@@ -54,9 +54,9 @@ h3 {
 }
 .marker_active {
   position: relative;
-  width: 80px;
-  height: 80px;
-  font-size: 64px;
+  width: 120px;
+  height: 120px;
+  font-size: 80px;
   z-index: 9999;
 }
 
