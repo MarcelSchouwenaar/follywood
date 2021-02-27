@@ -40,13 +40,15 @@ function filterGallery(){
   });
 
   const listEl = document.getElementById("list");
+  
+ //aantal locaties:    `<div> ${ visibleLocations.length } locaties </div>` + 
 
   listEl.innerHTML = visibleLocations
     .map(location => {
         return `
           <div class="listItem">
-            <div class="listItemImg" style="background-image:url('${ location.properties.gx_media_links }')"></div>
-            <h3>${location.properties.name} (${ visibleLocations.length })</h3>
+            <div class="listItemImg" onclick="" style="background-image:url('${ location.properties.gx_media_links }')"></div>
+            <h3>${location.properties.name}</h3>
           </div>
         `;
     }).join("");

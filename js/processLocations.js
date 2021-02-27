@@ -20,10 +20,18 @@ async function processLocations(_locations) {
       _location.properties.gx_media_links = "./img/placeholder.svg";
     }
     
+    //produce hash
+    let id = [ marker.geometry.coordinates[0], marker.geometry.coordinates[1] ],
+
+
+    
+    
     //clean up
     _location.properties.description = removeHashTags(_location.properties.description);
     _location.properties.description = removeAuthors(_location.properties.description);
-    
+    _location.properties.description = _location.properties.description.replace(/<img[^>]*>/g,"")
+
+
     
   });
   

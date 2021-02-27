@@ -1,4 +1,3 @@
-
 async function createGallery() {
   return;
 }
