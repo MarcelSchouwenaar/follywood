@@ -32,7 +32,7 @@ h3 {
   left: 0;
   width: calc(100vw - 480px);
   height: 100vh;
-  transition: width .5s;
+  transition: width .5s, height .5s;
 }
 
 #filter {
@@ -67,6 +67,7 @@ h3 {
   max-width: 480px;
   min-height: 100vh;
   background-color: #FE0;
+  transition: top .5s;
 }
 #topbar{
   position: absolute;
@@ -104,6 +105,7 @@ h3 {
   padding: 10px;
   background-color: #FFEE00;
   overflow-x: hidden;
+  overflow-y: scroll;
 }
 
 .listItem{
@@ -191,15 +193,17 @@ h3 {
     position: fixed;
     top: 0;
     left: 0;
-    height: 100vh;
+    height: 80vh;
     width: 100vw;
   }
   #panel{
     top: 80vh;
+    height: 20vh;
   }
   
   .state_panel_up #panel{
     top: 20vh;
+    height: 80vh;
   }
 
   .state_panel_up #map{

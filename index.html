@@ -30,7 +30,7 @@
     <script type="text/javascript" src="js/emblem.js"></script>
     <script type="text/javascript" src="js/processLocations.js"></script>
   </head>
-  <body>
+  <body class="something">
     <div id="map">
       <div id="filter"></div>
     </div>
@@ -73,15 +73,15 @@
       let menu = document.getElementById("menu");
 
       toggle.addEventListener("click",e => {
-        alert(body.className);
+        let mapCenter = map.getCenter();
         console.log(body.className);
         if(body.className == "state_panel_up") return body.className = "state_panel_down";
         body.className = "state_panel_up";
+        setTimeout(() => {map.setCenter(mapCenter)},50);
       });
      
       close.addEventListener("click",e => {
-        
-        
+               
         
       });
       menu.addEventListener("click",e => {
