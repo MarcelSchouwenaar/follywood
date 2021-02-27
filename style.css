@@ -126,14 +126,19 @@ h3 {
     overflow: hidden;
     text-overflow: ellipsis;
   }
-#info 
+#info > .header{ 
+  border: 1px solid red;
+  display: flex;
+  flex-direction: column;
+  justify-items: space-between;
+}
 
-#info > img {
+#info .header > img {
   width: 100%;
   height: auto;
   transition: all .5s;
 }
-#info > h1 {
+#info .header > h1 {
   transition: all .5s;
 }
 
@@ -244,23 +249,27 @@ body[data-panel="down"] .toggle-down{
     width: 100vw;
   }
   #panel{
-    top: 80vh;
-    height: 20vh;
+    top: 30vh;
+    height: 70vh;
   }
   
   body[data-panel="up"] #panel{
     top: 20vh;
     height: 80vh;
   }
-  
-  body[data-panel="down"] #info img{
-    width: 33%;
-    float: left;
+  body[data-panel="down"] #info .header{
+    flex-direction: row;
+    justify-content: space-between;
+    height: 120px;
+    align-items: center;
   }
-  body[data-panel="down"] #info h1{
-    display: inline-block;
-    float: right;
-    width: 60%;
+  
+  body[data-panel="down"] #info .header > img{
+    width: 120px;
+    background-color: red;
+  }
+  body[data-panel="down"] #info .header > h1{
+    background-color: blue;
   }
   body[data-panel="down"] #info h1:after{
     content: " ";
@@ -269,22 +278,8 @@ body[data-panel="down"] .toggle-down{
     border-bottom: 1px solid black;
   }
 
-
-  
-
   #toggle{
     visibility: visible;
   }
-  
-  
-  #info {
-   
-  }
-  #list{
-  
-  }
-  
-  #filter {
-   
-  }
+
 }
