@@ -27,6 +27,7 @@
     <script type="text/javascript" src="js/location.js"></script>
     <script type="text/javascript" src="js/gallery.js"></script>
     <script type="text/javascript" src="js/state.js"></script>
+    <script type="text/javascript" src="js/emblem.js"></script>
     <script type="text/javascript" src="js/processLocations.js"></script>
   </head>
   <body>
@@ -83,29 +84,9 @@
       	});
         
         
-//         var embleem = 'https://cdn.glitch.com/35c0f702-4b7f-4512-89ca-8f32ca8189c1%2Fembleem.png?v=1614415185022';
-        
-//         map.addSource("myImageSource", {
-//             type: "image",
-//             url: embleem,
-//             coordinates: [
-//                 [52.745851, 3.905717],
-//                 [52.745851, 4.266857],
-//                 [52.514056, 4.266857],
-//                 [52.514056, 3.905717]             
-//             ],
-//         });
-        
-//         map.addLayer({
-//           "id": "overlay",
-//           "source": "myImageSource",
-//           "type": "raster",
-//           "paint": {"raster-opacity": 0.85}
-//         })
-
-
       	map.on("load", addMarkers);
       	map.on("load", filter);
+      	map.on("load", addEmblem);
         map.on("zoomend",filter);
         map.on("moveend",filter);
         
