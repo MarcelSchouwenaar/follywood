@@ -175,27 +175,31 @@ h3 {
   opacity: 1;
 }
 
-.state_panel_up{}
-.state_panel_down{}
-.state_list{}
-.state_info{}
-
-.state_list #list{
-  left: 0;
-}
-.state_list #info{
-  left: 100%;
-}
-.state_list #close{
+#toggle{
   display: none;
 }
-.state_info #list{
-  left: -100%;
-}
-.state_info #info{
+
+body[data-panel="up"]{}
+body[data-panel="down"] {}
+body[data-state="list"]{}
+body[data-state="info"]{}
+
+body[data-state="list"] #list{
   left: 0;
 }
-.state_info #close{
+body[data-state="list"] #info{
+  left: 100%;
+}
+body[data-state="list"] #close{
+  display: none;
+}
+body[data-state="info"] #list{
+  left: -100%;
+}
+body[data-state="info"] #info{
+  left: 0;
+}
+body[data-state="info"] #close{
   display: block;
 }
 
@@ -225,13 +229,17 @@ h3 {
     height: 20vh;
   }
   
-  .state_panel_up #panel{
+  body[data-panel="up"] #panel{
     top: 20vh;
     height: 80vh;
   }
 
-  .state_panel_up #map{
+  body[data-panel="up"] #map{
     height: 20vh;
+  }
+ 
+  #toggle{
+    display: block;
   }
   
   

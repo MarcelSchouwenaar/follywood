@@ -30,7 +30,7 @@
     <script type="text/javascript" src="js/emblem.js"></script>
     <script type="text/javascript" src="js/processLocations.js"></script>
   </head>
-  <body class="state_list">
+  <body data-state="list" data-panel="down">
     <div id="map">
       <div id="filter"></div>
     </div>
@@ -73,18 +73,14 @@
       let menu = document.getElementById("menu");
 
       toggle.addEventListener("click",e => {
-              
+        toggleState();      
       });
      
       close.addEventListener("click",e => {
-          
-         setState("state_list")
-      
+         setState("list")
       });
       menu.addEventListener("click",e => {
-        
-        
-        
+
       });
       
       
