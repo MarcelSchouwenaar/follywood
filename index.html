@@ -35,8 +35,10 @@
       </h1>
       <div id="filter"> </div>
       <div id="list"></div>
-      <div id="info"></div>
     </div>
+    <div id="info"></div>
+
+
 
     <script type="text/javascript">
 
@@ -105,7 +107,8 @@
       	map.on("load", filter);
         map.on("zoomend",filter);
         map.on("moveend",filter);
-        let checkboxes = document.querySelectorAll("input[type='checkbox']").forEach(input => input.addEventListener("change",filter));
+        
+        document.querySelectorAll("input[type='checkbox']").forEach(input => input.addEventListener("change",filter));
 
         return;
         
