@@ -31,8 +31,17 @@ h3 {
   right: 0;
   width: calc(100vw - 320px);
   height: 100vh;
-  transition: width 1s;
+  transition: width .5s;
 }
+
+#filter {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  z-index: 99;
+}
+
+
 .marker {
   background-size: cover;
   width: 40px;
@@ -96,11 +105,11 @@ h3 {
   top: 0;
   min-height: 100vh;
   height: auto;
-  width: 340px;
+  width: 320px;
   padding: 10px;
   background-color: #FFEE00;
   overflow: scroll;
-  transition: left 1s;
+  transition: left .5s;
 
 }
 #info > img {
@@ -110,12 +119,11 @@ h3 {
 #info .description img {
   display: none;
 }
-
-#filter {
-  position: relative;
-  width: 50vw;
+.close{
+  position: absolute;
+  right: 0;
+  top: 0;
 }
-
 
 .button{
   display: inline-block;
@@ -165,11 +173,14 @@ h3 {
 .state_open_info{
 /*  open info panel  */
 }
+.state_open_info #panel{
+  left: -320px;
+}
 .state_open_info #info{
-  left: 320px;
+/*   left: 320px; */
 }
 .state_open_info #map{
-  width: calc(100vw - 640px);
+/*   width: calc(100vw - 640px); */
 }
 
 

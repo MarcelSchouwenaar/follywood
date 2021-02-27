@@ -23,7 +23,10 @@ async function createTagList() {
     tagLbl.className = "tagLbl";
 
     tagSpan.className = "tag";
-    tagSpan.innerHTML = tag;
+    
+    let markerIcon = markerIcons[tag] || markerIconDefault;
+    
+    tagSpan.innerHTML = markerIcon + " " + tag;
 
     tagEl.addEventListener("click", filterMarkers);
 

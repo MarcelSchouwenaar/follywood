@@ -26,6 +26,7 @@ async function addMarkers(){
       const infowindow = document.getElementById("info");
 
       infowindow.innerHTML = `
+        <a href="#" class='close' onclick="setState('state_closed_info')">sluiten</a>
         <h1>${ marker.properties.name }</h1>
         <img src='${ marker.properties.gx_media_links }' />
         <p class="description">
