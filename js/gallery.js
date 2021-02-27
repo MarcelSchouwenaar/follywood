@@ -1,13 +1,18 @@
 async function createGallery() {
-  const listEl = document.getElementById("list");
   
-  listEl.innerHTML = locations
+  const listEl = document.getElementById("list");
+ 
+  listEl.innerHTML = locations.data.features
     .map(location => {
-        return `
+        let el = `
           <div class="listItem" id="listItem_${location.properties.id}">
             <div class="listItemImg" onclick="" style="background-image:url('${ location.properties.gx_media_links }')"></div>
             <h3>${location.properties.name}</h3>
           </div>
-        `;
-    }).join("");
+        `        
+        return el;
+        })
+    .join("");
+  
+  return
 }

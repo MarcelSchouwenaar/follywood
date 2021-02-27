@@ -39,13 +39,13 @@ function filterGallery(){
   });
 
   const listItems = document.querySelectorAll(".listItem");
-  listItems.forEach(listItem => listItem.style.visibility = "hidden");
+  listItems.forEach(listItem => listItem.style.display = "none");
   
  //aantal locaties:    `<div> ${ visibleLocations.length } locaties </div>` + 
   
   visibleLocations.forEach(location => {
     let listItem = document.getElementById("listItem_"+location.properties.id);
-    if(listItem)  listItem.style.visibility = "visible";
+    if(listItem)  listItem.style.display = "inline-block";
   })
 }
 function filter(){
