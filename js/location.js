@@ -19,8 +19,10 @@ function showLocation(id){
       const infowindow = document.getElementById("info");
 
       infowindow.innerHTML = `
-        <h1>${ location.properties.name }</h1>
-        <img src='${ location.properties.gx_media_links }' />
+        <div class="header">
+          <h1>${ location.properties.name }</h1>
+          <img src='${ location.properties.gx_media_links }' />
+        </div>
         <p class="description">
           ${ location.properties.description}
           <br> — ${location.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}

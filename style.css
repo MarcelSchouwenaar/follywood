@@ -84,14 +84,12 @@ h3 {
     height: 44px;
     line-height: 44px;
     padding: 0 10px;
-    border: 1px solid red;
   }
 
 #list{
   position: absolute;
   left: 0;
   top: 44px;
-  background-color: #red;
   transition: left .5s;
   padding: 10px;
   width: 100%;
@@ -128,10 +126,15 @@ h3 {
     overflow: hidden;
     text-overflow: ellipsis;
   }
+#info 
 
 #info > img {
   width: 100%;
   height: auto;
+  transition: all .5s;
+}
+#info > h1 {
+  transition: all .5s;
 }
 
 .button{
@@ -178,7 +181,7 @@ h3 {
 }
 
 #toggle{
-  display: none;
+  visibility: hidden;
 }
 
 body[data-panel="up"]{}
@@ -249,12 +252,28 @@ body[data-panel="down"] .toggle-down{
     top: 20vh;
     height: 80vh;
   }
-
-  body[data-panel="up"] #map{
+  
+  body[data-panel="down"] #info img{
+    width: 33%;
+    float: left;
   }
- 
+  body[data-panel="down"] #info h1{
+    display: inline-block;
+    float: right;
+    width: 60%;
+  }
+  body[data-panel="down"] #info h1:after{
+    content: " ";
+    clear: both;
+    width: 100%;
+    border-bottom: 1px solid black;
+  }
+
+
+  
+
   #toggle{
-    display: block;
+    visibility: visible;
   }
   
   
