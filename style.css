@@ -9,6 +9,7 @@ html {
   line-height: 1.3em;
   font-weight: 400;
   background-color: #FFEE00;
+  overflow-x: hidden;
 }
 * {
   box-sizing: border-box;
@@ -28,7 +29,7 @@ h3 {
 #map {
   position: fixed;
   top: 0;
-  right: 0;
+  left: 0;
   width: calc(100vw - 320px);
   height: 100vh;
   transition: width .5s;
@@ -36,7 +37,7 @@ h3 {
 
 #filter {
   position: absolute;
-  right: 10px;
+  left: 10px;
   top: 10px;
   z-index: 99;
 }
@@ -61,7 +62,7 @@ h3 {
 
 #panel {
   position: absolute;
-  left: 0;
+  right: 0;
   top: 0;
   height: 100vh;
   width: 320px;
@@ -93,7 +94,7 @@ h3 {
 }
 #info{
   position: absolute;
-  left: 0px;
+  right: 0px;
   top: 0;
   min-height: 100vh;
   height: auto;
@@ -101,7 +102,7 @@ h3 {
   padding: 10px;
   background-color: #FFEE00;
   overflow: scroll;
-  transition: left .5s;
+  transition: right .5s;
 
 }
 #info > img {
@@ -165,7 +166,7 @@ h3 {
 /*  open info panel  */
 }
 .state_open_info #panel{
-  left: -320px;
+  right: -320px;
 }
 .state_open_info #info{
 /*   left: 320px; */
