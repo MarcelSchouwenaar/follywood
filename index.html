@@ -30,7 +30,7 @@
     <script type="text/javascript" src="js/emblem.js"></script>
     <script type="text/javascript" src="js/processLocations.js"></script>
   </head>
-  <body class="something">
+  <body class="state_list">
     <div id="map">
       <div id="filter"></div>
     </div>
@@ -73,31 +73,21 @@
       let menu = document.getElementById("menu");
 
       toggle.addEventListener("click",e => {
-       
-        let mapCenter = map.getCenter();
-        
-        setTimeout(() => {
-          console.log(mapCenter);
-          map.setCenter(mapCenter)
-        },100);
-        
-        if(body.className == "state_panel_up") return body.className = "state_panel_down";
-        body.className = "state_panel_up";
-        
+              
       });
      
       close.addEventListener("click",e => {
           
-         
+         setState("state_list")
       
       });
       menu.addEventListener("click",e => {
         
         
+        
       });
       
       
-
       fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
       	.then(response => response.text())
       	.then(kml => toGeoJSON.kml((new DOMParser()).parseFromString(kml, 'text/xml')))
