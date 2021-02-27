@@ -38,19 +38,15 @@ function filterGallery(){
     return bounds.contains(ll) && findCommonTags(location.properties.tags, currentFilter); // = true
   });
 
-  const listEl = document.getElementById("list");
+  const listItems = document.querySelectorAll(".listItem");
+  listItems.forEach(listItem => listItem.style.visibility = "hidden");
   
  //aantal locaties:    `<div> ${ visibleLocations.length } locaties </div>` + 
-
-  listEl.innerHTML = visibleLocations
-    .map(location => {
-        return `
-          <div class="listItem">
-            <div class="listItemImg" onclick="" style="background-image:url('${ location.properties.gx_media_links }')"></div>
-            <h3>${location.properties.name}</h3>
-          </div>
-        `;
-    }).join("");
+  
+  visibleLocations.forEach(location => {
+    let listItem = document.getElementById("listItem_"+location.properties.id);
+    if(listItem)  listItem.style.visibility = "visible";
+  })
 }
 function filter(){
   
