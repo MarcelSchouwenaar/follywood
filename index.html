@@ -35,12 +35,12 @@
       <div id="filter"></div>
     </div>
     <div id="panel">
-      <div id="topBar">
-        <div id="panelToggle">
-          toggle
-        </div>
-        <div id="infoClose">
+      <div id="topbar">
+        <div id="close">
           close
+        </div>
+        <div id="toggle">
+          toggle
         </div>
         <div id="menu">
           menu
@@ -65,12 +65,27 @@
       let locations = {};
       let map = null;
       
-      let toggle = document.getElementById("panelToggle");
+      let toggle = document.getElementById("toggle");
+      let body = document.getElementById("body");
+      let panel = document.getElementById("panel");
+
+
       toggle.addEventListener("click",e => {
+               
+        
+      });
+      let close = document.getElementById("close");
+      close.addEventListener("click",e => {
         
         
         
       });
+      let menu = document.getElementById("menu");
+      menu.addEventListener("click",e => {
+        
+        
+      });
+      
       
 
       fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")

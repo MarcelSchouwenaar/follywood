@@ -73,13 +73,17 @@ h3 {
   position: absolute;
   display: flex;
   flex-direction: row;
-  justify-items: space-around;
+  justify-content: space-between;
   height: 44px;
-  width: 100vw;
+  width: 100%;
   border-top: 1px solid black;
-  border-top: 1px solid black;
-
+  border-bottom: 1px solid black;
 }
+  #topbar > div{
+    height: 44px;
+    line-height: 44px;
+    padding: 0 10px;
+  }
 
 #list{
   position: absolute;
@@ -169,21 +173,21 @@ h3 {
   opacity: 1;
 }
 
-.state_closed_info{
-/*  default state   */
+.state_panel_up{}
+.state_panel_down{}
+.state_list{}
+.state_info{}
+
+.state_panel_up #panel{
+  
 }
-.state_open_info{
-/*  open info panel  */
+
+.state_panel_up #down{
+  
 }
-.state_open_info #list{
-  left: -100%;
-}
-.state_open_info #info{
-  left: 0;
-}
-.state_open_info #map{
-/*   width: calc(100vw - 640px); */
-}
+
+
+
 
 
 @media only screen and (max-width: 768px) {
@@ -201,6 +205,7 @@ h3 {
   #panel{
     position: absolute;
     left: 0;
+    margin-top: 80vh;
   }
   #info {
    

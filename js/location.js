@@ -19,7 +19,6 @@ function showLocation(id){
       const infowindow = document.getElementById("info");
 
       infowindow.innerHTML = `
-        <div class='close button' onclick="setState('state_closed_info')">sluiten</div>
         <h1>${ location.properties.name }</h1>
         <img src='${ location.properties.gx_media_links }' />
         <p class="description">
