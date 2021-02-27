@@ -245,6 +245,10 @@ body[data-panel="down"] .toggle-down{
   body {
     font-size: 16px;
   }
+  #toggle{
+    visibility: visible;
+  }
+  
   #map{
     position: fixed;
     top: 0;
@@ -252,19 +256,28 @@ body[data-panel="down"] .toggle-down{
     height: 80vh;
     width: 100vw;
   }
+  
   #panel{
-    
     height: 170px;
+  }
+  
+  body[data-panel="up"] #map{
+    height: 20vh;
   }
   
   body[data-panel="up"] #panel{
     height: 80vh;
   }
+  
+  
   body[data-panel="down"] #info .header{
     flex-direction: row;
     justify-content: space-between;
     height: 120px;
     align-items: top;
+  }
+  body[data-panel="down"] #info .header ~ *{
+    display: none;
   }
   
   body[data-panel="down"] #info .header > img{
@@ -279,8 +292,6 @@ body[data-panel="down"] .toggle-down{
     width: 100%;
   }
 
-  #toggle{
-    visibility: visible;
-  }
+  
 
 }

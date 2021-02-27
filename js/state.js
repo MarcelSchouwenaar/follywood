@@ -4,6 +4,12 @@ function togglePanel() {
   let state = body.dataset.panel;
   body.dataset.panel = (state == "up") ? "down" : "up";
   panel.scrollTop = 0;
+  
+  let mapCenter = map.getCenter();
+  setTimeout(() => {
+    console.log("recenter",mapCenter);
+     map.setCenter(mapCenter);
+  }, 1500);
 
 }
 
@@ -17,9 +23,4 @@ function setState(state) {
   
   if(state == "list") document.querySelectorAll(".marker_active").forEach(marker => marker.classList.remove("marker_active"));
 
-  let mapCenter = map.getCenter();
-  setTimeout(() => {
-    console.log(mapCenter);
-    map.setCenter(mapCenter);
-  }, 100);
 }

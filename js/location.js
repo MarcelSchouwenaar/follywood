@@ -8,7 +8,8 @@ function showLocation(id){
       
       if(!location) return;
   
-
+      console.log([ location.geometry.coordinates[0], location.geometry.coordinates[1] ]);
+  
       map.flyTo({
         center: [ location.geometry.coordinates[0], location.geometry.coordinates[1] ],
         zoom: newZoom
