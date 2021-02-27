@@ -60,14 +60,13 @@ h3 {
 }
 
 #panel {
-  position: absolute;
+  position: relative;
   right: 0;
   top: 0;
   width: 100vw;
   max-width: 480px;
   min-height: 100vh;
   background-color: #FE0;
-  overflow-x: hidden;
 }
 #topbar{
   position: absolute;
@@ -178,13 +177,6 @@ h3 {
 .state_list{}
 .state_info{}
 
-.state_panel_up #panel{
-  
-}
-
-.state_panel_up #down{
-  
-}
 
 
 
@@ -203,12 +195,23 @@ h3 {
     width: 100vw;
   }
   #panel{
-    position: absolute;
-    left: 0;
-    margin-top: 80vh;
+    top: 80vh;
   }
+  
+  .state_panel_up #panel{
+    top: 20vh;
+  }
+
+  .state_panel_up #map{
+    height: 20vh;
+  }
+  
+  
   #info {
    
+  }
+  #list{
+  
   }
   
   #filter {

@@ -65,22 +65,25 @@
       let locations = {};
       let map = null;
       
-      let toggle = document.getElementById("toggle");
-      let body = document.getElementById("body");
+      let body = document.body;
       let panel = document.getElementById("panel");
 
+      let toggle = document.getElementById("toggle");
+      let close = document.getElementById("close");
+      let menu = document.getElementById("menu");
 
       toggle.addEventListener("click",e => {
-               
-        
+        alert(body.className);
+        console.log(body.className);
+        if(body.className == "state_panel_up") return body.className = "state_panel_down";
+        body.className = "state_panel_up";
       });
-      let close = document.getElementById("close");
+     
       close.addEventListener("click",e => {
         
         
         
       });
-      let menu = document.getElementById("menu");
       menu.addEventListener("click",e => {
         
         
