@@ -49,13 +49,13 @@ h3 {
   cursor: pointer;
   font-size: 32px;
   text-align: center;
-  transtition: transform .2s;
-  transform-origin: 50% 50%;
-  border: 1px solid red;
+  transition: width .2s, height .2s, font-size .2s;
 }
 .marker_active {
   position: relative;
-  transform: scale(2);
+  width: 80px;
+  height: 80px;
+  font-size: 64px;
   z-index: 9999;
 }
 
