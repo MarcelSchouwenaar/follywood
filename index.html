@@ -68,13 +68,13 @@
       
       let body = document.body;
       let panel = document.getElementById("panel");
-
+    
       let toggle = document.getElementById("toggle");
       let close = document.getElementById("close");
       let menu = document.getElementById("menu");
 
       toggle.addEventListener("click",e => {
-        toggleState();      
+        togglePanel();      
       });
      
       close.addEventListener("click",e => {
@@ -83,6 +83,7 @@
       menu.addEventListener("click",e => {
 
       });
+      panel.addEventListener("")
       
       
       fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
