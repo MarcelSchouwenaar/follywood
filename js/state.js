@@ -1,8 +1,13 @@
 function setState(state){
   
-// .state_closed_info
-// .state_open_info
-  let body = document.querySelector("body");
+  
+// .state_panel_up{}
+// .state_panel_down{}
+// .state_list{}
+// .state_info{}
+
+  let body = document.body;
+  
   body.classList = "";
   body.className = state;
   

@@ -179,6 +179,29 @@ h3 {
 .state_list{}
 .state_info{}
 
+.state_list #list{
+  left: 0;
+}
+.state_list #info{
+  left: 100%;
+}
+.state_list #close{
+  display: none;
+}
+.state_info #list{
+  left: -100%;
+}
+.state_info #info{
+  left: 0;
+}
+.state_info #close{
+  display: block;
+}
+
+
+
+
+
 
 
 

@@ -73,16 +73,23 @@
       let menu = document.getElementById("menu");
 
       toggle.addEventListener("click",e => {
+       
         let mapCenter = map.getCenter();
-        console.log(body.className);
+        
+        setTimeout(() => {
+          console.log(mapCenter);
+          map.setCenter(mapCenter)
+        },100);
+        
         if(body.className == "state_panel_up") return body.className = "state_panel_down";
         body.className = "state_panel_up";
-        setTimeout(() => {map.setCenter(mapCenter)},50);
+        
       });
      
       close.addEventListener("click",e => {
-               
-        
+          
+         
+      
       });
       menu.addEventListener("click",e => {
         

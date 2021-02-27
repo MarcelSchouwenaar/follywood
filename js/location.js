@@ -30,7 +30,7 @@ function showLocation(id){
         </div>
       `;
       
-      setState("state_open_info");
+      setState("state_info");
 
       document.getElementById(id).classList.add("marker_active");
 
