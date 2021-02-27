@@ -84,6 +84,7 @@ h3 {
     height: 44px;
     line-height: 44px;
     padding: 0 10px;
+    border: 1px solid red;
   }
 
 #list{
@@ -113,6 +114,7 @@ h3 {
   float: left;
   width: 33%;
   min-width: 100px;
+  padding: 2px;
 }
   .listItemImg{
     width: 100%;
@@ -191,7 +193,7 @@ body[data-state="list"] #info{
   left: 100%;
 }
 body[data-state="list"] #close{
-  display: none;
+  visibility: hidden;
 }
 body[data-state="info"] #list{
   left: -100%;
@@ -200,11 +202,25 @@ body[data-state="info"] #info{
   left: 0;
 }
 body[data-state="info"] #close{
-  display: block;
+  visibility: visible;
 }
 
 
+body[data-panel="up"] .toggle-up{
+  display: none; 
+}
 
+body[data-panel="up"] .toggle-down{
+  display: inline-block; 
+}
+
+body[data-panel="down"] .toggle-up{
+  display: inline-block; 
+}
+
+body[data-panel="down"] .toggle-down{
+  display: none;
+}
 
 
 
@@ -235,7 +251,6 @@ body[data-state="info"] #close{
   }
 
   body[data-panel="up"] #map{
-    height: 20vh;
   }
  
   #toggle{
