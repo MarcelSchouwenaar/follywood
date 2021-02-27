@@ -18,7 +18,7 @@ function showLocation(id){
       document.querySelectorAll('.marker_active').forEach(el => el.classList.remove('marker_active'))
 
       const infowindow = document.getElementById("info");
-// https://www.google.com/maps/search/?api=1&query=centurylink+field
+
       infowindow.innerHTML = `
         <div class="header">
           <h1>${ location.properties.name }</h1>
@@ -29,7 +29,7 @@ function showLocation(id){
           <br> — ${location.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}
         </p>
         <p>
-          <a href="ttps://www.google.com/maps/search/?api=1&query=${ location.properties.name }," class="button">Details on Google Maps</a>
+          <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${location.geometry.coordinates[1]},${location.geometry.coordinates[0]}" class="button">Details on Google Maps</a>
         </p>
         <div>
           ${location.properties.tags.map(tag => `<span class='tag'>${tag}</span>`).join("")}
