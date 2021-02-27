@@ -1,24 +1,39 @@
 function toggleState(){
 
   let body = document.body;
-  let prevState = body.classList.split(" ");
+  let prevStates = body.classList.split(" ");
   
-  if(prevState.indexOf("state_panel_up") >= 0) return setState("state_panel_down");
+  if(prevStates.indexOf("state_panel_up") >= 0) return setState("state_panel_down");
   setState("state_panel_up");
     
 }
 
 function setState(state){
   
-  /*
+  let body = document.body;
+  let prevStates = body.classList.split(" ");
+      
+  if(state.indexOf("panel") >= 0){
+    prevState.forEach(prevState => {
+      if(prevState.indexOf("panel") >= 0) delete prevState;
+    });
+    let newState = prevState;
+    newStates.push(state);
+    return body.className = newStates.join(" ");
+  }
   
-  if state has to do with panel, swap out panel
-  if state has to do with info or list, s
+  if(state == "state_list") document.querySelectorAll('.marker_active').forEach(el => el.classList.remove('marker_active'))
+
+ prevState.forEach(prevState => {
+    if(prevState.indexOf("list") >= 0) delete prevState;
+    if(prevState.indexOf("info") >= 0) delete prevState;
+  });
+  let newState = prevState;
+  newStates.push(state);
+  return body.className = newStates.join(" ");
   
   
   
-  
-  */
   
 // .state_panel_up{}
 // .state_panel_down{}
@@ -31,7 +46,6 @@ function setState(state){
   
   body.classList = "";
   
-  if(state == "state_list") document.querySelectorAll('.marker_active').forEach(el => el.classList.remove('marker_active'))
   
   if(state == "state_panel_up"){
   }
