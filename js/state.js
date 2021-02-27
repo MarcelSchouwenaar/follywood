@@ -6,5 +6,8 @@ function setState(state){
   body.classList = "";
   body.className = state;
   
+  if(state == "state_closed_info") document.querySelectorAll('.marker_active').forEach(el => el.classList.remove('marker_active'))
+
+
   
 }
