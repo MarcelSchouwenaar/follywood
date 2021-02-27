@@ -10,8 +10,9 @@ html {
   font-weight: 400;
   background-color: #FFEE00;
   overflow-x: hidden;
+}
+body{
   min-height: -webkit-fill-available;
-
 }
 * {
   box-sizing: border-box;
@@ -40,34 +41,35 @@ h3 {
   transition: width .5s, height .5s;
 }
 
-#filter {
-  position: absolute;
-  left: 10px;
-  top: 10px;
-  z-index: 99;
-}
+  #filter {
+    position: absolute;
+    left: 10px;
+    top: 10px;
+    z-index: 99;
+  }
 
 
-.marker {
-  background-size: cover;
-  width: 40px;
-  height: 40px;
-  cursor: pointer;
-  font-size: 32px;
-  text-align: center;
-  transition: width .2s, height .2s, font-size .2s;
-}
-.marker_active {
-  position: relative;
-  width: 120px;
-  height: 120px;
-  font-size: 80px;
-}
+  .marker {
+    background-size: cover;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    font-size: 32px;
+    text-align: center;
+    transition: width .2s, height .2s, font-size .2s;
+  }
+  .marker_active {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    font-size: 80px;
+  }
 
 #panel {
   position: absolute;
   right: 0;
   bottom: 0;
+  flex-grow: 0;
   width: 100vw;
   max-width: 480px;
   height: 100vh;
