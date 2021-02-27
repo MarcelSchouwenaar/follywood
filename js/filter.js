@@ -26,7 +26,6 @@ function filterMarkers() {
     const tags = marker.dataset.tags.split(" ");
     marker.style.visibility = "hidden";
     if(findCommonTags(tags, currentFilter)) marker.style.visibility = "visible";
-      
   });
 }
 function filterGallery(){

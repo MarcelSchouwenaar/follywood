@@ -1,3 +1,13 @@
+function getHash(input){
+  var hash = 0, len = input.length;
+  for (var i = 0; i < len; i++) {
+    hash  = ((hash << 5) - hash) + input.charCodeAt(i);
+    hash |= 0; // to 32bit integer
+  }
+  return hash;
+}
+
+
 async function processLocations(_locations) {
   
   locations = {
@@ -21,9 +31,8 @@ async function processLocations(_locations) {
     }
     
     //produce hash
-    let id = [ marker.geometry.coordinates[0], marker.geometry.coordinates[1] ],
-
-
+    const id = getHash([ _location.geometry.coordinates[0], _location.geometry.coordinates[1] ].join(", "));
+    _location.properties.id = id;
     
     
     //clean up
