@@ -31,6 +31,7 @@ h3 {
   right: 0;
   width: 100vw;
   height: 100vh;
+  transition: width 1s;
 }
 .marker {
   background-size: cover;
@@ -67,6 +68,7 @@ h3 {
   background-color: #FFEE00EE;
   padding: 10px;
   overflow: scroll;
+
 }
 #list{
   background-color: #red;
@@ -98,6 +100,8 @@ h3 {
   padding: 10px;
   background-color: #FFEE00EE;
   overflow: scroll;
+  transition: left 1s;
+
 }
 #info > img {
   width: 100%;
