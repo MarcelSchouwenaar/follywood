@@ -52,12 +52,17 @@
       </div>
       <div id="info"></div>
       <div id="menu">
-        
-        Over Follywood<br>
-        Social media<br>
-        Suggesties<br>
-        Contact<br>
-      
+        <ul>
+          <li>
+            <label><input type="checkbox">Over Follywood</label>
+            <div>
+              Ingrepen veranderen het landschap. 
+            </div>
+          </li>
+          <li>Social media</li>
+          <li>Suggesties</li>
+          <li>Contact</li>
+        </ul>   
       
       </div>
       <div id="list"></div>
@@ -127,7 +132,8 @@
         map.on("zoomend",filter);
         map.on("moveend",filter);
         
-        document.querySelectorAll("input[type='checkbox']").forEach(input => input.addEventListener("change",filter));
+        let filterEl = document.getElementById("filter");
+        filterEl.querySelectorAll("input[type='checkbox']").forEach(input => input.addEventListener("change",filter));
 
         return;
         
