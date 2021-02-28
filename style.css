@@ -5,7 +5,7 @@ html {
   padding: 0;
   margin: 0;
   font-family: sans-serif;
-  font-size: 16px;
+  font-size: 20px;
   line-height: 1.3em;
   font-weight: 400;
   background-color: #FFEE00;
@@ -63,6 +63,7 @@ h3 {
     width: 120px;
     height: 120px;
     font-size: 80px;
+    z-index: 99;
   }
 
 #panel {
@@ -76,6 +77,7 @@ h3 {
   background-color: #FE0;
   transition: height .5s;
   overflow-x: hidden;
+  z-index: 999;
 }
 #topbar{
   position: absolute;
@@ -109,6 +111,17 @@ h3 {
 
 }
 #info{
+  position: absolute;
+  left: 100%;
+  top: 44px;
+  width: 100%;
+  transition: left .5s;
+  padding: 10px;
+  background-color: #FFEE00;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+#menu{
   position: absolute;
   left: 100%;
   top: 44px;
@@ -223,6 +236,15 @@ body[data-state="info"] #info{
 body[data-state="info"] #close{
   visibility: visible;
 }
+body[data-state="menu"] #menu{
+  left: 0;
+}
+body[data-state="menu"] #list{
+  left: -100%;
+}
+body[data-state="menu"] #close{
+  visibility: visible;
+}
 
 
 body[data-panel="up"] .toggle-up{
@@ -291,7 +313,7 @@ body[data-panel="down"] .toggle-down{
     width: 120px;
   }
   body[data-panel="down"] #info .header > h1{
-    font-size: 24px;
+    font-size: 1em;
   }
   body[data-panel="down"] #info h1:after{
     content: " ";

@@ -26,7 +26,7 @@ async function createTagList() {
     
     let markerIcon = markerIcons[tag] || markerIconDefault;
     
-    tagSpan.innerHTML = markerIcon + " " + tag;
+    tagSpan.innerHTML = tag;
 
     tagEl.addEventListener("click", filterMarkers);
 

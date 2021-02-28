@@ -46,11 +46,20 @@
           <span class="toggle-up">↑</span>
           <span class="toggle-down">↓</span>          
         </div>
-        <div id="menu">
+        <div id="menu-toggle">
           ☰
         </div>
       </div>
       <div id="info"></div>
+      <div id="menu">
+        
+        Over Follywood<br>
+        Social media<br>
+        Suggesties<br>
+        Contact<br>
+      
+      
+      </div>
       <div id="list"></div>
     </div>
 
@@ -74,17 +83,17 @@
     
       let toggle = document.getElementById("toggle");
       let close = document.getElementById("close");
-      let menu = document.getElementById("menu");
+      let menuToggle = document.getElementById("menu-toggle");
 
       toggle.addEventListener("click",e => {
         togglePanel();      
       });
      
       close.addEventListener("click",e => {
-         setState("list")
+        setState("list")
       });
-      menu.addEventListener("click",e => {
-
+      menuToggle.addEventListener("click",e => {
+        setState("menu")
       });
       
       
