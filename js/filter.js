@@ -58,10 +58,11 @@ function filterGallery(){
 }
 function filter(){
   
-  const urlParams = new URLSearchParams(window.location.search);
-  urlParams.set('filter', getCurrentFilter().join(","));
-  let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + "?" + urlParams;
-  window.history.pushState({path:newurl},'',newurl);
+//   const urlParams = new URLSearchParams(window.location.search);
+//   let tags = encodeURIComponent(JSON.stringify(getCurrentFilter()));
+//   urlParams.set('filter', tags);
+//   let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + "?" + urlParams;
+//   window.history.pushState({path:newurl},'',newurl);
   
   filterMarkers();
   filterGallery();

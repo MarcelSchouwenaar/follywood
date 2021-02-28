@@ -99,11 +99,11 @@
       let allTags = new Set(["kunst", "uitzicht", "tuin", "folly","pad"]);
       let markerIconDefault =  "📍";
       let markerIcons = {
-          "kunst": "🗿",
-          "uitzicht": "👀",
+          "kunst": "💊",
+          "uitzicht": "🪜",
           "tuin": "🌳",
           "folly": "🧱",
-          "pad": "🥾"
+          "pad": "👣"
       }
       let locations = {};
       let map = null;
@@ -124,6 +124,7 @@
       });
       menuToggle.addEventListener("click",e => {
         setState("menu")
+        togglePanel("up");
       });
       
       
