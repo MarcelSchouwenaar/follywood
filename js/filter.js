@@ -54,8 +54,14 @@ function filterGallery(){
     let listItem = document.getElementById("listItem_"+location.properties.id);
     if(listItem)  listItem.style.display = "inline-block";
   })
+   
 }
 function filter(){
+  
+  const urlParams = new URLSearchParams(window.location.search);
+  urlParams.set('filter', getCurrentFilter().join(","));
+  let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + "?" + urlParams;
+  window.history.pushState({path:newurl},'',newurl);
   
   filterMarkers();
   filterGallery();
