@@ -25,10 +25,10 @@ function filterMarkers() {
   allMarkers.forEach(marker => {
     const tags = marker.dataset.tags.split(" ");
     marker.style.visibility = "hidden";
-    // if(findCommonTags(tags, currentFilter)){
+    if(findCommonTags(tags, currentFilter)){
       marker.style.visibility = "visible";
       i++;
-    // }
+    }
   });
   console.log("currently showing",i,"markers");
 }
