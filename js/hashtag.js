@@ -1,5 +1,6 @@
 function getHashTags(inputText) {  
     let regex = /(?:^|\s)(?:#)([a-zA-Z\d]+)/gm;
+
     let matches = [];
     let match;
 
@@ -7,6 +8,8 @@ function getHashTags(inputText) {
         const strLowerCase = match[1].toLowerCase();
         matches.push(strLowerCase);
     }
+  
+  console.log(inputText, matches);
 
     return matches;
 }
