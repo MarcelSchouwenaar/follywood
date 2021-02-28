@@ -19,14 +19,18 @@ function getCurrentFilter() {
 function filterMarkers() {
   
   const currentFilter = getCurrentFilter();
-  
+  let i = 0;
   let allMarkers = document.querySelectorAll(".marker");
 
   allMarkers.forEach(marker => {
     const tags = marker.dataset.tags.split(" ");
     marker.style.visibility = "hidden";
-    if(findCommonTags(tags, currentFilter)) marker.style.visibility = "visible";
+    // if(findCommonTags(tags, currentFilter)){
+      marker.style.visibility = "visible";
+      i++;
+    // }
   });
+  console.log("currently showing",i,"markers");
 }
 function filterGallery(){
     
@@ -43,6 +47,9 @@ function filterGallery(){
   
  //aantal locaties:    `<div> ${ visibleLocations.length } locaties </div>` + 
   
+  console.log("currently showing",visibleLocations.length,"locations in gallery");
+
+
   visibleLocations.forEach(location => {
     let listItem = document.getElementById("listItem_"+location.properties.id);
     if(listItem)  listItem.style.display = "inline-block";

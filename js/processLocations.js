@@ -10,10 +10,13 @@ function getHash(input){
 
 async function processLocations(_locations) {
   
+  console.log("Number of locations",_locations.length);
+  
   locations = {
     type: "geojson",
     data: _locations
   };
+  let i = 0;
 
   locations.data.features.forEach(function(_location) {
     
@@ -21,6 +24,7 @@ async function processLocations(_locations) {
       _location.properties.description   = "";
       _location.properties.tags          = ["no-tag"];
       _location.properties.authors       = ["no-authors"];
+      i++
     } else {
       _location.properties.tags        = getHashTags(_location.properties.description);
       _location.properties.authors     = getAuthors(_location.properties.description);
@@ -36,13 +40,17 @@ async function processLocations(_locations) {
     
     
     //clean up
-    _location.properties.description = removeHashTags(_location.properties.description);
-    _location.properties.description = removeAuthors(_location.properties.description);
+    // _location.properties.description = removeHashTags(_location.properties.description);
+    // _location.properties.description = removeAuthors(_location.properties.description);
     _location.properties.description = _location.properties.description.replace(/<img[^>]*>/g,"")
 
 
     
   });
+  console.log("Number of locations",locations.data.features.length,"no-tag:",i);
+
+
+  
   
   
   return;

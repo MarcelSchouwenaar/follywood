@@ -1,14 +1,12 @@
 function showLocation(id){
 
       let newZoom = (map.getZoom() >= 11) ? map.getZoom() : 11;  
-
-      console.log("zoom",map.getZoom());
       
       let location = locations.data.features.find(location => location.properties.id == id);
       
       if(!location) return;
   
-      console.log([ location.geometry.coordinates[0], location.geometry.coordinates[1] ]);
+      console.log(location.properties, [ location.geometry.coordinates[0], location.geometry.coordinates[1] ]);
   
       map.flyTo({
         center: [ location.geometry.coordinates[0], location.geometry.coordinates[1] ],
