@@ -138,17 +138,28 @@ h3 {
   width: 100%;
   padding: 0;
   margin: 0;
+  overflow: hidden;
 }
   #menu li{
     border-bottom: 1px solid black;
     padding: 10px;
     transition: all .5s;
   }
-  #menu li > div{
-    display: none;
+  #menu h2{
+    margin-bottom: 0;
+  }
+  #menu li div{
+    margin-top: 1em;
+/*     display: none; */
+    max-height: 0;
+    transition: max-height 5s;
   }
   #menu li input:checked ~ div{
-    display: block;
+/*     display: block; */
+    max-height: 500px;
+  }
+  #menu input[type="checkbox"]{
+    display: none/;
   }
 
 
