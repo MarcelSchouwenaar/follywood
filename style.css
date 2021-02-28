@@ -26,6 +26,12 @@ h3 {
   margin: 0;
   margin-bottom: 1em;
 }
+h1{
+  font-size: 2em;
+}
+h2{
+  font-size: 1.5em;
+}
 .title{
   font-size: 6vw;
   text-align: center;
@@ -143,23 +149,20 @@ h3 {
   #menu li{
     border-bottom: 1px solid black;
     padding: 10px;
-    transition: all .5s;
   }
   #menu h2{
     margin-bottom: 0;
   }
   #menu li div{
     margin-top: 1em;
-/*     display: none; */
-    max-height: 0;
-    transition: max-height 5s;
+    display: none;
+
   }
   #menu li input:checked ~ div{
-/*     display: block; */
-    max-height: 500px;
+    display: block;
   }
   #menu input[type="checkbox"]{
-    display: none/;
+    display: none;
   }
 
 
@@ -213,6 +216,7 @@ h3 {
 }
 
 .tag {
+  font-size: 20px !important;
   display: inline-block;
   line-height: 32px;
   padding: 0 16px;
@@ -308,6 +312,9 @@ body[data-panel="down"] .toggle-down{
   #toggle{
     visibility: visible;
   }
+  .tag{
+    font-size: 1em !important;
+  }
   
   #map{
     position: fixed;
@@ -344,7 +351,7 @@ body[data-panel="down"] .toggle-down{
     width: 120px;
   }
   body[data-panel="down"] #info .header > h1{
-    font-size: 1em;
+    font-size: 1.5em;
   }
   body[data-panel="down"] #info h1:after{
     content: " ";
