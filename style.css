@@ -8,7 +8,7 @@ html {
   font-size: 14px;
   line-height: 1.3em;
   font-weight: 400;
-  background-color: #FFEE00;
+  background-color: #FFFF00;
   overflow-x: hidden;
 }
 body{
@@ -80,7 +80,7 @@ h2{
   width: 100vw;
   max-width: 480px;
   height: 100vh;
-  background-color: #FE0;
+  background-color: #FFFF00;
   transition: height .5s;
   overflow-x: hidden;
   z-index: 999;
@@ -113,7 +113,7 @@ h2{
   transition: left .5s;
   padding: 10px;
   width: 100%;
-  background-color: #FFEE00;
+  background-color: #FFFF00;
 
 }
 #info{
@@ -123,7 +123,7 @@ h2{
   width: 100%;
   transition: left .5s;
   padding: 16px;
-  background-color: #FFEE00;
+  background-color: #FFFF00;
   overflow-x: hidden;
   overflow-y: scroll;
 }
@@ -134,7 +134,7 @@ h2{
   width: 100%;
   transition: left .5s;
   padding: 0px;
-  background-color: #FFEE00;
+  background-color: #FFFF00;
   overflow-x: hidden;
   overflow-y: scroll;
 }
