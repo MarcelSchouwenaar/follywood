@@ -4,8 +4,8 @@ html {
   height: 100vh;
   padding: 0;
   margin: 0;
-  font-family: 'Roboto', sans-serif;  
-  font-size: 20px;
+  font-family: 'Inter', sans-serif;  
+  font-size: 14px;
   line-height: 1.3em;
   font-weight: 400;
   background-color: #FFEE00;
@@ -217,7 +217,7 @@ h2{
 
 .tag {
   font-family: 'Inter', sans-serif;
-  font-weight: 500;
+  font-weight: 400;
   text-transform: capitalize;
   font-size: 30px !important;
   letter-spacing: 0px;
