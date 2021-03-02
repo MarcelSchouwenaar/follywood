@@ -218,6 +218,7 @@ h2{
 .tag {
   font-family: 'Roboto', sans-serif;  
   font-size: 30px !important;
+  letter-spacing: 0px;
   display: inline-block;
   line-height: 30px;
   padding: 8px 24px 0px 24px;
