@@ -216,10 +216,11 @@ h2{
 }
 
 .tag {
+  font-family: 'Roboto', sans-serif;  
   font-size: 30px !important;
   display: inline-block;
   line-height: 30px;
-  padding: 6px 16px 0px 16px;
+  padding: 8px 24px 0px 24px;
   height: 48px;
   border-radius: 24px;
   margin: 0 .3em .3em 0;
@@ -315,7 +316,7 @@ body[data-panel="down"] .toggle-down{
     visibility: visible;
   }
   .tag{
-    /* font-size: 1em !important;
+    /* font-size: 1em !important; */
   }
   
   #map{
