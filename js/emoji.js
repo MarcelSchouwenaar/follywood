@@ -40,3 +40,8 @@ let newMarkerIcons = {
     architectuur: "🏢"
   }
 };
+
+function getIconAndTag(tag){
+  //first check if tag is in newMarkerIcons, return
+  
+}

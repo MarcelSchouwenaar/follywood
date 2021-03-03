@@ -6,6 +6,9 @@ function getHash(input){
   }
   return hash;
 }
+function findCommonTags(arr1, arr2) { 
+    return arr1.some(item => arr2.includes(item)) 
+} 
 
 
 async function processLocations(_locations) {
@@ -28,6 +31,7 @@ async function processLocations(_locations) {
     } else {
       _location.properties.tags        = getHashTags(_location.properties.description);
       _location.properties.authors     = getAuthors(_location.properties.description);
+      
     }
 
     if (!_location.properties.gx_media_links){
