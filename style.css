@@ -169,7 +169,7 @@ h2{
 
 .listItem{
   float: left;
-  width: 33%;
+  width: 50%;
   min-width: 100px;
   padding: 8px;
 }
@@ -320,6 +320,10 @@ body[data-panel="down"] .toggle-down{
   }
   .tag{
     /* font-size: 1em !important; */
+  }
+  .listItem{
+    width: 33%;
+    padding: 8px;
   }
   
   #map{
