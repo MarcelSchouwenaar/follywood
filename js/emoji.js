@@ -1,35 +1,3 @@
-/*
-
-uitzicht (view) 		
-        >	uitkijktoren 🗼
-				>	uitkijkpunt ⛰️
-
-kunst (art)		
-        >	land-art 🪨
-				>	abstract 📐
-				>	monument 🗽
-				>	geschiedenis 🗿
-
-tuin (garden)		
-        >	tuin 🌷
-				> park 🌳
-
-pad (path)		
-        >	bos 🌲
-				>	strand 🏝️
-				>	fietspad 🚲
-
-gebouw			
-        >	architectuur 🏢 (building)			
-        > kasteel 🏰
-				>	kerk ⛪
-				>	folly 🎪
-				>	fontein ⛲
-				>	speeltuin 🍄			
-			  > brug 🩹
-
-*/
-
 let newMarkerIcons = {
   uitzicht: {
     uitkijktoren: "🗼",
@@ -40,10 +8,24 @@ let newMarkerIcons = {
     "abstracte-kunst": "📐",
     abstract: "📐",
     monument: "🗽",
-    geschiedenis: "🗽"
+    geschiedenis: "🗿"
   },
-  "tuin" : {
-    "tuin" 🌷: "🌷",
-    "park" : "🌳"
+  tuin: {
+    tuin: "🌷",
+    park: "🌳"
+  },
+  pad: {
+    bos: "",
+    strand: "",
+    fietspad: ""
+  },
+  gebouw: {
+    kasteel: "🏰",
+    kerk: "⛪",
+    folly: "🎪",
+    water: "⛲",
+    speeltuin: "🍄",
+    brug: "🩹",
+    architectuur: "🏢"
   }
 };
