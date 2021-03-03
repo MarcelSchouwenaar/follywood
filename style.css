@@ -49,8 +49,8 @@ h2{
 
   #filter {
     position: absolute;
-    left: 20px;
-    top: 20px;
+    left: 3%;
+    top: 10px;
     z-index: 99;
   }
 
@@ -223,7 +223,7 @@ h2{
   letter-spacing: 0px;
   display: inline-block;
   line-height: 30px;
-  padding: 8px 24px 0px 24px;
+  padding: 4px 16px 0px 16px;
   height: 48px;
   border-radius: 24px;
   margin: 0 .3em .3em 0;
