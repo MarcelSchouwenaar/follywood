@@ -30,7 +30,7 @@ function showLocation(id){
           <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${location.geometry.coordinates[1]},${location.geometry.coordinates[0]}" class="button">Details on Google Maps</a>
         </p>
         <div>
-          ${location.properties.tags.map(tag => `<span class='tag'>${tag}</span>`).join("")}
+          <!-- ${location.properties.tags.map(tag => `<span class='tag'>${tag}</span>`).join("")} -->
         </div>
       `;
       

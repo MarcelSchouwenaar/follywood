@@ -5,6 +5,7 @@ let newMarkerIcons = {
   },
   kunst: {
     "land-art": "🪨",
+    "landart": "🪨",
     "abstracte-kunst": "📐",
     abstract: "📐",
     monument: "🗽",
