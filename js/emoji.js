@@ -15,42 +15,97 @@ let markerIcons = {
 
 
 let newMarkerIcons = {
-  uitzicht: {
-    uitkijktoren: "🗼",
-    uitkijkpunt: "⛰️"
-  },
-  kunst: {
-    "land-art": "🪨",
-    landart: "🪨",
-    "abstracte-kunst": "📐",
-    abstract: "📐",
-    monument: "🗽",
-    geschiedenis: "🗿"
-  },
-  tuin: {
-    tuin: "🌷",
-    park: "🌳"
-  },
-  pad: {
-    bos: "",
-    strand: "",
-    fietspad: ""
-  },
-  gebouw: {
-    kasteel: "🏰",
-    kerk: "⛪",
-    folly: "🎪",
-    water: "⛲",
-    speeltuin: "🍄",
-    brug: "🩹",
-    architectuur: "🏢"
-  }
+    // uitzicht
+    uitkijktoren: {
+      icon: "🗼",
+      parent: "uitzicht"
+    },
+    uitkijkpunt: {
+      icon: "⛰",
+      parent: "uitzicht"
+    },
+  // kunst
+    "land-art": {
+      icon: "🪨",
+      parent: "kunst"
+    },
+    landart: {
+      icon: "🪨",
+      parent: "kunst"
+    },
+    "abstracte-kunst": {
+      icon: "📐",
+      parent: "kunst"
+    },
+    abstract: {
+      icon: "📐",
+      parent: "kunst"
+    },
+    monument: {
+      icon: "🗽",
+      parent: "kunst"
+    },
+    geschiedenis: {
+      icon: "🗿",
+      parent: "kunst"
+    },
+
+    // tuin
+    tuin: {
+      icon: "🌷",
+      parent: "tuin"
+    },
+    park: {
+      icon: "🌳",
+      parent: "tuin"
+    },
+
+    // pad
+    bos: {
+      icon: "🏞",
+      parent: "pad"
+    },
+    strand: {
+      icon: "🏖",
+      parent: "pad"
+    },
+    fietspad: {
+      icon: "🚲",
+      parent: "pad"
+    },
+
+    // gebouw
+    kasteel: {
+      icon: "🏰",
+      parent: "gebouw"
+    },
+    kerk: {
+      icon: "⛪",
+      parent: "gebouw"
+    },
+    folly: {
+      icon: "🎪",
+      parent: "gebouw"
+    },
+    water: {
+      icon: "⛲",
+      parent: "gebouw"
+    },
+    speeltuin: {
+      icon: "🍄",
+      parent: "gebouw"
+    },
+    brug: {
+      icon: "🩹",
+      parent: "gebouw"
+    },
+    architectuur: {
+      icon: "🏢",
+      parent: "gebouw"
+    }
+  
 };
 
-let markerIconsTags = Object.entries(markerIcons).map(_ => _[0]);
-let newMarkerIconsLookup = Object.entries(newMarkerIcons).map((tag) => {
-  console.log("tag",tag);
-})
 
 function getIconAndTag(tags){
   //first check if tag is in newMarkerIcons, return icon
