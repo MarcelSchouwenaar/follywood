@@ -13,7 +13,6 @@ let markerIcons = {
   pad: "🌲"
 };
 
-let markerIconsTags = Object.entries(markerIcons).map(_ => _[0]);
 
 let newMarkerIcons = {
   uitzicht: {
@@ -48,11 +47,16 @@ let newMarkerIcons = {
   }
 };
 
+let markerIconsTags = Object.entries(markerIcons).map(_ => _[0]);
+let newMarkerIconsLookup = Object.entries(newMarkerIcons).map((tag) => {
+  console.log("tag",tag);
+})
+
 function getIconAndTag(tags){
   //first check if tag is in newMarkerIcons, return icon
   
-  if(findCommonTags(tags, markerIconsTags)){
-    
+  if(!findCommonTags(tags, markerIconsTags)){
+    //no top level tag found, so we'll add that one.
   }
   
   
