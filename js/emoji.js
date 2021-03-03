@@ -1,3 +1,13 @@
+let markerIconDefault = "📍";
+
+let markerIcons = {
+  kunst: "🗿",
+  uitzicht: "🗼",
+  tuin: "🌿",
+  gebouw: "🎪",
+  pad: "🌲"
+};
+
 let newMarkerIcons = {
   uitzicht: {
     uitkijktoren: "🗼",
@@ -5,7 +15,7 @@ let newMarkerIcons = {
   },
   kunst: {
     "land-art": "🪨",
-    "landart": "🪨",
+    landart: "🪨",
     "abstracte-kunst": "📐",
     abstract: "📐",
     monument: "🗽",

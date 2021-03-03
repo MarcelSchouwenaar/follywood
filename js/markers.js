@@ -4,6 +4,8 @@ async function addMarkers(){
 
     // create a HTML element for each feature
     let markerEl = document.createElement('div');
+    
+    //
 
     markerEl.className = 'marker';
     markerEl.id = marker.properties.id;

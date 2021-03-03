@@ -30,6 +30,7 @@
     <script type="text/javascript" src="js/location.js"></script>
     <script type="text/javascript" src="js/gallery.js"></script>
     <script type="text/javascript" src="js/state.js"></script>
+    <script type="text/javascript" src="js/emoji.js"></script>
     <script type="text/javascript" src="js/emblem.js"></script>
   </head>
   <body data-state="list" data-panel="down">
@@ -99,14 +100,7 @@
 
       mapboxgl.accessToken = 'pk.eyJ1IjoidG9vbmtvZWhvcnN0IiwiYSI6ImNqb2ZyYjhiZDAweWIzcXM2aWlhMmJxcGYifQ.OGRL7kejFrWD-MEazU8lTg';
       let allTags = new Set(["kunst", "uitzicht", "tuin", "gebouw","pad"]);
-      let markerIconDefault =  "📍";
-      let markerIcons = {
-          "kunst": "🗿",
-          "uitzicht": "🗼",
-          "tuin": "🌿",
-          "gebouw": "🎪",
-          "pad": "🌲"
-      }
+
       let locations = {};
       let map = null;
       
