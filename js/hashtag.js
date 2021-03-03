@@ -9,8 +9,6 @@ function getHashTags(inputText) {
         matches.push(strLowerCase);
     }
   
-  console.log(inputText, matches);
-
     return matches;
 }
 

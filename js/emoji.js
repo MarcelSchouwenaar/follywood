@@ -1,3 +1,8 @@
+function findCommonTags(arr1, arr2) { 
+    return arr1.some(item => arr2.includes(item)) 
+} 
+
+
 let markerIconDefault = "📍";
 
 let markerIcons = {
@@ -7,6 +12,8 @@ let markerIcons = {
   gebouw: "🎪",
   pad: "🌲"
 };
+
+let markerIconsTags = Object.entries(markerIcons).map(_ => _[0]);
 
 let newMarkerIcons = {
   uitzicht: {
@@ -41,7 +48,13 @@ let newMarkerIcons = {
   }
 };
 
-function getIconAndTag(tag){
-  //first check if tag is in newMarkerIcons, return
+function getIconAndTag(tags){
+  //first check if tag is in newMarkerIcons, return icon
   
+  if(findCommonTags(tags, markerIconsTags)){
+    
+  }
+  
+  
+  //returns completed list of tags and icon.
 }
