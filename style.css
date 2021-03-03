@@ -335,15 +335,15 @@ body[data-panel="down"] .toggle-down{
   }
   
   #panel{
-    height: 180px;
+    height: 120px;
   }
   
   body[data-panel="up"] #map{
-    height: 20vh;
+/*     height: 18vh; */
   }
   
   body[data-panel="up"] #panel{
-    height: 80vh;
+    height: 77vh;
   }
   
   

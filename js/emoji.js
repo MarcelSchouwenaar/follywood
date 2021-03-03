@@ -41,5 +41,9 @@ let newMarkerIcons = {
     abstract: "📐",
     monument: "🗽",
     geschiedenis: "🗽"
+  },
+  "tuin" : {
+    "tuin" 🌷: "🌷",
+    "park" : "🌳"
   }
 };
