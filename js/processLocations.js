@@ -47,6 +47,7 @@ async function processLocations(_locations) {
 
     
   });
+ 
   console.log("Number of locations",locations.data.features.length,"no-tag:",i);
 
 

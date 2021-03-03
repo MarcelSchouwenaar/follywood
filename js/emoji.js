@@ -108,12 +108,14 @@ let newMarkerIcons = {
 
 
 function getIconAndTag(tags){
-  //first check if tag is in newMarkerIcons, return icon
+  let newTags = tags;
   
-  if(!findCommonTags(tags, markerIconsTags)){
+  if(!findCommonTags(tags, allTags)){
     //no top level tag found, so we'll add that one.
+    
   }
   
+  return 
   
-  //returns completed list of tags and icon.
+  
 }
