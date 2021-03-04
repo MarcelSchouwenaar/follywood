@@ -371,6 +371,11 @@ body[data-panel="down"] .toggle-down{
   }
   
   body[data-panel="down"] #info .header > img{
+    display: none;
+    width: 120px;
+  }
+  body[data-panel="down"] #info .header > img:first-child{
+    display: inline-block;
     width: 120px;
   }
   body[data-panel="down"] #info .header > h1{
