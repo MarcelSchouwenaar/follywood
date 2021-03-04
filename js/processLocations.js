@@ -34,6 +34,9 @@ async function processLocations(_locations) {
       _location.properties.gx_media_links = "./img/placeholder.svg";
     }
     
+    _location.properties.icon          = markerIconDefault;
+
+    
     //produce hash
     const id = getHash([ _location.geometry.coordinates[0], _location.geometry.coordinates[1] ].join(", "));
     _location.properties.id = id;

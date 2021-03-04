@@ -71,6 +71,14 @@ let newMarkerIcons = {
       icon: "🌳",
       parent: "tuin"
     },
+    begraafplaats: {
+      icon: "🪦",
+      parent: "tuin"
+    },
+    speeltuin: {
+      icon: "🍄",
+      parent: "tuin"
+    },
 
     // pad
     bos: {
@@ -101,10 +109,6 @@ let newMarkerIcons = {
     },
     water: {
       icon: "⛲",
-      parent: "gebouw"
-    },
-    speeltuin: {
-      icon: "🍄",
       parent: "gebouw"
     },
     brug: {

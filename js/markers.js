@@ -5,11 +5,11 @@ async function addMarkers(){
     // create a HTML element for each feature
     let markerEl = document.createElement('div');
     
-    //
 
     markerEl.className = 'marker';
     markerEl.id = marker.properties.id;
-    markerEl.innerHTML = markerIcons[marker.properties.tags[0]] || markerIconDefault;
+    markerEl.innerHTML = marker.properties.icon;
+    // markerEl.innerHTML = markerIcons[marker.properties.tags[0]] || markerIconDefault;
     markerEl.dataset.tags = marker.properties.tags.join(" ");
     markerEl.dataset.authors = marker.properties.authors.join(" ");
 
