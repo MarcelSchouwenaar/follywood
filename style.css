@@ -101,9 +101,13 @@ h2{
     padding: 0 10px;
   }
 #title{
-  border-right: 1px solid black;
-  font-weight: 900;
-  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+/*   border-right: 1px solid black; */
+  text-transform: uppercase;
+  transition: left .5s;
+/*   display: none; */
 }
 
 #list{
@@ -289,6 +293,12 @@ body[data-state="menu"] #list{
 body[data-state="menu"] #close{
   visibility: visible;
 }
+
+body[data-state="menu"] #title,
+body[data-state="info"] #title{
+  left: -100%;
+}
+
 
 
 body[data-panel="up"] .toggle-up{
