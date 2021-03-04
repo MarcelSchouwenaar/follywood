@@ -44,9 +44,6 @@ async function processLocations(_locations) {
     const id = getHash([ _location.geometry.coordinates[0], _location.geometry.coordinates[1] ].join(", "));
     _location.properties.id = id;
    
-    if (_location.properties.images.length == 0){
-      _location.properties.images = ["./img/placeholder.svg"];
-    }
     
     //clean up
     _location.properties.description = removeHashTags(_location.properties.description);

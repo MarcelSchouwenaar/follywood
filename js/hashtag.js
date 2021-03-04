@@ -1,58 +1,56 @@
-function getHashTags(inputText) {  
-    let regex = /\#([a-zA-Z\d]+)/gm;
+function getHashTags(inputText) {
+  let regex = /\#([a-zA-Z\d]+)/gm;
 
-    let matches = [];
-    let match;
+  let matches = [];
+  let match;
 
-    while ((match = regex.exec(inputText))) {
-        const strLowerCase = match[1].toLowerCase();
-        matches.push(strLowerCase);
-    }
-  
-    return matches;
+  while ((match = regex.exec(inputText))) {
+    const strLowerCase = match[1].toLowerCase();
+    matches.push(strLowerCase);
+  }
+
+  return matches;
 }
 
-function getAuthors(inputText) {  
-    let regex = /(?:^|\s)(?:@)([a-zA-Z\d]+)/gm;
-    let matches = [];
-    let match;
+function getAuthors(inputText) {
+  let regex = /(?:^|\s)(?:@)([a-zA-Z\d]+)/gm;
+  let matches = [];
+  let match;
 
-    while ((match = regex.exec(inputText))) {
-        
-        const strLowerCase = match[1].charAt(0).toUpperCase() + match[1].slice(1);
-        matches.push(strLowerCase);
-    }
+  while ((match = regex.exec(inputText))) {
+    const strLowerCase = match[1].charAt(0).toUpperCase() + match[1].slice(1);
+    matches.push(strLowerCase);
+  }
 
-    return matches;
+  return matches;
 }
-function getImages(inputText) {  
-    let regex = /<img[^>]*>/g;
-    let matches = [];
-    let match;
+function getImages(inputText) {
+  let regex = /<img[^>]*>/g;
+  let matches = [];
+  let match;
 
-    while ((match = regex.exec(inputText))) {
-        
-        matches.push(match[1]);
-    }
+  while ((match = regex.exec(inputText))) {
+    matches.push(match[1]);
+  }
 
-    return matches;
+  return matches;
 }
 
-
-
-function removeHashTags(inputText){
-    let regex = new RegExp('#([^\\s]*)','g');
-    return inputText.replace(regex, '');
+function removeHashTags(inputText) {
+  let regex = new RegExp("#([^\\s]*)", "g");
+  return inputText.replace(regex, "");
 }
 
-function removeAuthors(inputText){
-    let regex = new RegExp('@([^\\s]*)','g');
-    return inputText.replace(regex, '');
+function removeAuthors(inputText) {
+  let regex = new RegExp("@([^\\s]*)", "g");
+  return inputText.replace(regex, "");
 }
-function removeImages(inputText){
-   let regex = new RegExp(/<img[^>]*>/g);
-   let regex2 = new RegExp(/src=/g);
-   inputText.replace(regex,'');
-   inputText.replace(regex2,'');
-   return inputText;
+function removeImages(inputText) {
+  let regex = /<img[^>]*>/g;
+  inputText = inputText.replace(regex, "");
+
+  let regex2 = /src=[^>]*>/g;
+  inputText = inputText.replace(regex2, "");
+
+  return inputText;
 }

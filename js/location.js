@@ -1,3 +1,8 @@
+function createImagesCarousel(images){
+  return;
+}
+
+
 function showLocation(id){
 
       let newZoom = (map.getZoom() >= 11) ? map.getZoom() : 11;  
@@ -21,7 +26,7 @@ function showLocation(id){
       infowindow.innerHTML = `
         <div class="header">
           <h1>${ location.properties.name }</h1>
-          <img src='${ location.properties.gx_media_links }' />
+          <img src='${ location.properties.gx_media_links[0] }' />
         </div>
         <p class="description">
           ${ location.properties.description} — ${location.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}
