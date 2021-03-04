@@ -49,3 +49,10 @@ function removeAuthors(inputText){
     let regex = new RegExp('@([^\\s]*)','g');
     return inputText.replace(regex, '');
 }
+function removeImages(inputText){
+   let regex = new RegExp(/<img[^>]*>/g);
+   let regex2 = new RegExp(/src=/g);
+   inputText.replace(regex,'');
+   inputText.replace(regex2,'');
+   return inputText;
+}

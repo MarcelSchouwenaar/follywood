@@ -31,7 +31,9 @@ async function processLocations(_locations) {
     }
 
     if (!_location.properties.gx_media_links){
-      _location.properties.gx_media_links = "./img/placeholder.svg";
+      _location.properties.gx_media_links = ["./img/placeholder.svg"];
+    } else {
+      _location.properties.gx_media_links = _location.properties.gx_media_links.split(" ");
     }
     
     _location.properties.tags          = getIconAndTag(_location.properties.tags).tags;
@@ -41,10 +43,7 @@ async function processLocations(_locations) {
     //produce hash
     const id = getHash([ _location.geometry.coordinates[0], _location.geometry.coordinates[1] ].join(", "));
     _location.properties.id = id;
-    
-    
-    _location.properties.description = _location.properties.description.replace(/src=/g,"<img src=")
-    _location.properties.images = getImages(_location.properties.description);
+   
     if (_location.properties.images.length == 0){
       _location.properties.images = ["./img/placeholder.svg"];
     }
@@ -52,8 +51,7 @@ async function processLocations(_locations) {
     //clean up
     _location.properties.description = removeHashTags(_location.properties.description);
     _location.properties.description = removeAuthors(_location.properties.description);
-    // _location.properties.description = _location.properties.description.replace(/<img[^>]*>/g,"")
-
+    _location.properties.description = removeImages(_location.properties.description);
     
   });
  
