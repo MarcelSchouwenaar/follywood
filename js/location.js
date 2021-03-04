@@ -43,7 +43,7 @@ function showLocation(id){
         <div class="header" id="header">
           <h1>${ location.properties.name }</h1>
           ${ (location.properties.gx_media_links.length > 1) ?
-            location.properties.gx_media_links.map((img,i) => `<img src='${img}' data-index='${i+1}/${location.properties.gx_media_links.length}'/>`).join(" ") :
+            location.properties.gx_media_links.map((img,i) => `<img src='${img}''/><span>${i+1}/${location.properties.gx_media_links.length}</span>`).join(" ") :
             `<img src='${location.properties.gx_media_links[0]}' />`
            }
            
