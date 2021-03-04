@@ -34,7 +34,8 @@ async function processLocations(_locations) {
       _location.properties.gx_media_links = "./img/placeholder.svg";
     }
     
-    _location.properties.icon          = markerIconDefault;
+    _location.properties.tags          = getIconAndTag(_location.properties.tags).tags;
+    _location.properties.icon          = getIconAndTag(_location.properties.tags).icon;
 
     
     //produce hash

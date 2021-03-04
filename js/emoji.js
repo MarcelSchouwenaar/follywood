@@ -127,15 +127,32 @@ function getIconAndTag(tags){
   let newTags = tags;
   let markerIcon = markerIconDefault;
   
-  if(!findCommonTags(tags, defaultTopLevelTags)){
+  let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","pad"];
+
+  
+  if(!findCommonTags(tags, _defaultTopLevelTags)){
     //no top level tag found, so we'll add that one.
     let missingTag = tags.find(tag => (newMarkerIcons[tag]));
-    if(missingTag){ newTags.push(missingTag.parent)} else { newTags.push("pad")};
+    if(missingTag){ 
+      newTags.push(missingTag.parent);
+    } else { 
+      newTags.push("pad");
+    };
   }
+  tags.reverse().forEach(tag => {
+    if(markerIcons[tag]) return markerIcon = markerIcons[tag];
+  })
+      
+  tags.reverse().forEach(tag => {
+    if(newMarkerIcons[tag]) return markerIcon = newMarkerIcons[tag].icon;
+  })
   
+
+
+    
   return {
     tags: newTags,
-    markerIcon: markerIcon
+    icon: markerIcon
   }
   
   
