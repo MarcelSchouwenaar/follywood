@@ -25,6 +25,20 @@ function getAuthors(inputText) {
 
     return matches;
 }
+function getImages(inputText) {  
+    let regex = /<img[^>]*>/g;
+    let matches = [];
+    let match;
+
+    while ((match = regex.exec(inputText))) {
+        
+        matches.push(match[1]);
+    }
+
+    return matches;
+}
+
+
 
 function removeHashTags(inputText){
     let regex = new RegExp('#([^\\s]*)','g');

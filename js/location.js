@@ -17,18 +17,16 @@ function showLocation(id){
 
       const infowindow = document.getElementById("info");
       const description = document.createElement("div");
-      description.innerHTML = `${ location.properties.description} — ${location.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}`;
-
-
 
       infowindow.innerHTML = `
         <div class="header">
           <h1>${ location.properties.name }</h1>
           <img src='${ location.properties.gx_media_links }' />
-        </div>`;
-  
-        
-       let x = `<p>
+        </div>
+        <p class="description">
+          ${ location.properties.description} — ${location.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}
+        </p>
+        <p>
           tags: ${location.properties.tags.map(tag => `<span class=''>${tag}</span>`).join(", ")}
         </p>
         <p>

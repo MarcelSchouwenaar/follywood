@@ -43,15 +43,16 @@ async function processLocations(_locations) {
     _location.properties.id = id;
     
     
+    _location.properties.description = _location.properties.description.replace(/src=/g,"<img src=")
+    _location.properties.images = getImages(_location.properties.description);
+    if (_location.properties.images.length == 0){
+      _location.properties.images = ["./img/placeholder.svg"];
+    }
+    
     //clean up
     _location.properties.description = removeHashTags(_location.properties.description);
     _location.properties.description = removeAuthors(_location.properties.description);
-    _location.properties.description = _location.properties.description.replace(/<img[^>]*>/g,"")
-
-    _location.properties.description = _location.properties.description.replace(/src=/g,"<img src=")
-
-    
-
+    // _location.properties.description = _location.properties.description.replace(/<img[^>]*>/g,"")
 
     
   });
