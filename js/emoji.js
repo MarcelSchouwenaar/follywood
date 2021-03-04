@@ -6,9 +6,9 @@
 let markerIconDefault = "📍";
 
 let markerIcons = {
-  kunst: "🗿",
+  kunst: "🎨",
   uitzicht: "🗼",
-  tuin: "🌿",
+  tuin: "🌻",
   gebouw: "🎪",
   pad: "🌲"
 };
@@ -34,11 +34,11 @@ let newMarkerIcons = {
     },
   // kunst
     "land-art": {
-      icon: "🪨",
+      icon: "🗿",
       parent: "kunst"
     },
     landart: {
-      icon: "🪨",
+      icon: "🗿",
       parent: "kunst"
     },
     "abstracte-kunst": {
@@ -54,7 +54,7 @@ let newMarkerIcons = {
       parent: "kunst"
     },
     geschiedenis: {
-      icon: "🗿",
+      icon: "⛲️",
       parent: "kunst"
     },
       kormeling: {
@@ -62,9 +62,9 @@ let newMarkerIcons = {
       parent: "kunst"
     },
 
-    // tuin
+    // tuin 
     tuin: {
-      icon: "🌷",
+      icon: "🌻",
       parent: "tuin"
     },
     park: {
@@ -72,7 +72,7 @@ let newMarkerIcons = {
       parent: "tuin"
     },
     begraafplaats: {
-      icon: "🪦",
+      icon: "😵",
       parent: "tuin"
     },
     speeltuin: {
@@ -140,7 +140,7 @@ function getIconAndTag(tags){
     };
   }
   
-  tags.forEach(tag => {
+  tags.reverse().forEach(tag => {
     if(markerIcons[tag]) markerIcon = markerIcons[tag];
   })
   
