@@ -139,17 +139,15 @@ function getIconAndTag(tags){
       newTags.push("pad");
     };
   }
-  tags.reverse().forEach(tag => {
-    if(markerIcons[tag]) return markerIcon = markerIcons[tag];
+  
+  tags.forEach(tag => {
+    if(markerIcons[tag]) markerIcon = markerIcons[tag];
   })
-      
+  
   tags.reverse().forEach(tag => {
     if(newMarkerIcons[tag]) return markerIcon = newMarkerIcons[tag].icon;
   })
-  
-
-
-    
+      
   return {
     tags: newTags,
     icon: markerIcon

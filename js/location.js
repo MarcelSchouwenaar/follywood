@@ -27,7 +27,7 @@ function showLocation(id){
           <br> — ${location.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}
         </p>
         <p>
-          <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${location.geometry.coordinates[1]},${location.geometry.coordinates[0]}" class="button">Details on Google Maps</a>
+          <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${location.geometry.coordinates[1]},${location.geometry.coordinates[0]}" class="button">details op Google Maps</a>
         </p>
         <div>
           <!-- ${location.properties.tags.map(tag => `<span class='tag'>${tag}</span>`).join("")} -->
