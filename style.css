@@ -203,6 +203,9 @@ h2{
 #info .header > h1 {
   transition: all .5s;
 }
+.tags{
+  opacity: .5;
+}
 
 .button{
   display: block;
@@ -240,9 +243,9 @@ h2{
   transition: all .25s;
 }
 #filter .tag:hover{
-  transform: translateY(0px);
-  background-color: white;
-  color: #999;
+  transform: scale(1.1);
+/*   background-color: white;
+  color: #999; */
 }
 #info .tag{
   border: 1px solid #ccc;
@@ -369,14 +372,13 @@ body[data-panel="down"] .toggle-down{
   body[data-panel="down"] #info .header ~ *{
     display: none;
   }
-  
-  body[data-panel="down"] #info .header > img{
-    display: none;
-    width: 120px;
   }
-  body[data-panel="down"] #info .header > img:first-child{
-    display: inline-block;
+  body[data-panel="down"] #info .header > img{
     width: 120px;
+  }  
+  body[data-panel="down"] #info .header > img:not(:first-of-type),
+  body[data-panel="down"] #info .header > span{
+    display: none;
   }
   body[data-panel="down"] #info .header > h1{
     font-size: 1.5em;

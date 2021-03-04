@@ -34,8 +34,8 @@ function showLocation(id){
         <p class="description">
           ${ location.properties.description} — ${location.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}
         </p>
-        <p>
-          tags: ${location.properties.tags.map(tag => `<span class=''>${tag}</span>`).join(", ")}
+        <p class='tags'>
+          ${location.properties.tags.map(tag => `<span class=''>${tag}</span>`).join(", ")}
         </p>
         <p>
           <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${location.geometry.coordinates[1]},${location.geometry.coordinates[0]}" class="button">details op Google Maps</a>
