@@ -5,16 +5,17 @@ function createImagesCarousel(){
   
   if(images.length <= 1) return;
   
+  infowindow.dataset.imagecarousel = "true";
   infowindow.dataset.image = 0;
+
   
   function nextImage(){
-    let currentImage = infowindow.dataset.image;
-    let nextImage = ((currentImage + 1) <  images.lenght) ? currentImage : 0;
-    infowindow.dataset.image = (currentImage)
+    let currentImage = parseInt(infowindow.dataset.image);
+    let nextImage = ((currentImage + 1) <  images.length) ? currentImage+1 : 0;
+    infowindow.dataset.image = nextImage;
   }
   
   images.forEach(image => image.addEventListener("click", nextImage));
-  
 
 }
 
@@ -45,6 +46,7 @@ function showLocation(id){
             location.properties.gx_media_links.map((img,i) => `<img src='${img}' /> <span>${i+1}/${location.properties.gx_media_links.length}</span>`).join(" ") :
             `<img src='${location.properties.gx_media_links[0]}' />`
            }
+           
         </div>
         <p class="description">
           ${ location.properties.description} — ${location.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}
