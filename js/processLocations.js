@@ -17,12 +17,12 @@ async function processLocations(_locations) {
   };
   let i = 0;
 
-  locations.data.features.forEach(function(_location) {
+  locations.data.features.reverse().forEach(function(_location) {
     
     if (!_location.properties.description || _location.properties.description == "") {
       _location.properties.description   = "";
       _location.properties.tags          = ["no-tag"];
-      _location.properties.authors       = ["no-authors"];
+      _location.properties.authors       = [""];
       i++
     } else {
       _location.properties.tags        = getHashTags(_location.properties.description);
@@ -46,7 +46,7 @@ async function processLocations(_locations) {
     //clean up
     _location.properties.description = removeHashTags(_location.properties.description);
     _location.properties.description = removeAuthors(_location.properties.description);
-    _location.properties.description = _location.properties.description.replace(/<img[^>]*>/g,"")
+    // _location.properties.description = _location.properties.description.replace(/<img[^>]*>/g,"")
 
 
     
