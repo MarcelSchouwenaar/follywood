@@ -200,6 +200,11 @@ h2{
   height: auto;
   transition: all .5s;
 }
+#info .header > img ~ span {
+  text-align: right;
+}
+
+
 #info .header > h1 {
   transition: all .5s;
 }
@@ -372,7 +377,7 @@ body[data-panel="down"] .toggle-down{
   body[data-panel="down"] #info .header ~ *{
     display: none;
   }
-  }
+  
   body[data-panel="down"] #info .header > img{
     width: 120px;
   }  

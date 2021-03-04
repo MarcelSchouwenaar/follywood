@@ -1,5 +1,17 @@
-function createImagesCarousel(images){
-  return;
+function createImagesCarousel(){
+  
+  const infowindow = document.getElementById("info");
+  const header = infowindow.getElementById("header");
+  let images = header.querySelectorAll("img");
+  
+  if(images.length <= 1) return;
+  
+  images.forEach((image, i) => {
+    image.addClass("thumb");
+    image.addEventListener("click",)
+  })
+  
+
 }
 
 
@@ -24,7 +36,7 @@ function showLocation(id){
       const description = document.createElement("div");
 
       infowindow.innerHTML = `
-        <div class="header">
+        <div class="header" id="header">
           <h1>${ location.properties.name }</h1>
           ${ (location.properties.gx_media_links.length > 1) ?
             location.properties.gx_media_links.map((img,i) => `<img src='${img}' /> <span>${i+1}/${location.properties.gx_media_links.length}</span>`).join(" ") :
@@ -41,6 +53,8 @@ function showLocation(id){
           <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${location.geometry.coordinates[1]},${location.geometry.coordinates[0]}" class="button">details op Google Maps</a>
         </p>
       `;
+  
+      
       
       setState("info");
 
