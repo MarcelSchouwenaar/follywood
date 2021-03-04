@@ -46,7 +46,11 @@ async function processLocations(_locations) {
     //clean up
     _location.properties.description = removeHashTags(_location.properties.description);
     _location.properties.description = removeAuthors(_location.properties.description);
-    // _location.properties.description = _location.properties.description.replace(/<img[^>]*>/g,"")
+    _location.properties.description = _location.properties.description.replace(/<img[^>]*>/g,"")
+
+    _location.properties.description = _location.properties.description.replace(/src=/g,"<img src=")
+
+    
 
 
     
