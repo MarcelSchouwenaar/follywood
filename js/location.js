@@ -26,7 +26,7 @@ function showLocation(id){
       infowindow.innerHTML = `
         <div class="header">
           <h1>${ location.properties.name }</h1>
-          <img src='${ location.properties.gx_media_links[0] }' />
+          ${location.properties.gx_media_links.map((img,i) => `<img src='${img}' /> <span>${i+1}/${location.properties.gx_media_links.length}</span>`).join(" ")}
         </div>
         <p class="description">
           ${ location.properties.description} — ${location.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}
