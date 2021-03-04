@@ -117,14 +117,18 @@ let newMarkerIcons = {
 
 function getIconAndTag(tags){
   let newTags = tags;
+  let markerIcon = markerIconDefault;
   
-  if(!findCommonTags(tags, allTags)){
+  if(!findCommonTags(tags, defaultTopLevelTags)){
     //no top level tag found, so we'll add that one.
-    let missingTag = tags.find()    
-    
+    let missingTag = tags.find(tag => (newMarkerIcons[tag]));
+    if(missingTag){ newTags.push(missingTag.parent)} else { newTags.push("pad")};
   }
   
-  return 
+  return {
+    tags: newTags,
+    markerIcon: markerIcon
+  }
   
   
 }

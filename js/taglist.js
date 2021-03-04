@@ -3,11 +3,7 @@ async function createTagList() {
   
   const filterEl = document.getElementById("filter");
 
-  // locations.data.features.forEach(function(_location) {
-  //   _location.properties.tags.forEach(allTags.add, allTags);
-  // });
-
-  allTags.forEach((tag, key, allTags) => {
+  defaultTopLevelTags.forEach((tag, key, allTags) => {
     
     let tagEl = document.createElement("input");
     let tagLbl = document.createElement("label");
