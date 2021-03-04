@@ -57,6 +57,10 @@ let newMarkerIcons = {
       icon: "🗿",
       parent: "kunst"
     },
+      kormeling: {
+      icon: "🏠",
+      parent: "kunst"
+    },
 
     // tuin
     tuin: {
