@@ -1,4 +1,4 @@
-function findCommonTags(arr1, arr2) { 
+ function findCommonTags(arr1, arr2) { 
     return arr1.some(item => arr2.includes(item)) 
 } 
 
@@ -21,6 +21,14 @@ let newMarkerIcons = {
       parent: "uitzicht"
     },
     uitkijkpunt: {
+      icon: "⛰",
+      parent: "uitzicht"
+    },
+    panorama: {
+      icon: "⛰",
+      parent: "uitzicht"
+    },
+    uitzichtpunt: {
       icon: "⛰",
       parent: "uitzicht"
     },
@@ -62,7 +70,7 @@ let newMarkerIcons = {
 
     // pad
     bos: {
-      icon: "🏞",
+      icon: "🌲",
       parent: "pad"
     },
     strand: {
@@ -112,6 +120,7 @@ function getIconAndTag(tags){
   
   if(!findCommonTags(tags, allTags)){
     //no top level tag found, so we'll add that one.
+    let missingTag = tags.find()    
     
   }
   
