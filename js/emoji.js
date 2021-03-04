@@ -6,7 +6,7 @@
 let markerIconDefault = "📍";
 
 let markerIcons = {
-  kunst: "🎨",
+  kunst: "📐",
   uitzicht: "🗼",
   tuin: "🌻",
   gebouw: "🎪",
