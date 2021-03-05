@@ -55,7 +55,7 @@ function showLocation(id){
           ${location.properties.tags.map(tag => `<span class=''>${tag}</span>`).join(", ")}
         </p>
         <p>
-          <a href="" class="button" onclick="favorites.add(${location.properties.id})">Toevoegen aan favorieten</a>
+          <div class="button" onclick="favorites.add(${location.properties.id})">Toevoegen aan favorieten</div>
         </p>
         <p>
           <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${location.geometry.coordinates[1]},${location.geometry.coordinates[0]}" class="button">details op Google Maps</a>
