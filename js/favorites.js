@@ -9,41 +9,43 @@ localStorage.prototype.getObject = function(key) {
 }
 
 const FAVORITES_STORE = "favorites_store";
-const STATUS = "favorites_store";
+const STATUS_NEW = "status_new";
+const STATUS_DONE = "status_done";
 
 
 let favorites = {
+  el: document.getElementById("favorites"),
   locations: function(){
+    if(!localStorage.getObject(FAVORITES_STORE)) return [];
     return localStorage.getObject(FAVORITES_STORE);
   },
   save: function(){
     localStorage.setObject(FAVORITES_STORE,this.locations);
   },
+  get: function(){
+    return this.locations();    
+  },
   add: function(id){
-    this.locations.push({
+    this.locations().push({
       location: id,
-      status: 
-    })
+      status: STATUS_NEW
+    });
+    this.save();
   },
   remove: function(id){
     
   },
   toggleStatus: function(id){
-    
+    let location = this.locations().find(loc => loc.id == id);
+    location.status = (location.status == STATUS_NEW) ? STATUS_DONE : STATUS_NEW;
+    this.save();
+  },
+  render: function(){
+    this.el.innerHTML = `
+      <ul>
+        ${this.locations().map(loc => {
+        }).join("")}
   }
   
 }
 
-
-
-// // Put the object into storage
-// localStorage.setItem('testObject', JSON.stringify(testObject));
-
-// // Retrieve the object from storage
-// var retrievedObject = localStorage.getItem('testObject');
-
-// console.log('retrievedObject: ', JSON.parse(retrievedObject));
-
-
-
-//
