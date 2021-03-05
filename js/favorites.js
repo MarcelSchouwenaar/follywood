@@ -1,20 +1,36 @@
 let localStorage = window.localStorage;
-let favorites = function(){
-  
-  
-  
-  this.get = function(){
-    return JSON.parse(localStorage.getItem("favorites"));
-  }
-  this.save = function(){
+
+localStorage.prototype.setObject = function(key, value) {
+    this.setItem(key, JSON.stringify(value));
+}
+
+localStorage.prototype.getObject = function(key) {
+    return JSON.parse(this.getItem(key));
+}
+
+const FAVORITES_STORE = "favorites_store";
+const STATUS = "favorites_store";
+
+
+let favorites = {
+  locations: function(){
+    return localStorage.getObject(FAVORITES_STORE);
+  },
+  save: function(){
+    localStorage.setObject(FAVORITES_STORE,this.locations);
+  },
+  add: function(id){
+    this.locations.push({
+      location: id,
+      status: 
+    })
+  },
+  remove: function(id){
+    
+  },
+  toggleStatus: function(id){
     
   }
-  this.add = function(id){
-    
-  }
-  this.remove = function(id){
-    
-  } 
   
 }
 
