@@ -43,8 +43,11 @@ let favorites = {
   render: function(){
     this.el.innerHTML = `
       <ul>
-        ${this.locations().map(loc => {
+        ${this.locations().map(loc => { 
+            
+            return `<li>${ loc.id }</li>`
         }).join("")}
+      </ul>`;
   }
   
 }
