@@ -3,35 +3,34 @@ const STATUS_NEW = "status_new";
 const STATUS_DONE = "status_done";
 
 let favorites = {
-  localStorage: window.localStorage,
-  setObject: function(key, value){
-     this.localStorage.setItem(key, JSON.stringify(value));
+  setObject: function(value){
+     window.localStorage.setItem(FAVORITES_STORE, JSON.stringify(value));
   },
-  getObject: function(key){
+  getObject: function(){
     try{  
-      console.log("in store: ",this.localStorage.getItem(key), typeof this.localStorage.getItem(key));
-      let store = (this.localStorage.getItem(key) !== "undefined") ? this.localStorage.getItem(key) : "[]";
+      let store = (window.localStorage.getItem(FAVORITES_STORE) === "undefined") ? "[]" : window.localStorage.getItem(FAVORITES_STORE);
+      console.log("Store",store);
       return JSON.parse(store);
     } 
     catch(err){ alert(err) };
   },
   locations: function(){
-    if(!this.getObject(FAVORITES_STORE)) return [];
-    return this.getObject(FAVORITES_STORE);
+    if(!this.getObject()) return [];
+    return this.getObject();
   },
-  save: function(){
-    this.setObject(FAVORITES_STORE,this.locations);
+  save: function(_locations){
+    this.setObject(_locations);
   },
   get: function(){
     return this.locations();    
   },
   add: function(id){
-    console.log()
-    this.locations().push({
+    let _locations = this.locations();
+    _locations.push({
       location: id,
       status: STATUS_NEW
     });
-    this.save();
+    this.save(_locations);
     this.render();
   },
   remove: function(id){
@@ -39,6 +38,7 @@ let favorites = {
     this.render();
   },
   toggleStatus: function(id){
+    
     let location = this.locations().find(loc => loc.id == id);
     location.status = (location.status == STATUS_NEW) ? STATUS_DONE : STATUS_NEW;
     this.save();
