@@ -31,20 +31,22 @@ let favorites = {
       status: STATUS_NEW
     });
     this.save();
+    this.render();
   },
   remove: function(id){
-    
+    this.save();
+    this.render();
   },
   toggleStatus: function(id){
     let location = this.locations().find(loc => loc.id == id);
     location.status = (location.status == STATUS_NEW) ? STATUS_DONE : STATUS_NEW;
     this.save();
+    this.render();
   },
   render: function(){
     this.el.innerHTML = `
       <ul>
         ${this.locations().map(loc => { 
-            
             return `<li>${ loc.id }</li>`
         }).join("")}
       </ul>`;
