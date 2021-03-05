@@ -3,14 +3,14 @@ const STATUS_NEW = "status_new";
 const STATUS_DONE = "status_done";
 
 let favorites = {
-  el: document.getElementById("favorites"),
   localStorage: window.localStorage,
   setObject: function(key, value){
      this.localStorage.setItem(key, JSON.stringify(value));
   },
   getObject: function(key){
     try{  
-      let store = this.localStorage.getItem(key) || "[]";
+      console.log("in store: ",this.localStorage.getItem(key), typeof this.localStorage.getItem(key));
+      let store = (this.localStorage.getItem(key) !== "undefined") ? this.localStorage.getItem(key) : "[]";
       return JSON.parse(store);
     } 
     catch(err){ alert(err) };
@@ -26,6 +26,7 @@ let favorites = {
     return this.locations();    
   },
   add: function(id){
+    console.log()
     this.locations().push({
       location: id,
       status: STATUS_NEW
@@ -43,10 +44,13 @@ let favorites = {
     this.save();
     this.render();
   },
-  render: function(){
-    this.el.innerHTML = `
+  render: function() {
+    const _locations = this.locations();
+    const el = document.getElementById("favorites");
+    
+    el.innerHTML = `
       <ul>
-        ${this.locations().map(loc => { 
+        ${_locations.map(loc => { 
             return `<li>${ loc.id }</li>`
         }).join("")}
       </ul>`;
