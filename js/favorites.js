@@ -26,6 +26,9 @@ let favorites = {
   },
   add: function(id){
     let _locations = this.locations();
+   
+    if(_locations.find(_loc => _loc.id == id)) return;
+    
     _locations.push({
       id: id,
       status: STATUS_NEW
