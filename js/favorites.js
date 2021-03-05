@@ -1,6 +1,22 @@
 let localStorage = window.localStorage;
-
-//JSON.
+let favorites = function(){
+  
+  
+  
+  this.get = function(){
+    return JSON.parse(localStorage.getItem("favorites"));
+  }
+  this.save = function(){
+    
+  }
+  this.add = function(id){
+    
+  }
+  this.remove = function(id){
+    
+  } 
+  
+}
 
 
 
