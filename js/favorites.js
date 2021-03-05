@@ -9,7 +9,7 @@ let favorites = {
   getObject: function(){
     try{  
       let store = (window.localStorage.getItem(FAVORITES_STORE) === "undefined") ? "[]" : window.localStorage.getItem(FAVORITES_STORE);
-      console.log("Store",store);
+      console.log("Store",store,JSON.parse(store));
       return JSON.parse(store);
     } 
     catch(err){ alert(err) };
@@ -27,7 +27,7 @@ let favorites = {
   add: function(id){
     let _locations = this.locations();
     _locations.push({
-      location: id,
+      id: id,
       status: STATUS_NEW
     });
     this.save(_locations);
@@ -38,10 +38,10 @@ let favorites = {
     this.render();
   },
   toggleStatus: function(id){
-    
-    let location = this.locations().find(loc => loc.id == id);
-    location.status = (location.status == STATUS_NEW) ? STATUS_DONE : STATUS_NEW;
-    this.save();
+    let _locations = this.locations();
+    let _location = _locations.find(loc => loc.id == id);
+    _location.status = (_location.status == STATUS_NEW) ? STATUS_DONE : STATUS_NEW;
+    this.save(_locations);
     this.render();
   },
   render: function() {
@@ -51,7 +51,7 @@ let favorites = {
     el.innerHTML = `
       <ul>
         ${_locations.map(loc => { 
-            return `<li>${ loc.id }</li>`
+            return `<li onclick="showLocation(${ loc.id })">${ loc.id }</li>`
         }).join("")}
       </ul>`;
   }
