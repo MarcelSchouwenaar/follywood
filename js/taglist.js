@@ -1,3 +1,5 @@
+let firstClick = true;
+
 async function createTagList() {
   //first we get all Tags
   
@@ -23,26 +25,24 @@ async function createTagList() {
     let markerIcon = markerIcons[tag] || markerIconDefault;
     
     tagSpan.innerHTML = tag;
+    
 
-    tagEl.addEventListener("click", filterMarkers);
+    tagEl.addEventListener("click", e => {
+        
+      if(firstClick){
+        filterEl.querySelectorAll("input[type=checkbox]").forEach(tag => tag.checked = false);
+        tagEl.checked = true;
+        firstClick = false;
+      }
+      
+      filterMarkers()
+    });
 
     tagLbl.appendChild(tagEl);
     tagLbl.appendChild(tagSpan);
 
     filterEl.appendChild(tagLbl);
   });
-  
-// const selectAll = document.getElementById("selectAll");
-//   selectAll.addEventListener("click",e => {
-//       filterEl.querySelectorAll("input[type=checkbox]").forEach(el => el.checked = true);
-//       filterMarkers();
-//   })
-//   const deSelectAll = document.getElementById("deSelectAll");
-//     deSelectAll.addEventListener("click",e => {
-//       filterEl.querySelectorAll("input[type=checkbox]").forEach(el => el.checked = false);
-//       filterMarkers();
-
-//   })
   
     
 
