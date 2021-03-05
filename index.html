@@ -56,8 +56,11 @@
       <div id="info"></div>
       <div id="list"></div>
       <div id="menu">
+        <h2>
+           Favorieten
+        </h2>
         <div id="favorites">
-           favorites!
+           Nog geen favorieten
         </div>
         <ul>
           <li>
@@ -153,8 +156,11 @@
         
       	map.on("load", addMarkers);
       	map.on("load", filter);
+      	favorites.render();
+
         map.on("zoomend",filter);
         map.on("moveend",filter);
+
         
         let filterEl = document.getElementById("filter");
         filterEl.querySelectorAll("input[type='checkbox']").forEach(input => input.addEventListener("change",filter));

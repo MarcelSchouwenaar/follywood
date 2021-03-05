@@ -44,14 +44,16 @@ let favorites = {
     this.save(_locations);
     this.render();
   },
-  render: function() {
-    const _locations = this.locations();
+  render: function(){
+    
+    let _locations = this.locations();
     const el = document.getElementById("favorites");
     
     el.innerHTML = `
       <ul>
-        ${_locations.map(loc => { 
-            return `<li onclick="showLocation(${ loc.id })">${ loc.id }</li>`
+        ${_locations.map(_loc => { 
+            let loc = locations.data.features.find(loc => loc.properties.id == _loc.id );
+            return `<li onclick="showLocation(${ loc.properties.id })">${ loc.properties.name }</li>`
         }).join("")}
       </ul>`;
   }
