@@ -9,7 +9,11 @@ let favorites = {
      this.localStorage.setItem(key, JSON.stringify(value));
   },
   getObject: function(key){
-    return JSON.parse(this.localStorage.getItem(key));
+    try{  
+      let store = this.localStorage.getItem(key) || "[]";
+      return JSON.parse(store);
+    } 
+    catch(err){ alert(err) };
   },
   locations: function(){
     if(!this.getObject(FAVORITES_STORE)) return [];
