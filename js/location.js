@@ -24,6 +24,8 @@ function showLocation(id){
 
       let newZoom = (map.getZoom() >= 11) ? map.getZoom() : 11;  
       
+  
+      
       let location = locations.data.features.find(location => location.properties.id == id);
       
       if(!location) return;
