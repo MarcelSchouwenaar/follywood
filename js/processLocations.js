@@ -35,9 +35,10 @@ async function processLocations(_locations) {
     } else {
       _location.properties.gx_media_links = _location.properties.gx_media_links.split(" ");
     }
-    
-    _location.properties.tags          = getIconAndTag(_location.properties.tags).tags;
-    _location.properties.icon          = getIconAndTag(_location.properties.tags).icon;
+   
+    let locationIconAndTag             = getIconAndTag(_location.properties.tags);
+    _location.properties.tags          = locationIconAndTag.tags;
+    _location.properties.icon          = locationIconAndTag.icon;
 
     
     //produce hash
@@ -49,6 +50,10 @@ async function processLocations(_locations) {
     _location.properties.description = removeHashTags(_location.properties.description);
     _location.properties.description = removeAuthors(_location.properties.description);
     _location.properties.description = removeImages(_location.properties.description);
+    
+    if(_location.properties.name == "uitkijktoren Puyenbroeck"){
+      console.log(_location.properties)
+    }
     
   });
  

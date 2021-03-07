@@ -142,10 +142,10 @@ function getIconAndTag(tags) {
       newTags.push("pad");
     }
   }
-
+  let r = (Math.random()*1000).toFixed(2)
   tags.reverse().forEach(tag => {
       
-    if(tag == "uitkijk") console.log("uitkijk 2:",markerIcons[tag])
+    // if(tag == "uitkijk") console.log("uitkijk 2:",r,newMarkerIcons[tag].icon)
 
 
     if (markerIcons[tag]) markerIcon = markerIcons[tag];
@@ -153,7 +153,7 @@ function getIconAndTag(tags) {
 
   tags.reverse().forEach(tag => {
     if (newMarkerIcons[tag]){ 
-      if(tag == "uitkijk") console.log("uitkijk:",newMarkerIcons[tag].icon)
+      // if(tag == "uitkijk") console.log("uitkijk:",r,newMarkerIcons[tag].icon)
       // console.log("new marker icon:",newMarkerIcons[tag].icon);
       markerIcon = newMarkerIcons[tag].icon;
     }
