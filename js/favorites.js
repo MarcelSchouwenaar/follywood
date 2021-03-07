@@ -21,6 +21,11 @@ let favorites = {
   save: function(_locations){
     this.setObject(_locations);
   },
+  check: function(id){
+     let _locations = this.locations();
+     if(_locations.find(_loc => _loc.id == id)) return true;
+    return false;
+  },
   get: function(){
     return this.locations();    
   },
