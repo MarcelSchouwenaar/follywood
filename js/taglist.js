@@ -44,9 +44,14 @@ async function createTagList() {
     filterEl.appendChild(tagLbl);
   });
   
-  filterEl.appendChild(`
-    <
-  `)
+  
+//     let favBtn = document.createElement("span");
+
+//     favBtn.className = "favBtn";
+//     favBtn.innerHTML = "❤️";
+//     favBtn.checked = true;
+  
+//     filterEl.append(favBtn);
 
   return locations;
 }

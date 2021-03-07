@@ -174,10 +174,6 @@ h2{
   #favorites{
     margin: 0 -10px;
   }
-  #favorites li{
-    border-bottom: none;
-    border-top: 1px solid black;
-  }
 
   #menu h2{
     margin-bottom: 0;
@@ -192,6 +188,16 @@ h2{
   }
   #menu input[type="checkbox"]{
     display: none;
+  }
+
+  #favorites li{
+    border-bottom: none;
+    border-top: 1px solid black;
+  }
+  .remove-favorite{
+    float: right;
+    width: 32px;
+    text-align: center;
   }
 
 
@@ -291,6 +297,7 @@ h2{
   color: white;
   opacity: 0.8;
 }
+
 
 #toggle{
   visibility: hidden;
