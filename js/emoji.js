@@ -1,7 +1,6 @@
- function findCommonTags(arr1, arr2) { 
-    return arr1.some(item => arr2.includes(item)) 
-} 
-
+function findCommonTags(arr1, arr2) {
+  return arr1.some(item => arr2.includes(item));
+}
 
 let markerIconDefault = "📍";
 
@@ -13,145 +12,139 @@ let markerIcons = {
   pad: "🌲"
 };
 
-
 let newMarkerIcons = {
-    // uitzicht
-    uitkijktoren: {
-      icon: "🗼",
-      parent: "uitzicht"
-    },
-    uitkijkpunt: {
-      icon: "⛰",
-      parent: "uitzicht"
-    },
-    panorama: {
-      icon: "⛰",
-      parent: "uitzicht"
-    },
-    uitzichtpunt: {
-      icon: "⛰",
-      parent: "uitzicht"
-    },
+  // uitzicht
+  uitkijktoren: {
+    icon: "🗼",
+    parent: "uitzicht"
+  },
+  uitkijkpunt: {
+    icon: "⛰",
+    parent: "uitzicht"
+  },
+  panorama: {
+    icon: "⛰",
+    parent: "uitzicht"
+  },
+  uitzichtpunt: {
+    icon: "⛰",
+    parent: "uitzicht"
+  },
   // kunst
-    "land-art": {
-      icon: "🗿",
-      parent: "kunst"
-    },
-    landart: {
-      icon: "🗿",
-      parent: "kunst"
-    },
-    "abstracte-kunst": {
-      icon: "📐",
-      parent: "kunst"
-    },
-    abstract: {
-      icon: "📐",
-      parent: "kunst"
-    },
-    monument: {
-      icon: "🗽",
-      parent: "kunst"
-    },
-    geschiedenis: {
-      icon: "⛲️",
-      parent: "kunst"
-    },
-      kormeling: {
-      icon: "🏠",
-      parent: "kunst"
-    },
+  "land-art": {
+    icon: "🗿",
+    parent: "kunst"
+  },
+  landart: {
+    icon: "🗿",
+    parent: "kunst"
+  },
+  "abstracte-kunst": {
+    icon: "📐",
+    parent: "kunst"
+  },
+  abstract: {
+    icon: "📐",
+    parent: "kunst"
+  },
+  monument: {
+    icon: "🗽",
+    parent: "kunst"
+  },
+  geschiedenis: {
+    icon: "⛲️",
+    parent: "kunst"
+  },
+  kormeling: {
+    icon: "🏠",
+    parent: "kunst"
+  },
 
-    // tuin 
-    tuin: {
-      icon: "🌷",
-      parent: "tuin"
-    },
-    park: {
-      icon: "🌳",
-      parent: "tuin"
-    },
-    begraafplaats: {
-      icon: "😵",
-      parent: "tuin"
-    },
-    speeltuin: {
-      icon: "🍄",
-      parent: "tuin"
-    },
+  // tuin
+  tuin: {
+    icon: "🌷",
+    parent: "tuin"
+  },
+  park: {
+    icon: "🌳",
+    parent: "tuin"
+  },
+  begraafplaats: {
+    icon: "😵",
+    parent: "tuin"
+  },
+  speeltuin: {
+    icon: "🍄",
+    parent: "tuin"
+  },
 
-    // pad
-    bos: {
-      icon: "🌲",
-      parent: "pad"
-    },
-    strand: {
-      icon: "🏖",
-      parent: "pad"
-    },
-    fietspad: {
-      icon: "🚲",
-      parent: "pad"
-    },
+  // pad
+  bos: {
+    icon: "🌲",
+    parent: "pad"
+  },
+  strand: {
+    icon: "🏖",
+    parent: "pad"
+  },
+  fietspad: {
+    icon: "🚲",
+    parent: "pad"
+  },
 
-    // gebouw
-    kasteel: {
-      icon: "🏰",
-      parent: "gebouw"
-    },
-    kerk: {
-      icon: "⛪",
-      parent: "gebouw"
-    },
-    folly: {
-      icon: "🎪",
-      parent: "gebouw"
-    },
-    water: {
-      icon: "⛲",
-      parent: "gebouw"
-    },
-    brug: {
-      icon: "🩹",
-      parent: "gebouw"
-    },
-    architectuur: {
-      icon: "🏢",
-      parent: "gebouw"
-    }
-  
+  // gebouw
+  kasteel: {
+    icon: "🏰",
+    parent: "gebouw"
+  },
+  kerk: {
+    icon: "⛪",
+    parent: "gebouw"
+  },
+  folly: {
+    icon: "🎪",
+    parent: "gebouw"
+  },
+  water: {
+    icon: "⛲",
+    parent: "gebouw"
+  },
+  brug: {
+    icon: "🩹",
+    parent: "gebouw"
+  },
+  architectuur: {
+    icon: "🏢",
+    parent: "gebouw"
+  }
 };
 
-
-function getIconAndTag(tags){
+function getIconAndTag(tags) {
   let newTags = tags;
   let markerIcon = markerIconDefault;
-  
-  let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","pad"];
 
-  
-  if(!findCommonTags(tags, _defaultTopLevelTags)){
+  let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw", "pad"];
+
+  if (!findCommonTags(tags, _defaultTopLevelTags)) {
     //no top level tag found, so we'll add that one.
-    let missingTag = tags.find(tag => (newMarkerIcons[tag]));
-    if(missingTag){ 
+    let missingTag = tags.find(tag => newMarkerIcons[tag]);
+    if (missingTag) {
       newTags.push(missingTag.parent);
-    } else { 
+    } else {
       newTags.push("pad");
-    };
+    }
   }
-  
+
   tags.reverse().forEach(tag => {
-    if(markerIcons[tag]) markerIcon = markerIcons[tag];
-  })
-  
+    if (markerIcons[tag]) markerIcon = markerIcons[tag];
+  });
+
   tags.reverse().forEach(tag => {
-    if(newMarkerIcons[tag]) return markerIcon = newMarkerIcons[tag].icon;
-  })
-      
+    if (newMarkerIcons[tag]) return (markerIcon = newMarkerIcons[tag].icon);
+  });
+
   return {
     tags: newTags,
     icon: markerIcon
-  }
-  
-  
+  };
 }
