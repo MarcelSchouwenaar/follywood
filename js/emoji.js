@@ -22,10 +22,10 @@ let newMarkerIcons = {
     icon: "⛰",
     parent: "uitzicht"
   },  
-  // uitkijk: {
-  //   icon: "🗼",
-  //   parent: "uitzicht"
-  // },
+  uitkijk: {
+    icon: "🗼",
+    parent: "uitzicht"
+  },
   panorama: {
     icon: "⛰",
     parent: "uitzicht"
