@@ -22,10 +22,10 @@ let newMarkerIcons = {
     icon: "⛰",
     parent: "uitzicht"
   },  
-  uitkijk: {
-    icon: "🗼",
-    parent: "uitzicht"
-  },
+  // uitkijk: {
+  //   icon: "🗼",
+  //   parent: "uitzicht"
+  // },
   panorama: {
     icon: "⛰",
     parent: "uitzicht"
@@ -130,25 +130,28 @@ let newMarkerIcons = {
 function getIconAndTag(tags) {
   let newTags = tags;
   let markerIcon = markerIconDefault;
+  let r = (Math.random()*1000).toFixed(2)
+
+
 
   let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw", "pad"];
 
   if (!findCommonTags(tags, _defaultTopLevelTags)) {
     //no top level tag found, so we'll add that one.
-    let missingTag = tags.find(tag => newMarkerIcons[tag]);
+   
+    let missingTag = tags.find(tag => {
+      if(tag == "uitkijk") console.log("uitkijk:",r,newMarkerIcons[tag])
+      return newMarkerIcons[tag].parent;
+    });
     if (missingTag) {
-      newTags.push(missingTag.parent);
+      newTags.push(missingTag);
     } else {
       newTags.push("pad");
     }
   }
-  let r = (Math.random()*1000).toFixed(2)
+ 
   tags.reverse().forEach(tag => {
-      
-    // if(tag == "uitkijk") console.log("uitkijk 2:",r,newMarkerIcons[tag].icon)
-
-
-    if (markerIcons[tag]) markerIcon = markerIcons[tag];
+     if (markerIcons[tag]) markerIcon = markerIcons[tag];
   });
 
   tags.reverse().forEach(tag => {
