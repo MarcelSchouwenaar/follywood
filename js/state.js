@@ -19,8 +19,13 @@ function setState(state) {
   body.dataset.state = state;
   panel.scrollTop = 0;
 
-  if (state == "list")
+  if (state == "list"){
     document
       .querySelectorAll(".marker_active")
       .forEach(marker => marker.classList.remove("marker_active"));
+
+    const url = new URL(window.location.href.split('?')[0]);
+    window.history.pushState({}, '', url);
+  
+  }
 }

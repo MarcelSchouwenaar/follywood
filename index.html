@@ -58,12 +58,17 @@
       <div id="list"></div>
       <div id="menu">
         <ul>
-          <li><h2>Favorieten</h2></li>
-        </ul>
-        <div id="favorites">
-           Nog geen favorieten
-        </div>
-        <ul>
+          <li>
+            <label for="menu-favorites">
+              <h2>
+                Favorieten
+              </h2>
+            </label>
+            <input id="menu-favorites" type="checkbox">
+            <div id="favorites">
+               Nog geen favorieten
+            </div>
+          </li>
           <li>
             <label for="menu-over">
               <h2>
@@ -159,9 +164,11 @@
      
       function goToLocation(){
         let params = (new URL(document.location)).searchParams;
-        let id = params.get('id'); // is the string "Jonathan Smith".
+        let id = params.get('id'); 
         if(id){
           showLocation(id, "pageLoad");
+        }else{
+          setState("list");
         }
       }
       
@@ -179,6 +186,9 @@
       	map.on("load", addEmblem);
       	map.on("load", filter);
       	map.on("load", goToLocation);
+        window.addEventListener('popstate', goToLocation);
+
+
 
 
       	favorites.render();
