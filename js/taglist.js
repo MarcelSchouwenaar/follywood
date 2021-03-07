@@ -44,7 +44,9 @@ async function createTagList() {
     filterEl.appendChild(tagLbl);
   });
   
-    
+  filterEl.appendChild(`
+    <
+  `)
 
   return locations;
 }

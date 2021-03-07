@@ -9,8 +9,9 @@ async function addMarkers(){
     markerEl.className = 'marker';
     markerEl.id = marker.properties.id;
     
-    
     markerEl.innerHTML = marker.properties.icon;
+    
+    if(favorites.check(marker.properties.id)) markerEl.classList.add("marker_favorite");
     
     // markerEl.innerHTML = markerIcons[marker.properties.tags[0]] || markerIconDefault;
     markerEl.dataset.tags = marker.properties.tags.join(" ");

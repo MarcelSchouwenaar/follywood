@@ -66,6 +66,7 @@ h2{
     text-align: center;
     transition: width .2s, height .2s, font-size .2s;
   }
+
   .marker_active {
     position: relative;
     width: 120px;
@@ -73,6 +74,20 @@ h2{
     font-size: 80px;
     z-index: 99;
   }
+  .marker_favorite{
+
+  }
+  .marker_favorite:after{
+    content: "❤️";
+    font-size: 12px;
+    position: absolute;
+    right: 0;
+    top: -15px;
+  }
+  .marker_active.marker_favorite:after{
+     font-size: 36px;
+     right: 10px;
+ }
 
 #panel {
   position: absolute;
