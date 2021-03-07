@@ -21,6 +21,14 @@ let newMarkerIcons = {
   uitkijkpunt: {
     icon: "⛰",
     parent: "uitzicht"
+  },  
+  // uitkijk: {
+  //   icon: "🗼",
+  //   parent: "uitzicht"
+  // },
+  panorama: {
+    icon: "⛰",
+    parent: "uitzicht"
   },
   panorama: {
     icon: "⛰",
@@ -136,11 +144,19 @@ function getIconAndTag(tags) {
   }
 
   tags.reverse().forEach(tag => {
+      
+    if(tag == "uitkijk") console.log("uitkijk 2:",markerIcons[tag])
+
+
     if (markerIcons[tag]) markerIcon = markerIcons[tag];
   });
 
   tags.reverse().forEach(tag => {
-    if (newMarkerIcons[tag]) return (markerIcon = newMarkerIcons[tag].icon);
+    if (newMarkerIcons[tag]){ 
+      if(tag == "uitkijk") console.log("uitkijk:",newMarkerIcons[tag].icon)
+      // console.log("new marker icon:",newMarkerIcons[tag].icon);
+      markerIcon = newMarkerIcons[tag].icon;
+    }
   });
 
   return {
