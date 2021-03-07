@@ -20,11 +20,15 @@ function createImagesCarousel(){
 }
 
 
-function showLocation(id){
+function showLocation(id,event){
 
       let newZoom = (map.getZoom() >= 11) ? map.getZoom() : 11;  
       
-  
+      if(event !== "pageLoad"){
+        const url = new URL(window.location);
+        url.searchParams.set('id', id);
+        window.history.pushState({}, '', url);
+      }
       
       let location = locations.data.features.find(location => location.properties.id == id);
       

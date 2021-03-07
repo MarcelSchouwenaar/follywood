@@ -156,6 +156,14 @@
       function showError(e){
       	console.log(e);
       }
+     
+      function goToLocation(){
+        let params = (new URL(document.location)).searchParams;
+        let id = params.get('id'); // is the string "Jonathan Smith".
+        if(id){
+          showLocation(id, "pageLoad");
+        }
+      }
       
       async function drawMap(locations){
 
@@ -170,6 +178,8 @@
       	map.on("load", addMarkers);
       	map.on("load", addEmblem);
       	map.on("load", filter);
+      	map.on("load", goToLocation);
+
 
       	favorites.render();
 
@@ -183,6 +193,9 @@
         return;
         
       }
+      
+      
+      
     </script>
   </body>
 </html>
