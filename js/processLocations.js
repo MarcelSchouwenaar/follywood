@@ -22,7 +22,7 @@ async function processLocations(_locations) {
     if (!_location.properties.description || _location.properties.description == "") {
       _location.properties.description   = "";
       _location.properties.tags          = ["no-tag"];
-      _location.properties.authors       = [""];
+      _location.properties.authors       = ["FW"];
       i++
     } else {
       _location.properties.tags        = getHashTags(_location.properties.description);
