@@ -61,7 +61,10 @@ let favorites = {
       <ul>
         ${_locations.map(_loc => { 
             let loc = locations.data.features.find(loc => loc.properties.id == _loc.id );
-            return `<li onclick="showLocation(${ loc.properties.id })">${ loc.properties.name }<span class="remove-favorite" oncli>⨉</span></li>`
+            return `
+              <li onclick="showLocation(${ loc.properties.id })">${ loc.properties.name }
+                <span class="remove-favorite" onclick="favorites.remove(${ loc.properties.id })">⨉</span>
+              </li>`
         }).join("")}
       </ul>`;
   }
