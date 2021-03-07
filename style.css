@@ -156,6 +156,14 @@ h2{
     border-bottom: 1px solid black;
     padding: 10px;
   }
+  #favorites{
+    margin: 0 -10px;
+  }
+  #favorites li{
+    border-bottom: none;
+    border-top: 1px solid black;
+  }
+
   #menu h2{
     margin-bottom: 0;
   }
