@@ -1,11 +1,11 @@
 function addEmblem() {
-  return;
-  let emblem = "https://cdn.glitch.com/35c0f702-4b7f-4512-89ca-8f32ca8189c1%2FFollywood_Title.png?v=1614795103374";
+  // return;
+  let emblem = "https://cdn.glitch.com/35c0f702-4b7f-4512-89ca-8f32ca8189c1%2Femblem.png?v=1615144372432";
 
-  let width = 3.2;
-  let height = 2;
-  let top = 53.5;
-  let left = 2;
+  let width = 6.5;
+  let height = 4;
+  let top = 54;
+  let left = 2.4;
   
   let coordinates = [
     [left, top],

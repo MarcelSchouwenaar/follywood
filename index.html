@@ -31,6 +31,7 @@
     <script type="text/javascript" src="js/gallery.js"></script>
     <script type="text/javascript" src="js/state.js"></script>
     <script type="text/javascript" src="js/emoji.js"></script>
+    <script type="text/javascript" src="js/emblem.js"></script>
     <script type="text/javascript" src="js/favorites.js"></script>
   </head>
   <body data-state="list" data-panel="down">
@@ -167,7 +168,9 @@
         
         
       	map.on("load", addMarkers);
+      	map.on("load", addEmblem);
       	map.on("load", filter);
+
       	favorites.render();
 
         map.on("zoomend",filter);
