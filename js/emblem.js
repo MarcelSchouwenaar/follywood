@@ -1,6 +1,6 @@
 function addEmblem() {
   // return;
-  let emblem = "https://cdn.glitch.com/35c0f702-4b7f-4512-89ca-8f32ca8189c1%2Femblem.png?v=1615144677316";
+  let emblem = "https://cdn.glitch.com/35c0f702-4b7f-4512-89ca-8f32ca8189c1%2Femblem.png?v=1615194264417";
 
   let width = 6.5;
   let height = 4;
