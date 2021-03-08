@@ -122,7 +122,11 @@
     <div id="loading">
       Follywood<br>is loading...
     </div>
-
+    <script>
+      if (location.protocol != 'https:') {
+       location.href = 'https:' + window.location.href.substring(window.location.protocol.length);
+      }
+    </script>
     <script type="text/javascript">
 
       mapboxgl.accessToken = 'pk.eyJ1IjoidG9vbmtvZWhvcnN0IiwiYSI6ImNqb2ZyYjhiZDAweWIzcXM2aWlhMmJxcGYifQ.OGRL7kejFrWD-MEazU8lTg';

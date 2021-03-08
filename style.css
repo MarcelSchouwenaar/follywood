@@ -53,7 +53,7 @@ h2{
   justify-content: center;
   z-index: 9999;
   opacity: 1;
-  transition: opacity 1s;
+  transition: opacity .75s;
 }
 #map {
   position: fixed;
