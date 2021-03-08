@@ -61,6 +61,7 @@ function showLocation(id,event){
           ${location.properties.tags.map(tag => `<span class=''>${tag}</span>`).join(", ")}
         </p>
         <p>
+        ${ if(favorites.check(location.properties.id))}
           <div class="button" onclick="favorites.add(${location.properties.id})">toevoegen aan favorieten</div>
         </p>
         <p>

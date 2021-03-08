@@ -64,7 +64,7 @@ let favorites = {
     let _locations = this.locations();
     _locations.forEach(loc => {
       let markerEl = document.getElementById(loc.id);
-      markerEl.classList.add("marker_favorite");
+      if(markerEl) markerEl.classList.add("marker_favorite");
     });
 
   },

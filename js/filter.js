@@ -30,7 +30,7 @@ function filterMarkers() {
       marker.style.visibility = "visible";
       i++;
     }
-    if(currentFilter.indexOf("❤️") >= 0 && marker.classList.indexOf("marker_favorite") >= 0){
+    if(currentFilter.indexOf("❤️") >= 0 && marker.classList.contains("marker_favorite")){
       marker.style.visibility = "visible";
     }
   });
@@ -44,14 +44,11 @@ function filterGallery(){
   let visibleLocations = locations.data.features.filter(function(location) {
     var ll = new mapboxgl.LngLat(location.geometry.coordinates[0],location.geometry.coordinates[1]);
     
-    //  if(currentFilter.indexOf("❤️") >= 0 && marker.classList.indexOf("marker_favorite") >= 0){
-    //   marker.style.visibility = "visible";
-    // }
-    
     let isInBounds = bounds.contains(ll);
     let isInFilter = findCommonTags(location.properties.tags, currentFilter);
-    let isFavorite = (currentFilter.indexOf("❤️") && favorites.find(fav => fav.id == location.properties.id);
-    
+    let isFavorite = (currentFilter.indexOf("❤️") >= 0) && !!favorites.get().find(fav => fav.id == location.properties.id);
+
+    // let isFavorite = true;
     return isInBounds && (isInFilter || isFavorite);
   });
 
