@@ -28,7 +28,7 @@ let favorites = {
   get: function(){
     return this.locations();    
   },
-  add: function(id){
+  add: function(event, id){
     let _locations = this.locations();
    
     if(_locations.find(_loc => _loc.id == id)) return;

@@ -78,7 +78,7 @@ let newMarkerIcons = {
     parent: "tuin"
   },
   begraafplaats: {
-    icon: "😵",
+    icon: "⚰️",
     parent: "tuin"
   },
   speeltuin: {
@@ -117,8 +117,12 @@ let newMarkerIcons = {
     icon: "⛲",
     parent: "gebouw"
   },
+  fontein: {
+    icon: "⛲",
+    parent: "gebouw"
+  },
   brug: {
-    icon: "🩹",
+    icon: "🧲",
     parent: "gebouw"
   },
   architectuur: {

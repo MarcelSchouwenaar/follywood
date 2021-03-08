@@ -24,7 +24,7 @@ function showLocation(id,event){
 
       let newZoom = (map.getZoom() >= 11) ? map.getZoom() : 11;  
       
-      if(event !== "pageLoad"){
+      if(event !== "pageLoad" || event !== "reRender"){
         const url = new URL(window.location);
         url.searchParams.set('id', id);
         window.history.pushState({}, '', url);
@@ -61,8 +61,11 @@ function showLocation(id,event){
           ${location.properties.tags.map(tag => `<span class=''>${tag}</span>`).join(", ")}
         </p>
         <p>
-        ${ if(favorites.check(location.properties.id))}
-          <div class="button" onclick="favorites.add(${location.properties.id})">toevoegen aan favorieten</div>
+        ${ (favorites.check(location.properties.id)) ? 
+            `<div class="button" onclick="favorites.remove(event, ${location.properties.id});showLocation(${location.properties.id},'reRender')">verwijderen uit favorieten</div>`
+          :
+            `<div class="button" onclick="favorites.add(event, ${location.properties.id});showLocation(${location.properties.id},'reRender')">toevoegen aan favorieten</div>`
+        }
         </p>
         <p>
           <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${location.geometry.coordinates[1]},${location.geometry.coordinates[0]}" class="button">details op Google Maps</a>
