@@ -119,9 +119,7 @@
       
       </div>
     </div>
-    <div id="loading">
-      Follywood<br>is loading...
-    </div>
+
     <script>
       if (location.protocol != 'https:') {
        location.href = 'https:' + window.location.href.substring(window.location.protocol.length);
@@ -178,12 +176,7 @@
           setState("list");
         }
       }
-      
-      async function doneLoading(){
-        let loading = document.getElementById("loading");
-        loading.style.opacity = 0;
-        loading.addEventListener("transitionend",loading.remove)
-      }
+
       
       async function drawMap(locations){
 
@@ -198,8 +191,6 @@
       	map.on("load", addMarkers);
       	map.on("load", addEmblem);
       	map.on("load", filter);//
-
-      	map.on("load", doneLoading);//doneLoading
 
       	map.on("load", goToLocation);
         window.addEventListener('popstate', goToLocation);
