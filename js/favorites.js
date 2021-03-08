@@ -9,7 +9,6 @@ let favorites = {
   getObject: function(){
     try{  
       let store = (window.localStorage.getItem(FAVORITES_STORE) === "undefined") ? "[]" : window.localStorage.getItem(FAVORITES_STORE);
-      console.log("Store",store,JSON.parse(store));
       return JSON.parse(store);
     } 
     catch(err){ alert(err) };
@@ -41,8 +40,8 @@ let favorites = {
     this.save(_locations);
     this.render();
   },
-  remove: function(id){
-    
+  remove: function(e, id){
+    e.stopPropagation();
     let _locations = this.locations();
     
     _locations = _locations.filter(_loc => _loc.id !== id);
@@ -57,10 +56,22 @@ let favorites = {
     this.save(_locations);
     this.render();
   },
-  render: function(){
+  paintMarkers: function(){
+      
+    let favorite_markers = document.querySelectorAll(".marker_favorite");
+    favorite_markers.forEach(m => m.classList.remove("marker_favorite"));
     
     let _locations = this.locations();
+    _locations.forEach(loc => {
+      let markerEl = document.getElementById(loc.id);
+      markerEl.classList.add("marker_favorite");
+    });
+
+  },
+  render: function(){
+    
     const el = document.getElementById("favorites");
+    this.paintMarkers();
     
     el.innerHTML = `
       <ul>
@@ -68,10 +79,12 @@ let favorites = {
             let loc = locations.data.features.find(loc => loc.properties.id == _loc.id );
             return `
               <li onclick="showLocation(${ loc.properties.id })">${ loc.properties.name }
-                <span class="remove-favorite" onclick="favorites.remove(${ loc.properties.id })">⨉</span>
+                <span class="remove-favorite" onclick="favorites.remove(event, ${ loc.properties.id })">⨉</span>
               </li>`
         }).join("")}
       </ul>`;
+     
+
   }
   
 }
