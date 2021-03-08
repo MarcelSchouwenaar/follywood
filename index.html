@@ -163,7 +163,6 @@
       	.then(drawMap)
         .then(createGallery)
         .then(filter)
-        // .then(doneLoading)
       	.catch(showError);
 
       function showError(e){
@@ -183,8 +182,7 @@
       async function doneLoading(){
         let loading = document.getElementById("loading");
         loading.style.opacity = 0;
-        loading.addEventListener("transitionEnd",location.remove)
-        // setTimeout(e => loading.remove(), 500);
+        loading.addEventListener("transitionend",loading.remove)
       }
       
       async function drawMap(locations){
