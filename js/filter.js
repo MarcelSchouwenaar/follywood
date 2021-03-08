@@ -25,13 +25,17 @@ function filterMarkers() {
   allMarkers.forEach(marker => {
     const tags = marker.dataset.tags.split(" ");
     marker.style.visibility = "hidden";
+    
     if(findCommonTags(tags, currentFilter)){
       marker.style.visibility = "visible";
       i++;
     }
+    if(currentFilter.indexOf("❤️") >= 0 && marker.classList.indexOf("marker_favorite") >= 0){
+      marker.style.visibility = "visible";
+    }
   });
-  console.log("currently showing",i,"markers");
 }
+
 function filterGallery(){
     
   var bounds = map.getBounds();
@@ -39,14 +43,21 @@ function filterGallery(){
 
   let visibleLocations = locations.data.features.filter(function(location) {
     var ll = new mapboxgl.LngLat(location.geometry.coordinates[0],location.geometry.coordinates[1]);
-    return bounds.contains(ll) && findCommonTags(location.properties.tags, currentFilter); // = true
+    
+    //  if(currentFilter.indexOf("❤️") >= 0 && marker.classList.indexOf("marker_favorite") >= 0){
+    //   marker.style.visibility = "visible";
+    // }
+    
+    let isInBounds = bounds.contains(ll);
+    let isInFilter = findCommonTags(location.properties.tags, currentFilter);
+    let isFavorite = (currentFilter.indexOf("❤️") && favorites.find(fav => fav.id == location.properties.id);
+    
+    return isInBounds && (isInFilter || isFavorite);
   });
 
   const listItems = document.querySelectorAll(".listItem");
   listItems.forEach(listItem => listItem.style.display = "none");
     
-  console.log("currently showing",visibleLocations.length,"locations in gallery");
-
   visibleLocations.forEach(location => {
     let listItem = document.getElementById("listItem_"+location.properties.id);
     if(listItem)  listItem.style.display = "inline-block";
