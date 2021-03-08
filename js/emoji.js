@@ -72,7 +72,11 @@ let newMarkerIcons = {
     parent: "kunst"
   },
   standing: {
-    icon: "🚶‍♀️",
+    icon: "🧍🏼",
+    parent: "kunst"
+  },
+  walvis: {
+    icon: "🐋",
     parent: "kunst"
   },
 
