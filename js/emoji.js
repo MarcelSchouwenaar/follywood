@@ -156,6 +156,10 @@ let newMarkerIcons = {
   eurobrug: {
     icon: "💶",
     parent: "gebouw"
+  },
+  klokkentoren: {
+    icon: "🔔",
+    parent: "gebouw"
   }
 };
 
