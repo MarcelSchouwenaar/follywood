@@ -119,6 +119,9 @@
       
       </div>
     </div>
+    <div id="loading">
+      Follywood<br>is loading...
+    </div>
 
     <script type="text/javascript">
 
@@ -156,6 +159,7 @@
       	.then(drawMap)
         .then(createGallery)
         .then(filter)
+        // .then(doneLoading)
       	.catch(showError);
 
       function showError(e){
@@ -172,6 +176,13 @@
         }
       }
       
+      async function doneLoading(){
+        let loading = document.getElementById("loading");
+        loading.style.opacity = 0;
+        loading.addEventListener("transitionEnd",location.remove)
+        // setTimeout(e => loading.remove(), 500);
+      }
+      
       async function drawMap(locations){
 
       	map = new mapboxgl.Map({
@@ -184,7 +195,10 @@
         
       	map.on("load", addMarkers);
       	map.on("load", addEmblem);
-      	map.on("load", filter);
+      	map.on("load", filter);//
+
+      	map.on("load", doneLoading);//doneLoading
+
       	map.on("load", goToLocation);
         window.addEventListener('popstate', goToLocation);
 

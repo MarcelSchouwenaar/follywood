@@ -39,7 +39,22 @@ h2{
   text-align: center;
   letter-spacing: -.04em;
 }
-
+#loading{
+  font-size: 10vh;
+  line-height: 10vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: #FF6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  opacity: 1;
+  transition: opacity 1s;
+}
 #map {
   position: fixed;
   top: 0;
@@ -55,7 +70,6 @@ h2{
     top: 15px;
     z-index: 99;
   }
-
 
   .marker {
     background-size: cover;
