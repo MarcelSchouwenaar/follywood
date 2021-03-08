@@ -228,6 +228,7 @@ h2{
     background-position: center center;
     background-size: cover;
     background-repeat: none;
+    background-color: #00000011;
   }
   .listItem h3{
     white-space: nowrap; 
