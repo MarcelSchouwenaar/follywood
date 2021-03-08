@@ -4,8 +4,10 @@ async function createTagList() {
   //first we get all Tags
   
   const filterEl = document.getElementById("filter");
+  let defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","pad",""];
 
-  defaultTopLevelTags.forEach((tag, key, allTags) => {
+
+  defaultTopLevelTags.forEach(tag => {
     
     let tagEl = document.createElement("input");
     let tagLbl = document.createElement("label");
@@ -26,7 +28,6 @@ async function createTagList() {
     
     tagSpan.innerHTML = tag;
     
-
     tagEl.addEventListener("click", e => {
         
       if(firstClick){
@@ -44,15 +45,6 @@ async function createTagList() {
     filterEl.appendChild(tagLbl);
   });
   
-  
-//     let favBtn = document.createElement("span");
-
-//     favBtn.className = "favBtn";
-//     favBtn.innerHTML = "❤️";
-//     favBtn.checked = true;
-  
-//     filterEl.append(favBtn);
-
   return locations;
 }
 

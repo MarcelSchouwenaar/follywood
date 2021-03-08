@@ -44,11 +44,8 @@ function filterGallery(){
 
   const listItems = document.querySelectorAll(".listItem");
   listItems.forEach(listItem => listItem.style.display = "none");
-  
- //aantal locaties:    `<div> ${ visibleLocations.length } locaties </div>` + 
-  
+    
   console.log("currently showing",visibleLocations.length,"locations in gallery");
-
 
   visibleLocations.forEach(location => {
     let listItem = document.getElementById("listItem_"+location.properties.id);
@@ -57,13 +54,7 @@ function filterGallery(){
    
 }
 function filter(){
-  
-//   const urlParams = new URLSearchParams(window.location.search);
-//   let tags = encodeURIComponent(JSON.stringify(getCurrentFilter()));
-//   urlParams.set('filter', tags);
-//   let newurl = window.location.protocol + "//" + window.location.host + window.location.pathname + "?" + urlParams;
-//   window.history.pushState({path:newurl},'',newurl);
-  
+   
   filterMarkers();
   filterGallery();
   

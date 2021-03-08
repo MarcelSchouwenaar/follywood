@@ -70,6 +70,9 @@ let favorites = {
   },
   render: function(){
     
+    let _locations = this.locations();
+
+
     const el = document.getElementById("favorites");
     this.paintMarkers();
     

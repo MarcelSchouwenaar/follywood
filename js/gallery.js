@@ -62,9 +62,9 @@ function BackgroundLazyLoader({selector, loadedClassName} = defaultOptions) {
 
 
 async function createGallery() {
-  
+
   const listEl = document.getElementById("list");
- 
+
   listEl.innerHTML = locations.data.features
     .map(location => {
         let el = `
