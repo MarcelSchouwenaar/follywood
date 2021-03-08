@@ -42,7 +42,12 @@ let favorites = {
     this.render();
   },
   remove: function(id){
-    this.save();
+    
+    let _locations = this.locations();
+    
+    _locations = _locations.filter(_loc => _loc.id !== id);
+  
+    this.save(_locations);
     this.render();
   },
   toggleStatus: function(id){

@@ -1,16 +1,3 @@
-// (function() {
-//     var elm = document.getElementById('myelem'),
-//         url = 'background image URL here';
-//     elm.style.backgroundImage = "none";
-//     var tmp = new Image();
-//     tmp.onload = function() {
-//        elm.style.backgroundImage = "url('"+url+"')";
-//        // or insert some other special effect code here.
-//     };
-//     tmp.src = url;
-// })();
-
-
 function BackgroundNode({node, loadedClassName}) {
 	let src = node.getAttribute('data-background-image-url');
 	let show = (onComplete) => {
@@ -39,8 +26,8 @@ let defaultOptions = {
 }
 
 function BackgroundLazyLoader({selector, loadedClassName} = defaultOptions) {
-	let nodes = [].slice.apply(document.querySelectorAll(selector))
-		.map(node => new BackgroundNode({node, loadedClassName}));
+	
+  let nodes = [].slice.apply(document.querySelectorAll(selector)).map(node => new BackgroundNode({node, loadedClassName}));
 
 	let callback = (entries, observer) => {
 		entries.forEach(({target, isIntersecting}) => {
@@ -70,10 +57,6 @@ function BackgroundLazyLoader({selector, loadedClassName} = defaultOptions) {
 	let observer = new IntersectionObserver(callback);
 	nodes.forEach(node => observer.observe(node.node));
 };
-
-
-
-
 
 
 
