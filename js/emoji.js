@@ -137,8 +137,12 @@ let newMarkerIcons = {
     icon: "🏗️",
     parent: "gebouw"
   },
-  Schwebebahn: {
-    icon: "🏗️",
+  schwebebahn: {
+    icon: "🚟",
+    parent: "gebouw"
+  },
+  eurobrug: {
+    icon: "💶",
     parent: "gebouw"
   }
 };

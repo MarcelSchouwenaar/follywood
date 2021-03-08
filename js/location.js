@@ -49,17 +49,18 @@ function showLocation(id,event){
         <div class="header" id="header">
           <h1>${ location.properties.name }
           
+          ${ (favorites.check(location.properties.id)) ? 
+              `<span class="favButton" onclick="favorites.remove(event, ${location.properties.id});showLocation(${location.properties.id},'reRender')">❤️</span>`
+            :
+              `<span class="favButton" onclick="favorites.add(event, ${location.properties.id});showLocation(${location.properties.id},'reRender')">🤍</span>`
+            }
           
           </h1>
           ${ (location.properties.gx_media_links.length > 1) ?
             location.properties.gx_media_links.map((img,i) => `<img src='${img}''/><span>${i+1}/${location.properties.gx_media_links.length}</span>`).join(" ") :
             `<img src='${location.properties.gx_media_links[0]}' />`
            }
-           ${ (favorites.check(location.properties.id)) ? 
-            `<span class="favButton" onclick="favorites.remove(event, ${location.properties.id});showLocation(${location.properties.id},'reRender')">❤️</span>`
-          :
-            `<span class="favButton" onclick="favorites.add(event, ${location.properties.id});showLocation(${location.properties.id},'reRender')">💛</span>`
-          }
+          
         </div>
         <p class="description">
           ${ location.properties.description} — ${location.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}

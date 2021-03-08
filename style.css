@@ -41,6 +41,7 @@ h2{
 }
 .favButton{
   float: right;
+  font-size: .8em;
 }
 #map {
   position: fixed;
@@ -110,7 +111,6 @@ h2{
   justify-content: space-between;
   height: 44px;
   width: 100%;
-  border-top: 1px solid black;
   border-bottom: 1px solid black;
 }
   #topbar > div{
@@ -411,6 +411,7 @@ body[data-panel="down"] .toggle-down{
   }
   
   #panel{
+    border-top: 1px solid black;
     height: 120px;
   }
   
