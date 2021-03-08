@@ -17,8 +17,11 @@
       href="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.css"
       rel="stylesheet"
     />
-    <link rel="preconnect" href="https://fonts.gstatic.com">
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=DM+Sans:wght@400;500&family=EB+Garamond&family=Inter:wght@400;500&family=Roboto&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet"> 
+    <link rel="preconnect" href="https://fonts.gstatic.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=DM+Sans:wght@400;500&family=EB+Garamond&family=Inter:wght@400;500&family=Roboto&family=Shippori+Mincho:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
     <link href="style.css" rel="stylesheet" />
     <script src="https://api.mapbox.com/mapbox-gl-js/v2.1.1/mapbox-gl.js"></script>
     <script type="text/javascript" src="js/processLocations.js"></script>
@@ -33,6 +36,20 @@
     <script type="text/javascript" src="js/emoji.js"></script>
     <script type="text/javascript" src="js/emblem.js"></script>
     <script type="text/javascript" src="js/favorites.js"></script>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script
+      async
+      src="https://www.googletagmanager.com/gtag/js?id=UA-25818023-1"
+    ></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+
+      gtag("config", "UA-25818023-1");
+    </script>
   </head>
   <body data-state="list" data-panel="down">
     <div id="map">
@@ -48,7 +65,7 @@
         </div>
         <div id="toggle">
           <span class="toggle-up">↑</span>
-          <span class="toggle-down">↓</span>          
+          <span class="toggle-down">↓</span>
         </div>
         <div id="menu-toggle">
           ☰
@@ -64,9 +81,9 @@
                 Favorieten
               </h2>
             </label>
-            <input id="menu-favorites" type="checkbox">
+            <input id="menu-favorites" type="checkbox" />
             <div id="favorites">
-               Nog geen favorieten
+              Nog geen favorieten
             </div>
           </li>
           <li>
@@ -75,18 +92,26 @@
                 Over Follywood
               </h2>
             </label>
-            <input id="menu-over" type="checkbox">
+            <input id="menu-over" type="checkbox" />
             <div>
               <p>
-                Je zit binnen. Je kind vliegt tegen de muren op. Je hond staat te blaffen bij de voordeur. Je moet naar buiten. Maar waarheen nu weer? 
+                Je zit binnen. Je kind vliegt tegen de muren op. Je hond staat
+                te blaffen bij de voordeur. Je moet naar buiten. Maar waarheen
+                nu weer?
               </p>
               <p>
-                Wij helpen je. 
+                Wij helpen je.
               </p>
               <p>
-                Wij - Marcel, Toon en Joost - hebben onze collecties van plekken samengevoegd tot Follywood: een kaart met een overzicht van kunst, uitkijktorens, tuinen, gebouwen en wandelpaden. Allemaal plekken die wij mooi, fascinerend, markant of om welke reden dan ook de moeite van het bezoeken waard vinden. Allemaal openbaar, allemaal in de buitenlucht. We streven niet naar compleetheid, wel naar een leuke tijd. 
+                Wij - Marcel, Toon en Joost - hebben onze collecties van plekken
+                samengevoegd tot Follywood: een kaart met een overzicht van
+                kunst, uitkijktorens, tuinen, gebouwen en wandelpaden. Allemaal
+                plekken die wij mooi, fascinerend, markant of om welke reden dan
+                ook de moeite van het bezoeken waard vinden. Allemaal openbaar,
+                allemaal in de buitenlucht. We streven niet naar compleetheid,
+                wel naar een leuke tijd.
               </p>
-          </div>
+            </div>
           </li>
           <li>
             <label for="menu-social">
@@ -94,12 +119,17 @@
                 Social media
               </h2>
             </label>
-            <input id="menu-social" type="checkbox">
+            <input id="menu-social" type="checkbox" />
             <div>
-             <p>
-               Een plek bezocht via Follywood? Tag je foto met #follywoodnl. 
-              </p><p>
-              Missen we een plek die er definitely op moet? Tag <a href="https://www.instagram.com/follywoodnl/" target="_blank">@follywoodnl</a> of stuur een dm. 
+              <p>
+                Een plek bezocht via Follywood? Tag je foto met #follywoodnl.
+              </p>
+              <p>
+                Missen we een plek die er definitely op moet? Tag
+                <a href="https://www.instagram.com/follywoodnl/" target="_blank"
+                  >@follywoodnl</a
+                >
+                of stuur een dm.
               </p>
             </div>
           </li>
@@ -109,106 +139,106 @@
                 Contact
               </h2>
             </label>
-            <input id="menu-contact" type="checkbox">
+            <input id="menu-contact" type="checkbox" />
             <div>
-              Stuur een dm naar <a href="https://www.instagram.com/follywoodnl/" target="_blank">@follywoodnl</a> 
+              Stuur een dm naar
+              <a href="https://www.instagram.com/follywoodnl/" target="_blank"
+                >@follywoodnl</a
+              >
             </div>
           </li>
-         
-        </ul>   
-      
+        </ul>
       </div>
     </div>
 
     <script>
-      if (location.protocol != 'https:') {
-       location.href = 'https:' + window.location.href.substring(window.location.protocol.length);
+      if (location.protocol != "https:") {
+        location.href =
+          "https:" +
+          window.location.href.substring(window.location.protocol.length);
       }
     </script>
     <script type="text/javascript">
-
-      mapboxgl.accessToken = 'pk.eyJ1IjoidG9vbmtvZWhvcnN0IiwiYSI6ImNqb2ZyYjhiZDAweWIzcXM2aWlhMmJxcGYifQ.OGRL7kejFrWD-MEazU8lTg';
+      mapboxgl.accessToken =
+        "pk.eyJ1IjoidG9vbmtvZWhvcnN0IiwiYSI6ImNqb2ZyYjhiZDAweWIzcXM2aWlhMmJxcGYifQ.OGRL7kejFrWD-MEazU8lTg";
 
       let locations = {};
       let map = null;
-      
+
       let body = document.body;
       let panel = document.getElementById("panel");
-    
+
       let toggle = document.getElementById("toggle");
       let close = document.getElementById("close");
       let menuToggle = document.getElementById("menu-toggle");
 
-      toggle.addEventListener("click",e => {
-        togglePanel();      
+      toggle.addEventListener("click", e => {
+        togglePanel();
       });
-     
-      close.addEventListener("click",e => {
-        setState("list")
+
+      close.addEventListener("click", e => {
+        setState("list");
       });
-      menuToggle.addEventListener("click",e => {
-        setState("menu")
+      menuToggle.addEventListener("click", e => {
+        setState("menu");
         togglePanel("up");
       });
-      
-      
-      fetch("https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4")
-      	.then(response => response.text())
-      	.then(kml => toGeoJSON.kml((new DOMParser()).parseFromString(kml, 'text/xml')))
-      	.then(processLocations)
+
+      fetch(
+        "https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4"
+      )
+        .then(response => response.text())
+        .then(kml =>
+          toGeoJSON.kml(new DOMParser().parseFromString(kml, "text/xml"))
+        )
+        .then(processLocations)
         .then(createTagList)
-      	.then(drawMap)
+        .then(drawMap)
         .then(createGallery)
         .then(filter)
-      	.catch(showError);
+        .catch(showError);
 
-      function showError(e){
-      	console.log(e);
+      function showError(e) {
+        console.log(e);
       }
-     
-      function goToLocation(){
-        let params = (new URL(document.location)).searchParams;
-        let id = params.get('id'); 
-        if(id){
+
+      function goToLocation() {
+        let params = new URL(document.location).searchParams;
+        let id = params.get("id");
+        if (id) {
           showLocation(id, "pageLoad");
-        }else{
+        } else {
           setState("list");
         }
       }
 
-      
-      async function drawMap(locations){
+      async function drawMap(locations) {
+        map = new mapboxgl.Map({
+          container: "map",
+          style: "mapbox://styles/toonkoehorst/cklxkpcso4yo017s51mnhhn9j",
+          center: [5.240625, 52.030845],
+          zoom: 7
+        });
 
-      	map = new mapboxgl.Map({
-      		container: 'map',
-      		style: 'mapbox://styles/toonkoehorst/cklxkpcso4yo017s51mnhhn9j',
-      		center: [5.240625, 52.030845],
-      		zoom: 7
-      	});
-        
-        
-      	map.on("load", addMarkers);
-      	map.on("load", addEmblem);
-      	map.on("load", filter);//
+        map.on("load", addMarkers);
+        map.on("load", addEmblem);
+        map.on("load", filter); //
 
-      	map.on("load", goToLocation);
-        window.addEventListener('popstate', goToLocation);
+        map.on("load", goToLocation);
+        window.addEventListener("popstate", goToLocation);
 
-      	favorites.render();
+        favorites.render();
 
-        map.on("zoomend",filter);
-        map.on("moveend",filter);
+        map.on("zoomend", filter);
+        map.on("moveend", filter);
 
-        
         let filterEl = document.getElementById("filter");
-        filterEl.querySelectorAll("input[type='checkbox']").forEach(input => input.addEventListener("change",filter));
+        filterEl
+          .querySelectorAll("input[type='checkbox']")
+          .forEach(input => input.addEventListener("change", filter));
 
         return;
-        
       }
-      
-      
-      
     </script>
   </body>
 </html>

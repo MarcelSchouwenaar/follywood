@@ -67,6 +67,14 @@ let newMarkerIcons = {
     icon: "🏠",
     parent: "kunst"
   },
+    walking: {
+    icon: "🚶‍♀️",
+    parent: "kunst"
+  },
+  standing: {
+    icon: "🚶‍♀️",
+    parent: "kunst"
+  },
 
   // tuin
   tuin: {
