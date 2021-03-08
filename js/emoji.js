@@ -51,6 +51,10 @@ let newMarkerIcons = {
     icon: "📐",
     parent: "kunst"
   },
+  "vos": {
+    icon: "🦊",
+    parent: "kunst"
+  },
   abstract: {
     icon: "📐",
     parent: "kunst"
@@ -166,23 +170,13 @@ let newMarkerIcons = {
 function getIconAndTag(tags) {
   let newTags = tags;
   let markerIcon = markerIconDefault;
-  let r = (Math.random()*1000).toFixed(2)
-
-
 
   let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw", "pad"];
 
-  if (!findCommonTags(tags, _defaultTopLevelTags)) {
-    //no top level tag found, so we'll add that one.
-   
-    // let missingTag = tags.find(tag => {
-    //   if(tag == "uitkijk") console.log("uitkijk:",r,newMarkerIcons[tag]);
-    //   return newMarkerIcons[tag] !== undefined;
-    // });
+  if (!findCommonTags(tags, _defaultTopLevelTags)) {   
     let missingTag = "pad";
     tags.reverse().forEach(tag => {if(newMarkerIcons[tag] !== undefined) return newMarkerIcons[tag].parent});
     newTags.push(missingTag);
-    
   }
  
   tags.reverse().forEach(tag => {
@@ -191,8 +185,6 @@ function getIconAndTag(tags) {
 
   tags.reverse().forEach(tag => {
     if (newMarkerIcons[tag]){ 
-      // if(tag == "uitkijk") console.log("uitkijk:",r,newMarkerIcons[tag].icon)
-      // console.log("new marker icon:",newMarkerIcons[tag].icon);
       markerIcon = newMarkerIcons[tag].icon;
     }
   });
