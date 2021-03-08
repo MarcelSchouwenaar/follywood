@@ -47,25 +47,25 @@ function showLocation(id,event){
 
       infowindow.innerHTML = `
         <div class="header" id="header">
-          <h1>${ location.properties.name }</h1>
+          <h1>${ location.properties.name }
+          
+          
+          </h1>
           ${ (location.properties.gx_media_links.length > 1) ?
             location.properties.gx_media_links.map((img,i) => `<img src='${img}''/><span>${i+1}/${location.properties.gx_media_links.length}</span>`).join(" ") :
             `<img src='${location.properties.gx_media_links[0]}' />`
            }
-           
+           ${ (favorites.check(location.properties.id)) ? 
+            `<span class="favButton" onclick="favorites.remove(event, ${location.properties.id});showLocation(${location.properties.id},'reRender')">❤️</span>`
+          :
+            `<span class="favButton" onclick="favorites.add(event, ${location.properties.id});showLocation(${location.properties.id},'reRender')">💛</span>`
+          }
         </div>
         <p class="description">
           ${ location.properties.description} — ${location.properties.authors.map(author => `<span class='author'>${author}</span>`).join(", ")}
         </p>
         <p class='tags'>
           ${location.properties.tags.map(tag => `<span class=''>${tag}</span>`).join(", ")}
-        </p>
-        <p>
-        ${ (favorites.check(location.properties.id)) ? 
-            `<div class="button" onclick="favorites.remove(event, ${location.properties.id});showLocation(${location.properties.id},'reRender')">verwijderen uit favorieten</div>`
-          :
-            `<div class="button" onclick="favorites.add(event, ${location.properties.id});showLocation(${location.properties.id},'reRender')">toevoegen aan favorieten</div>`
-        }
         </p>
         <p>
           <a target="_blank" href="https://www.google.com/maps/search/?api=1&query=${location.geometry.coordinates[1]},${location.geometry.coordinates[0]}" class="button">details op Google Maps</a>

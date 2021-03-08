@@ -109,6 +109,10 @@ let newMarkerIcons = {
     icon: "⛪",
     parent: "gebouw"
   },
+  tempel: {
+    icon: "🏛️",
+    parent: "gebouw"
+  },
   folly: {
     icon: "🎪",
     parent: "gebouw"
@@ -127,6 +131,14 @@ let newMarkerIcons = {
   },
   architectuur: {
     icon: "🏢",
+    parent: "gebouw"
+  },
+  constructie: {
+    icon: "🏗️",
+    parent: "gebouw"
+  },
+  Schwebebahn: {
+    icon: "🏗️",
     parent: "gebouw"
   }
 };
