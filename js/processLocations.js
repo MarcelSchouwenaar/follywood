@@ -6,6 +6,13 @@ function getHash(input){
   }
   return hash;
 }
+function shuffle(array) {
+  for (let i = array.length - 1; i > 0; i--) {
+    let j = Math.floor(Math.random() * (i + 1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
 
 async function processLocations(_locations) {
   
@@ -17,7 +24,8 @@ async function processLocations(_locations) {
   };
   let i = 0;
 
-  locations.data.features.reverse().forEach(function(_location) {
+  let shuffledLocations = shuffle(locations.data.features);
+  shuffledLocations.forEach(function(_location) {
     
     if (!_location.properties.description || _location.properties.description == "") {
       _location.properties.description   = "";
