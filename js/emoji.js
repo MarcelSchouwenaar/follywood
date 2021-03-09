@@ -111,6 +111,10 @@ let newMarkerIcons = {
     icon: "🚲",
     parent: "pad"
   },
+  aligator: {
+    icon: "🐊",
+    parent: "pad"
+  },
 
   // gebouw
   kasteel: {
