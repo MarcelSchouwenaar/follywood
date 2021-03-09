@@ -27,7 +27,7 @@ function setState(state) {
     const url = new URL(window.location.href.split('?')[0]);
     window.history.pushState({}, '', url);
   }
-  ga('set', 'page', url);
+  // ga('set', 'page', url);
 
 
 }
