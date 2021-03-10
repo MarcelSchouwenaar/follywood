@@ -27,7 +27,7 @@ function getAuthors(inputText, defaultAuthor) {
   return matches;
 }
 function trimSpaces(inputText){
-  return inputText.replace(/^( |<br \/>)*(.*?)( |<br \/>)*$/,"$2");
+  return inputText.replace(/^(\s*<br( \/)?>)*|(<br( \/)?>\s*)*$/gm,"");
 }
 
 function getImages(inputText) {
