@@ -71,6 +71,8 @@ async function processLocations(_locations) {
     _location.properties.description = removeHashTags(_location.properties.description);
     _location.properties.description = removeAuthors(_location.properties.description);
     _location.properties.description = removeImages(_location.properties.description);
+    _location.properties.description = trimSpaces(_location.properties.description);
+
     
     if(_location.properties.name == "uitkijktoren Puyenbroeck"){
       console.log(_location.properties)

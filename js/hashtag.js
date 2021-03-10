@@ -26,6 +26,10 @@ function getAuthors(inputText, defaultAuthor) {
 
   return matches;
 }
+function trimSpaces(inputText){
+  return inputText.replace(/^( |<br \/>)*(.*?)( |<br \/>)*$/,"$2");
+}
+
 function getImages(inputText) {
   let regex = /<img[^>]*>/g;
   let matches = [];
