@@ -57,8 +57,8 @@ function showLocation(id,event){
           
           </h1>
           ${ (location.properties.gx_media_links.length > 1) ?
-            location.properties.gx_media_links.map((img,i) => `<img src='${img}''/><span>${i+1}/${location.properties.gx_media_links.length}</span>`).join(" ") :
-            `<img src='${location.properties.gx_media_links[0]}' />`
+            location.properties.gx_media_links.map((img,i) => `<img title='${ location.properties.name }' alt='${ location.properties.name }' src='${img}''/><span>${i+1}/${location.properties.gx_media_links.length}</span>`).join(" ") :
+            `<img title='${ location.properties.name }' alt='${ location.properties.name }' src='${location.properties.gx_media_links[0]}' />`
            }
           
         </div>

@@ -69,7 +69,7 @@ async function createGallery() {
     .map(location => {
         let el = `
           <div class="listItem" id="listItem_${location.properties.id}">
-            <div class="listItemImg" onclick="showLocation(${location.properties.id})" data-background-image-url="${ location.properties.gx_media_links[0] }"></div>
+            <div title='${ location.properties.name }'  class="listItemImg" onclick="showLocation(${location.properties.id})" data-background-image-url="${ location.properties.gx_media_links[0] }"></div>
             <h3>${location.properties.name}</h3>
           </div>
         `        
