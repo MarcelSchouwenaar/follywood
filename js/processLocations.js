@@ -34,23 +34,16 @@ async function processLocations(_locations) {
       i++
     } else {
       _location.properties.tags        = getHashTags(_location.properties.description);
-      _location.properties.authors     = getAuthors(_location.properties.description);
-      _location.properties.authors     = (_location.properties.authors.length == 0)
+      _location.properties.authors     = getAuthors(_location.properties.description, "FW");
       _location.properties.authors.forEach(author => {
         
         let authors = {
-          "T": "Toon",
-          "t": "Toon",
-          "J": "Joost",
-          "j": "Joost",
-          "M": "Marcel",
-          "m": "Marcel"
+          "T": "Toon", "t": "Toon",
+          "J": "Joost", "j": "Joost",
+          "M": "Marcel", "m": "Marcel"
         }
         
         let newAuthor = authors[author.charAt(0)];
-        
-        console.log("Found",author,"now:",newAuthor);
-        
         author = newAuthor || "FW";
         
       })

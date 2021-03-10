@@ -12,7 +12,7 @@ function getHashTags(inputText) {
   return matches;
 }
 
-function getAuthors(inputText) {
+function getAuthors(inputText, defaultAuthor) {
   let regex = /(?:^|\s)(?:@)([a-zA-Z\d]+)/gm;
   let matches = [];
   let match;
@@ -21,6 +21,8 @@ function getAuthors(inputText) {
     const strLowerCase = match[1].charAt(0).toUpperCase() + match[1].slice(1);
     matches.push(strLowerCase);
   }
+ 
+  if(matches.length == 0) return [defaultAuthor];
 
   return matches;
 }
