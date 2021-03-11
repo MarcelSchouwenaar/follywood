@@ -14,8 +14,9 @@ let favorites = {
     catch(err){ alert(err) };
   },
   locations: function(){
-    if(!this.getObject()) return [];
-    return this.getObject();
+    // if(!this.getObject()) return [];
+    let _locations = this.getObject();
+    return this.getObject() ? _locations.map(loc => Math.abs(loc.id)) : [];
   },
   save: function(_locations){
     this.setObject(_locations);
@@ -72,7 +73,8 @@ let favorites = {
     
     let _locations = this.locations();
     _locations.forEach(loc => {
-      let markerEl = document.getElementById(loc.id);
+      let _id = Math.abs(loc.id);
+      let markerEl = document.getElementById(_id);
       if(markerEl) markerEl.classList.add("marker_favorite");
     });
 
@@ -81,14 +83,15 @@ let favorites = {
     
     let _locations = this.locations();
 
-
     const el = document.getElementById("favorites");
     this.paintMarkers();
     
     el.innerHTML = `
       <ul>
         ${_locations.map(_loc => { 
-            let loc = locations.data.features.find(loc => loc.properties.id == _loc.id );
+            let _id = Math.abs(_loc.id);
+            let loc = locations.data.features.find(loc => loc.properties.id == _id );
+            if(!loc) return ``;
             return `
               <li onclick="showLocation(${ loc.properties.id })">${ loc.properties.name }
                 <span class="remove-favorite" onclick="favorites.remove(event, ${ loc.properties.id })">⨉</span>
