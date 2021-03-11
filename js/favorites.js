@@ -16,7 +16,10 @@ let favorites = {
   locations: function(){
     // if(!this.getObject()) return [];
     let _locations = this.getObject();
-    return this.getObject() ? _locations.map(loc => Math.abs(loc.id)) : [];
+    if(!_locations) return [];
+    if(_locations.length == 0) return [];
+    return _locations.map(loc => Math.abs(loc.id));
+
   },
   save: function(_locations){
     this.setObject(_locations);
@@ -31,8 +34,8 @@ let favorites = {
     return this.locations();    
   },
   add: function(event, id){
+    
     let _id = Math.abs(id);
-
 
     let _locations = this.locations();
    
@@ -82,8 +85,10 @@ let favorites = {
   render: function(){
     
     let _locations = this.locations();
+    if(_locations.length == 0) return;
 
     const el = document.getElementById("favorites");
+    
     this.paintMarkers();
     
     el.innerHTML = `

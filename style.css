@@ -191,7 +191,10 @@ h2{
   #menu input[type="checkbox"]{
     display: none;
   }
-
+  #favorites p{
+    text-align: center;
+    opacity: .5;
+  }
   #favorites li{
     border-bottom: none;
     border-top: 1px solid black;
