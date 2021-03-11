@@ -21,37 +21,46 @@ let favorites = {
     this.setObject(_locations);
   },
   check: function(id){
+    let _id = Math.abs(id);
      let _locations = this.locations();
-     if(_locations.find(_loc => _loc.id == id)) return true;
+     if(_locations.find(_loc => _loc.id == _id)) return true;
     return false;
   },
   get: function(){
     return this.locations();    
   },
   add: function(event, id){
+    let _id = Math.abs(id);
+
+
     let _locations = this.locations();
    
-    if(_locations.find(_loc => _loc.id == id)) return;
+    if(_locations.find(_loc => _loc.id == _id)) return;
     
     _locations.push({
-      id: id,
+      id: _id,
       status: STATUS_NEW
     });
     this.save(_locations);
     this.render();
   },
   remove: function(e, id){
+    let _id = Math.abs(id);
+
     e.stopPropagation();
     let _locations = this.locations();
     
-    _locations = _locations.filter(_loc => _loc.id !== id);
+    _locations = _locations.filter(_loc => _loc.id !== _id);
   
     this.save(_locations);
     this.render();
   },
   toggleStatus: function(id){
+    let _id = Math.abs(id);
+
+
     let _locations = this.locations();
-    let _location = _locations.find(loc => loc.id == id);
+    let _location = _locations.find(loc => loc.id == _id);
     _location.status = (_location.status == STATUS_NEW) ? STATUS_DONE : STATUS_NEW;
     this.save(_locations);
     this.render();
