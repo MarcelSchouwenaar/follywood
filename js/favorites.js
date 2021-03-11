@@ -49,15 +49,12 @@ let favorites = {
 
     let _locations = this.locations();
     
-    console.log("Potential error with ID",_id,id,_locations);
-
     if(_locations.find(_loc => _loc.id == _id)) return;
     
     _locations.push({
       id: _id,
       status: STATUS_NEW
     });
-    console.log("GETTING HERE");
     
     this.save(_locations);
     this.render();
@@ -100,12 +97,14 @@ let favorites = {
   render: function(){
     
     let _locations = this.locations();
-    if(_locations.length == 0) return;
 
     const el = document.getElementById("favorites");
     
     this.paintMarkers();
     
+    if(_locations.length == 0){
+      return el.innerHTML = `<p>Nog geen favorieten</p>`;
+    }
     el.innerHTML = `
       <ul>
         ${_locations.map(_loc => { 
