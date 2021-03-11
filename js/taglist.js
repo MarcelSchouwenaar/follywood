@@ -4,7 +4,10 @@ async function createTagList() {
   //first we get all Tags
   
   const filterEl = document.getElementById("filter");
-  let defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","pad","❤️"];
+  // let defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","pad","❤️"];
+
+  let defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","❤️"];
+
 
 
   defaultTopLevelTags.forEach(tag => {

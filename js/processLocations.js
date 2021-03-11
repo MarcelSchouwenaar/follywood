@@ -31,7 +31,7 @@ async function processLocations(_locations) {
     
     if (!_location.properties.description || _location.properties.description == "") {
       _location.properties.description   = "";
-      _location.properties.tags          = ["no-tag"];
+      _location.properties.tags          = [""];
       _location.properties.authors       = ["FW"];
       i++
     } else {

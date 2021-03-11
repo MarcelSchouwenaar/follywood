@@ -9,7 +9,7 @@ let markerIcons = {
   uitzicht: "🗼",
   tuin: "🦚",
   gebouw: "🎪",
-  pad: "🌲"
+  // pad: "🌲"
 };
 
 let newMarkerIcons = {
@@ -101,23 +101,31 @@ let newMarkerIcons = {
     icon: "🍄",
     parent: "tuin"
   },
+  pad:{
+    icon: "🌲",
+    parent: "tuin"
+  },
 
   // pad
   bos: {
     icon: "🌲",
-    parent: "pad"
+    //parent: "pad"
+    parent: "tuin"
   },
   strand: {
     icon: "🏖",
-    parent: "pad"
+    //parent: "pad"
+    parent: "tuin"
   },
   fietspad: {
     icon: "🚲",
-    parent: "pad"
+    //parent: "pad"
+    parent: "tuin"
   },
   aligator: {
     icon: "🐊",
-    parent: "pad"
+    //parent: "pad"
+    parent: "tuin"
   },
 
   // gebouw
@@ -175,10 +183,13 @@ function getIconAndTag(tags) {
   let newTags = tags;
   let markerIcon = markerIconDefault;
 
-  let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw", "pad"];
+  // let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw", "pad"];
+
+  let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw"];
+
 
   if (!findCommonTags(tags, _defaultTopLevelTags)) {   
-    let missingTag = "pad";
+    let missingTag = "kunst";
     tags.reverse().forEach(tag => {if(newMarkerIcons[tag] !== undefined) return newMarkerIcons[tag].parent});
     newTags.push(missingTag);
   }
