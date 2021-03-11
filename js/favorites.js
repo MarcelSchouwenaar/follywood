@@ -36,15 +36,19 @@ let favorites = {
   add: function(event, id){
     
     let _id = Math.abs(id);
+    if(!_id || isNaN(_id)) return;
 
     let _locations = this.locations();
-   
+    
+    console.log("Potential error with ID",_id,id,_locations);
+
     if(_locations.find(_loc => _loc.id == _id)) return;
     
     _locations.push({
       id: _id,
       status: STATUS_NEW
     });
+    
     this.save(_locations);
     this.render();
   },
