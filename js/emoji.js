@@ -7,7 +7,7 @@ let markerIconDefault = "📍";
 let markerIcons = {
   kunst: "📐",
   uitzicht: "🗼",
-  tuin: "🌷",
+  tuin: "🦚",
   gebouw: "🎪",
   pad: "🌲"
 };
@@ -81,6 +81,10 @@ let newMarkerIcons = {
   },
   walvis: {
     icon: "🐋",
+    parent: "kunst"
+  },
+  ballen: {
+    icon: "🎱",
     parent: "kunst"
   },
 
