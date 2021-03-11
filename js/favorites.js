@@ -16,9 +16,18 @@ let favorites = {
   locations: function(){
     // if(!this.getObject()) return [];
     let _locations = this.getObject();
+    
     if(!_locations) return [];
     if(_locations.length == 0) return [];
-    return _locations.map(loc => Math.abs(loc.id));
+    
+    return _locations.map(loc => {
+          loc.id = Math.abs(loc.id);
+          return loc;
+        })
+        .filter(loc => {
+          if(loc.hasOwnProperty("id")) return (loc.id > 1);
+          return false;
+        });
 
   },
   save: function(_locations){
@@ -48,6 +57,7 @@ let favorites = {
       id: _id,
       status: STATUS_NEW
     });
+    console.log("GETTING HERE");
     
     this.save(_locations);
     this.render();
@@ -56,6 +66,7 @@ let favorites = {
     let _id = Math.abs(id);
 
     e.stopPropagation();
+    
     let _locations = this.locations();
     
     _locations = _locations.filter(_loc => _loc.id !== _id);
@@ -66,10 +77,10 @@ let favorites = {
   toggleStatus: function(id){
     let _id = Math.abs(id);
 
-
     let _locations = this.locations();
     let _location = _locations.find(loc => loc.id == _id);
     _location.status = (_location.status == STATUS_NEW) ? STATUS_DONE : STATUS_NEW;
+   
     this.save(_locations);
     this.render();
   },
@@ -102,8 +113,8 @@ let favorites = {
             let loc = locations.data.features.find(loc => loc.properties.id == _id );
             if(!loc) return ``;
             return `
-              <li onclick="showLocation(${ loc.properties.id })">${ loc.properties.name }
-                <span class="remove-favorite" onclick="favorites.remove(event, ${ loc.properties.id })">⨉</span>
+              <li onclick="showLocation(${ _id })">${ loc.properties.name }
+                <span class="remove-favorite" onclick="favorites.remove(event, ${ _id })">⨉</span>
               </li>`
         }).join("")}
       </ul>`;
