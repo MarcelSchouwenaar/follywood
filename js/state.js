@@ -25,6 +25,12 @@ function setState(state) {
       .forEach(marker => marker.classList.remove("marker_active"));
 
     const url = new URL(window.location.href.split('?')[0]);
+    
+    if(prevZoom && prevCenter) map.flyTo({center: prevCenter, zoom: prevZoom});
+    prevZoom = undefined;
+    prevCenter = undefined;
+                                          
+    
     window.history.pushState({}, '', url);
   }
   // ga('set', 'page', url);

@@ -22,7 +22,9 @@ function createImagesCarousel(){
 
 function showLocation(id,event){
 
-      let newZoom = (map.getZoom() >= 11) ? map.getZoom() : 11;  
+      let newZoom = (map.getZoom() >= 11) ? map.getZoom() : 11; 
+      prevZoom = map.getZoom();
+      prevCenter = map.getCenter();
       
       if(event !== "pageLoad" || event !== "reRender"){
         const url = new URL(window.location);
