@@ -64,7 +64,7 @@ let newMarkerIcons = {
     parent: "kunst"
   },
   geschiedenis: {
-    icon: "⛲️",
+    icon: "👴🏻",
     parent: "kunst"
   },
   kormeling: {
@@ -94,7 +94,7 @@ let newMarkerIcons = {
     parent: "tuin"
   },
   begraafplaats: {
-    icon: "⚰️",
+    icon: "🪦",
     parent: "tuin"
   },
   speeltuin: {
