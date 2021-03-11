@@ -29,7 +29,6 @@ function setState(state) {
     if(prevZoom && prevCenter) map.flyTo({center: prevCenter, zoom: prevZoom});
     prevZoom = undefined;
     prevCenter = undefined;
-                                          
     
     window.history.pushState({}, '', url);
   }
