@@ -13,26 +13,39 @@ function togglePanel(_state) {
 }
 
 function setState(state) {
+    
   let body = document.body;
   let panel = document.getElementById("panel");
+ 
+
 
   body.dataset.state = state;
   panel.scrollTop = 0;
 
   if (state == "list"){
+    
     document
       .querySelectorAll(".marker_active")
       .forEach(marker => marker.classList.remove("marker_active"));
 
-    const url = new URL(window.location.href.split('?')[0]);
     
     if(prevZoom && prevCenter) map.flyTo({center: prevCenter, zoom: prevZoom});
     prevZoom = undefined;
     prevCenter = undefined;
     
+    const url = new URL(window.location.href.split('?')[0]);
     window.history.pushState({}, '', url);
+  
   }
-  // ga('set', 'page', url);
+  
+  gtag('event', "pageView",  {
+      'event_category' : 'navigation',
+      'event_label' : new URL(window.location)
+    });
+       
+       
+       
+
 
 
 }
