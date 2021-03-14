@@ -162,6 +162,9 @@
             </div>
           </li>
         </ul>
+        <div id="showUserLocation">
+            Zie je eigen locatie.
+        </div>
       </div>
     </div>
 
@@ -186,11 +189,15 @@
 
       let toggle = document.getElementById("toggle");
       let close = document.getElementById("close");
+
+      let showUserLocationEl = document.getElementById("showUserLocation");
+
       let menuToggle = document.getElementById("menu-toggle");
 
       toggle.addEventListener("click", e => {
         togglePanel();
       });
+      showUserLocationEl.addEventListener("click",showUserLocation);
 
       close.addEventListener("click", e => {
         setState("list");
@@ -199,6 +206,7 @@
         setState("menu");
         togglePanel("up");
       });
+      
 
       fetch(
         "https://www.google.com/maps/d/kml?forcekml=1&mid=1jI1UeMP1-ZFR01mZ1IViHr3ngIVs-xb4"
@@ -225,6 +233,32 @@
           showLocation(id, "pageLoad");
         } else {
           setState("list");
+        }
+      }
+      function showUserLocation(){
+         if (navigator.geolocation) {
+          navigator.geolocation.watchPosition(showPosition,showPositionError);
+        } else {
+          showUserLocationEl.innerHTML = "Je locatie kan niet bepaald worden.";
+        }
+      }
+      function showPosition(position) {
+        showUserLocationEl.innerHTML = "Latitude: " + position.coords.latitude + "<br>Longitude: " + position.coords.longitude; 
+      }
+      function showPositionError(error) {
+        switch(error.code) {
+          case error.PERMISSION_DENIED:
+            x.innerHTML = "User denied the request for Geolocation."
+            break;
+          case error.POSITION_UNAVAILABLE:
+            x.innerHTML = "Location information is unavailable."
+            break;
+          case error.TIMEOUT:
+            x.innerHTML = "The request to get user location timed out."
+            break;
+          case error.UNKNOWN_ERROR:
+            x.innerHTML = "An unknown error occurred."
+            break;
         }
       }
 
