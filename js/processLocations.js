@@ -75,11 +75,7 @@ async function processLocations(_locations) {
     _location.properties.description = removeImages(_location.properties.description);
     _location.properties.description = trimSpaces(_location.properties.description);
 
-    
-    if(_location.properties.name == "uitkijktoren Puyenbroeck"){
-      console.log(_location.properties)
-    }
-    
+
   });
  
   console.log("Number of locations",locations.data.features.length,"no-tag:",i);
