@@ -1,24 +1,22 @@
-let userLocationMarker = null;
-
-//userLocationMarker.setPosition(LatLng)
-
 function showUserLocationMarker(latLng) {
   
-  
-  // create a HTML element for each feature
-  let markerEl = document.createElement("div");
+  let _userLocationMarkerEl = document.createElement("div");
 
-  markerEl.id = "userLocationMarker";
-  markerEl.innerHTML = marker.properties.icon;
+  _userLocationMarkerEl.id = "userLocationMarker";
+  _userLocationMarkerEl.innerHTML = "🔵";
 
   // make a marker for each feature and add to the map
-  new mapboxgl.Marker(markerEl)
+  new mapboxgl.Marker(_userLocationMarker)
     .setLngLat(latLng)
     .addTo(map);
 }
 function removeUserLocationMarker(){
   let userLocationMarker = document.getElementById("userLocationMarker");
   userLocationMarker.remove();
+}
+
+function moveUserLocationMarker(latLng){
+  userLocationMarker.setLatLng(LatLng)
 }
 
 let watchId = null;
@@ -38,13 +36,22 @@ function showUserLocation() {
     showUserLocationEl.innerHTML = "Je locatie kan niet bepaald worden.";
   }
 }
+
 function showPosition(position) {
-  showUserLocationEl.innerHTML =
-    "Latitude: " +
-    position.coords.latitude +
-    "<br>Longitude: " +
-    position.coords.longitude;
+    
+  let lngLat = new LngLat(position.coords.longitude, position.coords.latitude);
+  
+  console.log(lngLat);
+  
+  let userLocationMarker = document.getElementById("userLocationMarker");
+  if(!userLocationMarker) showUserLocation(lngLat);
+  
+  moveUserLocationMarker(lngLat);
+
+
+
 }
+
 function showPositionError(error) {
   switch (error.code) {
     case error.PERMISSION_DENIED:
