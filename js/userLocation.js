@@ -2,7 +2,6 @@ let userLocationMarker = null;
 let watchId = null;
 let defaultLbl = document.getElementById("showUserLocation").innerHTML;
 
-
 function showUserLocationMarker(latLng) {
   
   let _userLocationMarkerEl = document.createElement("div");
@@ -15,8 +14,11 @@ function showUserLocationMarker(latLng) {
     .setLngLat(latLng)
     .addTo(map);
   
-  map.flyTo(latLng);
-  
+   map.flyTo({
+      center: latLng,
+      zoom: 7
+    });
+
 }
 function removeUserLocationMarker(){
   if(!userLocationMarker) return;
