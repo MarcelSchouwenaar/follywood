@@ -58,14 +58,14 @@ h2{
     top: 15px;
     z-index: 99;
   }
-
+  
   #userLocationMarker{
     width: 40px;
     height: 40px;
     cursor: pointer;
-    font-size: 32px;
+    font-size: 16px;
+    line-height: 40px;
     text-align: center;
-    transition: width .2s, height .2s, font-size .2s;
     border-radius: 20px;
     background-color: #0033FF33;
   }
@@ -315,6 +315,14 @@ h2{
   opacity: 0.8;
 }
 
+#showUserLocation{
+  margin: 10px 10px;
+  line-height: 40px;
+  height: 40px;
+  text-align: center;
+  border: 1px solid black;
+  border-radius: 20px;
+}
 
 #toggle{
   visibility: hidden;

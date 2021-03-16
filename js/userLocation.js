@@ -1,5 +1,6 @@
 let userLocationMarker = null;
 let watchId = null;
+let defaultLbl = document.getElementById("showUserLocation").innerHTML;
 
 
 function showUserLocationMarker(latLng) {
@@ -10,9 +11,12 @@ function showUserLocationMarker(latLng) {
   _userLocationMarkerEl.innerHTML = "🔵";
 
   // make a marker for each feature and add to the map
-  userLocationMarker = new mapboxgl.Marker(_userLocationMarker)
+  userLocationMarker = new mapboxgl.Marker(_userLocationMarkerEl)
     .setLngLat(latLng)
     .addTo(map);
+  
+  map.flyTo(latLng);
+  
 }
 function removeUserLocationMarker(){
   if(!userLocationMarker) return;
@@ -22,7 +26,7 @@ function removeUserLocationMarker(){
 
 function moveUserLocationMarker(latLng){
   if(!userLocationMarker) return;
-  userLocationMarker.setLatLng(LatLng)
+  userLocationMarker.setLatLng(latLng);
 }
 
 function showUserLocation() {
@@ -31,9 +35,12 @@ function showUserLocation() {
     removeUserLocationMarker();
     watchId = null;
     showUserLocationEl.innerHTML = "Locatie tonen gestopt.";
+    setTimeout(_ => {showUserLocationEl.innerHTML = defaultLbl}, 1000);
     return;
   }
   if (navigator.geolocation) {
+    showUserLocationEl.innerHTML = "Locatie wordt getoond";
+
     watchId = navigator.geolocation.watchPosition(
       showPosition,
       showPositionError
@@ -45,7 +52,8 @@ function showUserLocation() {
 
 function showPosition(position) {
     
-  let lngLat = new LngLat(position.coords.longitude, position.coords.latitude);
+  let lngLat = new mapboxgl.LngLat(position.coords.longitude, position.coords.latitude);
+
   
   console.log(lngLat);
   
