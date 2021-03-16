@@ -1,8 +1,7 @@
 let userLocationMarker = null;
 let watchId = null;
-let defaultLbl = document.getElementById("showUserLocation").innerHTML;
 
-function showUserLocationMarker(latLng) {
+function showUserLocationMarker(lngLat) {
   
   let _userLocationMarkerEl = document.createElement("div");
 
@@ -11,11 +10,11 @@ function showUserLocationMarker(latLng) {
 
   // make a marker for each feature and add to the map
   userLocationMarker = new mapboxgl.Marker(_userLocationMarkerEl)
-    .setLngLat(latLng)
+    .setLngLat(lngLat)
     .addTo(map);
   
    map.flyTo({
-      center: latLng,
+      center: lngLat,
       zoom: 7
     });
 
@@ -26,9 +25,9 @@ function removeUserLocationMarker(){
   userLocationMarker = null;
 }
 
-function moveUserLocationMarker(latLng){
+function moveUserLocationMarker(lngLat){
   if(!userLocationMarker) return;
-  userLocationMarker.setLatLng(latLng);
+  userLocationMarker.setLngLat(lngLat);
 }
 
 function showUserLocation() {
@@ -36,19 +35,20 @@ function showUserLocation() {
     navigator.geolocation.clearWatch(watchId);
     removeUserLocationMarker();
     watchId = null;
-    showUserLocationEl.innerHTML = "Locatie tonen gestopt.";
-    setTimeout(_ => {showUserLocationEl.innerHTML = defaultLbl}, 1000);
+    showUserLocationEl.innerHTML = "Locatie tonen gestopt";
+    setTimeout(_ => {showUserLocationEl.innerHTML = "Laat mijn locatie zien"}, 1000);
     return;
   }
   if (navigator.geolocation) {
     showUserLocationEl.innerHTML = "Locatie wordt getoond";
+    setTimeout(_ => {showUserLocationEl.innerHTML = "Stop met locatie tonen"}, 1000);
 
     watchId = navigator.geolocation.watchPosition(
       showPosition,
       showPositionError
     );
   } else {
-    showUserLocationEl.innerHTML = "Je locatie kan niet bepaald worden.";
+    showUserLocationEl.innerHTML = "Je locatie kan niet bepaald worden";
   }
 }
 
