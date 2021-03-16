@@ -38,6 +38,8 @@
     <script type="text/javascript" src="js/emoji.js"></script>
     <script type="text/javascript" src="js/emblem.js"></script>
     <script type="text/javascript" src="js/favorites.js"></script>
+    <script type="text/javascript" src="js/userLocation.js"></script>
+
    
     <!-- Global site tag (gtag.js) - Google Analytics -->
     <script
@@ -163,7 +165,7 @@
           </li>
         </ul>
         <div id="showUserLocation">
-            
+            Laat mijn locatie zien.
         </div>
       </div>
     </div>
@@ -190,14 +192,15 @@
       let toggle = document.getElementById("toggle");
       let close = document.getElementById("close");
 
-      // let showUserLocationEl = document.getElementById("showUserLocation");
+      let showUserLocationEl = document.getElementById("showUserLocation");
+      showUserLocationEl.addEventListener("click",showUserLocation);
+
 
       let menuToggle = document.getElementById("menu-toggle");
 
       toggle.addEventListener("click", e => {
         togglePanel();
       });
-      // showUserLocationEl.addEventListener("click",showUserLocation);
 
       close.addEventListener("click", e => {
         setState("list");

@@ -1,3 +1,7 @@
+let userLocationMarker = null;
+let watchId = null;
+
+
 function showUserLocationMarker(latLng) {
   
   let _userLocationMarkerEl = document.createElement("div");
@@ -6,23 +10,25 @@ function showUserLocationMarker(latLng) {
   _userLocationMarkerEl.innerHTML = "🔵";
 
   // make a marker for each feature and add to the map
-  new mapboxgl.Marker(_userLocationMarker)
+  userLocationMarker = new mapboxgl.Marker(_userLocationMarker)
     .setLngLat(latLng)
     .addTo(map);
 }
 function removeUserLocationMarker(){
-  let userLocationMarker = document.getElementById("userLocationMarker");
+  if(!userLocationMarker) return;
   userLocationMarker.remove();
+  userLocationMarker = null;
 }
 
 function moveUserLocationMarker(latLng){
+  if(!userLocationMarker) return;
   userLocationMarker.setLatLng(LatLng)
 }
 
-let watchId = null;
 function showUserLocation() {
   if (watchId) {
     navigator.geolocation.clearWatch(watchId);
+    removeUserLocationMarker();
     watchId = null;
     showUserLocationEl.innerHTML = "Locatie tonen gestopt.";
     return;
@@ -43,8 +49,7 @@ function showPosition(position) {
   
   console.log(lngLat);
   
-  let userLocationMarker = document.getElementById("userLocationMarker");
-  if(!userLocationMarker) showUserLocation(lngLat);
+  if(!userLocationMarker) showUserLocationMarker(lngLat);
   
   moveUserLocationMarker(lngLat);
 
@@ -55,16 +60,16 @@ function showPosition(position) {
 function showPositionError(error) {
   switch (error.code) {
     case error.PERMISSION_DENIED:
-      x.innerHTML = "User denied the request for Geolocation.";
+      console.log("User denied the request for Geolocation.");
       break;
     case error.POSITION_UNAVAILABLE:
-      x.innerHTML = "Location information is unavailable.";
+      console.log("Location information is unavailable.");
       break;
     case error.TIMEOUT:
-      x.innerHTML = "The request to get user location timed out.";
+      console.log("The request to get user location timed out.");
       break;
     case error.UNKNOWN_ERROR:
-      x.innerHTML = "An unknown error occurred.";
+      console.log("An unknown error occurred.");
       break;
   }
 }
