@@ -94,7 +94,7 @@ let newMarkerIcons = {
     parent: "tuin"
   },
   begraafplaats: {
-    icon: "🪦",
+    icon: "🎚️",
     parent: "tuin"
   },
   speeltuin: {
