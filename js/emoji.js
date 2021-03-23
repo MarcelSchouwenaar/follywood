@@ -67,6 +67,10 @@ let newMarkerIcons = {
     icon: "👴🏻",
     parent: "kunst"
   },
+  schilderij: {
+    icon: "🖼️",
+    parent: "kunst"
+  },
   kormeling: {
     icon: "🏠",
     parent: "kunst"
