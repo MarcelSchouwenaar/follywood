@@ -19,7 +19,8 @@ async function createTagList() {
   
   Object.entries(tagsystem).forEach(tagObj => {
     
-    const [tag, value] = tagObj;
+    let [tag, value] = tagObj;
+    tag = tag.toLowerCase();
 
     let tagEl = document.createElement("input");
     let tagLbl = document.createElement("label");

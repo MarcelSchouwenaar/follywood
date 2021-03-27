@@ -11,7 +11,7 @@ function getCurrentFilter() {
   selectedTags.forEach(tagEl => {
     currentFilter.push(tagEl.value);
   });
-
+  console.log("Current Filter",currentFilter);
   return currentFilter;
 }
 
