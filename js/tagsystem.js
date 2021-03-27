@@ -1,4 +1,5 @@
 const tagsystem = {
+  "❤️" : "❤️",
 	"Uitzicht" :
 	{
 		"Uitkijktorens"	: {

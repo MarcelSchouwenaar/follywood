@@ -16,9 +16,11 @@ async function createTagList() {
     - as soon as a tag is selected / unselected, we propagate down tagsystem object to find all keys
   
   */
-
-  tagsystem..forEach(tag => {
+  
+  Object.entries(tagsystem).forEach(tagObj => {
     
+    const [tag, value] = tagObj;
+
     let tagEl = document.createElement("input");
     let tagLbl = document.createElement("label");
     let tagSpan = document.createElement("span");
