@@ -6,9 +6,18 @@ async function createTagList() {
   const filterEl = document.getElementById("filter");
   // let defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","pad","❤️"];
 
-  let defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","❤️"];
+  // let defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","❤️"];
+  
+  
+  
+  /*
+  
+    How it works
+    - as soon as a tag is selected / unselected, we propagate down tagsystem object to find all keys
+  
+  */
 
-  defaultTopLevelTags.forEach(tag => {
+  tagsystem.forEach(tag => {
     
     let tagEl = document.createElement("input");
     let tagLbl = document.createElement("label");

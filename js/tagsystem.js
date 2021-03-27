@@ -1,4 +1,4 @@
-const toonsTagSystem = {
+const tagsystem = [
 	"Uitzicht" :
 	{
 		"Uitkijktorens"	: {
@@ -71,4 +71,4 @@ const toonsTagSystem = {
 			"schwebebahn":	"🚟"
 		}
 	}
-};
+];
