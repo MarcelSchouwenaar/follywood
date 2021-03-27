@@ -17,7 +17,7 @@ async function createTagList() {
   
   */
 
-  tagsystem.forEach(tag => {
+  tagsystem..forEach(tag => {
     
     let tagEl = document.createElement("input");
     let tagLbl = document.createElement("label");

@@ -1,4 +1,4 @@
-const tagsystem = [
+const tagsystem = {
 	"Uitzicht" :
 	{
 		"Uitkijktorens"	: {
@@ -70,5 +70,5 @@ const tagsystem = [
 			"gradierwerk":	"🧂",
 			"schwebebahn":	"🚟"
 		}
-	}
-];
+	}            
+};
