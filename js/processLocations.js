@@ -29,7 +29,7 @@ async function processLocations(_locations) {
   let shuffledLocations = shuffle(locations.data.features);
   shuffledLocations.forEach(function(_location) {
     
-    if(_location.properties.name.indexOf("Gaatkens") >= 0) console.log("Location",_location);
+    // if(_location.properties.name.indexOf("Gaatkens") >= 0) console.log("Location",_location);
     
     if (!_location.properties.description || _location.properties.description == "") {
       _location.properties.description   = "";
