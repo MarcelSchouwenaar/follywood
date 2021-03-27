@@ -7,7 +7,7 @@ async function createTagList() {
   // let defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","pad","❤️"];
 
   let defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","❤️"];
-//
+
 
 
   defaultTopLevelTags.forEach(tag => {
