@@ -8,8 +8,6 @@ async function createTagList() {
 
   let defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","❤️"];
 
-
-
   defaultTopLevelTags.forEach(tag => {
     
     let tagEl = document.createElement("input");
