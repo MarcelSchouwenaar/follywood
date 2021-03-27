@@ -29,7 +29,7 @@ async function processLocations(_locations) {
   let shuffledLocations = shuffle(locations.data.features);
   shuffledLocations.forEach(function(_location) {
     
-    // if(_location.properties.name.indexOf("Gaatkens") >= 0) console.log("Location",_location);
+    if(_location.properties.name.indexOf("Gaatkens") >= 0) console.log("Location",_location);
     
     if (!_location.properties.description || _location.properties.description == "") {
       _location.properties.description   = "";
@@ -56,7 +56,7 @@ async function processLocations(_locations) {
     }
 
     if (!_location.properties.gx_media_links){
-      _location.properties.gx_media_links = ["./img/placeholder.svg"];
+      _location.properties.gx_media_links = ["https://cdn.glitch.com/35c0f702-4b7f-4512-89ca-8f32ca8189c1%2Fplaceholder.svg?v=1616877460566"];
     } else {
       _location.properties.gx_media_links = _location.properties.gx_media_links.split(" ");
     }
