@@ -38,6 +38,8 @@ const tagsystem = {
 		},
 		"Sculpturen" :	{
 			"figuratief":	"🧍🦊 🦅",
+      "vos":	"🦊",
+      "vogel":	"🦅",
 			"abstract":	"📐",
 			"conceptueel":	"💡"
 		},
