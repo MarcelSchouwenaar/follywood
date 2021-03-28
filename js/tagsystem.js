@@ -62,7 +62,8 @@ const tagsystem = {
 			"kasteel":	"🏰",
 			"glijbaan":	"🎢",
 			"ruïne":	"🏚️",
-			"huis":	"🏠"
+			"huis":	"🏠",
+      "folly": "🎪"
 		},
 		"Mechanieken" :{
 			"molen":	"⚙️",
