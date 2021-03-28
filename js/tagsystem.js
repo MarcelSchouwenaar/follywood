@@ -41,6 +41,7 @@ const tagsystem = {
       "vos":	"🦊",
       "vogel":	"🦅",
       "schedel":	"💀",
+      "ei":	"🥚",
 			"abstract":	"📐",
 			"kormeling":	"🏠",
 			"conceptueel":	"💡"
