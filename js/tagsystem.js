@@ -37,10 +37,12 @@ const tagsystem = {
 			"landart":	"🌍"
 		},
 		"Sculpturen" :	{
-			"figuratief":	"🧍🦊 🦅",
+			"figuratief":	"🧍",
       "vos":	"🦊",
       "vogel":	"🦅",
+      "schedel":	"💀",
 			"abstract":	"📐",
+			"kormeling":	"🏠",
 			"conceptueel":	"💡"
 		},
 		"Monumenten" : {
@@ -51,7 +53,8 @@ const tagsystem = {
 	"Bouwwerk" :
 	{
 		"Bruggen" :	{
-			"brug":	"🧲"
+			"brug":	"🧲",
+      "eurobrug": "💶"
 		},
 		"Tempels" : {
 			"tempel":	"🏛️",
@@ -59,13 +62,16 @@ const tagsystem = {
 			"kapel":	"💒"
 		},
 		"Gebouwen"	:{
-			"toren":	"🧱",
+			"toren":	"🛢️",
 			"paviljoen":	"🎪",
 			"kasteel":	"🏰",
 			"glijbaan":	"🎢",
 			"ruïne":	"🏚️",
 			"huis":	"🏠",
-      "folly": "🎪"
+      "architectuur": "🏢",
+      "folly": "🎪",
+      "speeltuin": "🍄",
+      "poort": "⛩️"
 		},
 		"Mechanieken" :{
 			"molen":	"⚙️",
