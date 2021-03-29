@@ -25,6 +25,11 @@ const tagsystem = {
 			"rots":	"🗿",
 			"steen": "🗿"
 		},
+		"Vogels" : {
+			"flamingo":	"🦩",
+      "parkiet": "🦜",
+			"zwaan":	"🦢"
+		},
 		"Water" :	{
 			"fontein":	"⛲",
 			"waterval":	"🌊",

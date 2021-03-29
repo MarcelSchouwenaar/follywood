@@ -109,6 +109,12 @@ let newMarkerIcons = {
     icon: "🌲",
     parent: "tuin"
   },
+  flamingo:{
+    icon: "🦩",
+    parent: "tuin"
+  },
+
+  
 
   // pad
   bos: {
