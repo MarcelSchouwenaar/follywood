@@ -298,7 +298,7 @@ h2{
   transition: all .25s;
 }
 .tag-mobile{
-  display: none;
+/*   display: none; */
 }
 #filter .tag:hover{
   transform: scale(1.1);

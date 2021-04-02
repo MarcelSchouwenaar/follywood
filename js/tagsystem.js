@@ -91,7 +91,7 @@ let tags = {};
 tags["❤️"] = "";
 
 tags.uitzicht = {
-	uitkijktorens	: ["uitkijktoren"],
+	uitkijktoren	: ["uitkijktoren"],
 	bergen 			  : ["berg"]
 }
 
@@ -104,7 +104,7 @@ tags.tuin = {
 }
 
 tags.kunst = {
-	"land-art"		: ["landart","land"],
+	"land art"		: ["landart","land","land-art"],
 	sculpturen		: ["figuratief", "vos", "vogel", "schedel", "ei", "abstract", "kormeling", "conceptueel"],
 	monumenten		: ["monument", "begraafplaats"]
 }
@@ -145,14 +145,13 @@ function invertTags() {
   
 }
 
-function getIconAndTag(tags) {
+function getIconAndTag(_tags) {
   
-
   
   let markerIcon = "";
   let newTags = [];
   
-  tags.forEach(tag => {
+  _tags.forEach(tag => {
     console.log(tag, tagLookup[tag]);
 
     newTags.push(tag);
@@ -165,6 +164,11 @@ function getIconAndTag(tags) {
   
   if(markerIcon == "") markerIcon = "🎪";
 
+  console.log(_tags, "became",{
+    tags: newTags,
+    icon: markerIcon
+  });
+  
   return {
     tags: newTags,
     icon: markerIcon
