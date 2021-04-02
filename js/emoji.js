@@ -1,18 +1,4 @@
-function findCommonTags(arr1, arr2) {
-  return arr1.some(item => arr2.includes(item));
-}
-
-let markerIconDefault = "📍";
-
-let markerIcons = {
-  kunst: "📐",
-  uitzicht: "🗼",
-  tuin: "🦚",
-  gebouw: "🎪",
-  // pad: "🌲"
-};
-
-let newMarkerIcons = {
+let specialEmojis = {
   // uitzicht
   uitkijktoren: {
     icon: "🗼",
@@ -114,8 +100,6 @@ let newMarkerIcons = {
     parent: "tuin"
   },
 
-  
-
   // pad
   bos: {
     icon: "🌲",
@@ -188,34 +172,3 @@ let newMarkerIcons = {
     parent: "gebouw"
   }
 };
-
-// function getIconAndTag(tags) {
-//   let newTags = tags;
-//   let markerIcon = markerIconDefault;
-
-//   // let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw", "pad"];
-
-//   let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw"];
-
-
-//   if (!findCommonTags(tags, _defaultTopLevelTags)) {   
-//     let missingTag = "kunst";
-//     tags.reverse().forEach(tag => {if(newMarkerIcons[tag] !== undefined) return newMarkerIcons[tag].parent});
-//     newTags.push(missingTag);
-//   }
- 
-//   tags.reverse().forEach(tag => {
-//      if (markerIcons[tag]) markerIcon = markerIcons[tag];
-//   });
-
-//   tags.reverse().forEach(tag => {
-//     if (newMarkerIcons[tag]){ 
-//       markerIcon = newMarkerIcons[tag].icon;
-//     }
-//   });
-
-//   return {
-//     tags: newTags,
-//     icon: markerIcon
-//   };
-// }

@@ -38,6 +38,8 @@ let emojis = {
 		
 		"land-art": "🌍",
 			landart: "🌍",
+			land: "🌍",
+
 		
 		sculpturen: "🧍",
 			figuratief: "🧍",
@@ -86,6 +88,8 @@ let emojis = {
 
 let tags = {};
 
+tags["❤️"] = "";
+
 tags.uitzicht = {
 	uitkijktorens	: ["uitkijktoren"],
 	bergen 			  : ["berg"]
@@ -100,7 +104,7 @@ tags.tuin = {
 }
 
 tags.kunst = {
-	"land-art"		: ["landart"],
+	"land-art"		: ["landart","land"],
 	sculpturen		: ["figuratief", "vos", "vogel", "schedel", "ei", "abstract", "kormeling", "conceptueel"],
 	monumenten		: ["monument", "begraafplaats"]
 }
@@ -125,7 +129,7 @@ function invertTags() {
   let tagGrandparents = Object.entries(tags);
   
   tagGrandparents.forEach(([tagGrandparent, tagParents]) => {
-        
+    tagLookup[tagGrandparent] = [];
     Object.entries(tagParents).forEach(([tagParent,tagChildren]) => {
       tagLookup[tagParent] = [tagGrandparent];
 
@@ -145,16 +149,21 @@ function getIconAndTag(tags) {
   
 
   
-  let markerIcon = "🎪";
+  let markerIcon = "";
   let newTags = [];
   
   tags.forEach(tag => {
     console.log(tag, tagLookup[tag]);
+
     newTags.push(tag);
     newTags.concat(tagLookup[tag]);
+    
+    if(markerIcon == ""){
+      if(emojis[tag]) markerIcon = emojis[tag];
+    }
   })
   
-  
+  if(markerIcon == "") markerIcon = "🎪";
 
   return {
     tags: newTags,

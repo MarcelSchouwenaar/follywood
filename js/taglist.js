@@ -1,25 +1,8 @@
 let firstClick = true;
+markerIconDefault = "📍"
 
-async function createTagList() {
-  //first we get all Tags
-  
-  const filterEl = document.getElementById("filter");
-  // let defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","pad","❤️"];
-
-  // let defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw","❤️"];
-  
-  
-  
-  /*
-  
-    How it works
-    - as soon as a tag is selected / unselected, we propagate down tagsystem object to find all keys
-  
-  */
-  
-  Object.entries(tags).forEach(tagObj => {
-    
-    let [tag, value] = tagObj;
+function createTag(tagObj){
+   let [tag, value] = tagObj;
     tag = tag.toLowerCase();
 
     let tagEl = document.createElement("input");
@@ -37,7 +20,7 @@ async function createTagList() {
 
     tagSpan.className = "tag";
     
-    let markerIcon = markerIcons[tag] || markerIconDefault;
+    let markerIcon = emojis[tag] || markerIconDefault;
     
     tagSpan.innerHTML = tag;
     
@@ -56,6 +39,16 @@ async function createTagList() {
     tagLbl.appendChild(tagSpan);
 
     filterEl.appendChild(tagLbl);
+}
+
+async function createTagList() {
+  //first we get all Tags
+  
+  const filterEl = document.getElementById("filter");
+  
+  Object.entries(tags).forEach(tagObj => {
+    
+   
   });
   
   return locations;
