@@ -189,33 +189,33 @@ let newMarkerIcons = {
   }
 };
 
-function getIconAndTag(tags) {
-  let newTags = tags;
-  let markerIcon = markerIconDefault;
+// function getIconAndTag(tags) {
+//   let newTags = tags;
+//   let markerIcon = markerIconDefault;
 
-  // let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw", "pad"];
+//   // let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw", "pad"];
 
-  let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw"];
+//   let _defaultTopLevelTags = ["kunst", "uitzicht", "tuin", "gebouw"];
 
 
-  if (!findCommonTags(tags, _defaultTopLevelTags)) {   
-    let missingTag = "kunst";
-    tags.reverse().forEach(tag => {if(newMarkerIcons[tag] !== undefined) return newMarkerIcons[tag].parent});
-    newTags.push(missingTag);
-  }
+//   if (!findCommonTags(tags, _defaultTopLevelTags)) {   
+//     let missingTag = "kunst";
+//     tags.reverse().forEach(tag => {if(newMarkerIcons[tag] !== undefined) return newMarkerIcons[tag].parent});
+//     newTags.push(missingTag);
+//   }
  
-  tags.reverse().forEach(tag => {
-     if (markerIcons[tag]) markerIcon = markerIcons[tag];
-  });
+//   tags.reverse().forEach(tag => {
+//      if (markerIcons[tag]) markerIcon = markerIcons[tag];
+//   });
 
-  tags.reverse().forEach(tag => {
-    if (newMarkerIcons[tag]){ 
-      markerIcon = newMarkerIcons[tag].icon;
-    }
-  });
+//   tags.reverse().forEach(tag => {
+//     if (newMarkerIcons[tag]){ 
+//       markerIcon = newMarkerIcons[tag].icon;
+//     }
+//   });
 
-  return {
-    tags: newTags,
-    icon: markerIcon
-  };
-}
+//   return {
+//     tags: newTags,
+//     icon: markerIcon
+//   };
+// }
