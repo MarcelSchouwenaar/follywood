@@ -1,3 +1,88 @@
+let emojis = {
+	
+	uitzicht: "🗼",
+		
+		uitkijktoren: "🗼",
+			uitkijktoren: "🗼", //can't have duplicate entries
+		
+    bergen: "⛰️",
+			berg: "⛰️",
+
+	tuin: "🦚",
+
+		planten: "🌳",
+			// tuin: "🦚", //can't have duplicate entries
+			kwekerij: "🛒",
+			
+		bomen: "🌲",
+			boom: "🌳",
+			arboretum: "🌳",
+			pinetum: "🌲",
+		
+		stenen: "🪨",
+			grot: "🕳️",
+			rots: "🗿",
+			steen: "🗿",
+		
+		vogels: "🦜",
+			flamingo: "🦩",
+			parkiet: "🦜",
+			zwaan: "🦢",
+		
+		water: "💧",
+			fontein: "⛲",
+			waterval: "🌊",
+			vijver: "🦢",
+	
+	kunst : "📐",
+		
+		"land-art": "🌍",
+			landart: "🌍",
+		
+		sculpturen: "🧍",
+			figuratief: "🧍",
+			vos: "🦊",
+			vogel: "🦅",
+			schedel: "💀",
+			ei: "🥚",
+			abstract: "📐",
+			kormeling: "🏠",
+			conceptueel: "💡",
+	
+		monumenten: "🗽",
+			monument: "🗽",
+			begraafplaats: "🎚️",
+
+	bouwwerk : "🧱",
+
+		bruggen : "🧲",
+			brug: "🧲",
+			eurobrug: "💶",
+	
+		tempels: "",
+			tempel: "🏛️",
+			kerk: "⛪",
+			kapel: "💒",
+
+		gebouwen : "🧱",
+			toren: "🛢️",
+			paviljoen: "🎪",
+			kasteel: "🏰",
+			glijbaan: "🎢",
+			ruïne: "🏚️",
+			huis: "🏠",
+			architectuur: "🏢",
+			folly: "🎪",
+			speeltuin: "🍄",
+			poort: "⛩️",
+
+		mechanieken: "⚙️",
+			molen: "⚙️",
+			radiotelescoop: "📡",
+			strandbeest: "🦂",
+			gradierwerk: "🧂",
+			schwebebahn: "🚟"
+};
 
 const tagsystem = {
   "❤️": "❤️",
