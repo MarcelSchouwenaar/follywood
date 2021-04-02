@@ -112,6 +112,8 @@ tags.bouwwerk = {
 	mechanieken		: ["molen","radiotelescoop","strandbeest","gradierwerk","schwebebahn"]
 }
 
+let tagLookup = invertTags();
+
 function findCommonTags(arr1, arr2) {
   return arr1.some(item => arr2.includes(item));
 }
@@ -124,11 +126,11 @@ function invertTags() {
   
   tagGrandparents.forEach(([tagGrandparent, tagParents]) => {
         
-    Object.entries(tagParents).forEach(([tagParent,children]) => {
-      tagLookup[parent] = [tagGrandparent];
+    Object.entries(tagParents).forEach(([tagParent,tagChildren]) => {
+      tagLookup[tagParent] = [tagGrandparent];
 
-      children.forEach(child =>{
-        tagLookup[child] = [parent, tagGrandparent];
+      tagChildren.forEach(tagChild =>{
+        tagLookup[tagChild] = [tagParent, tagGrandparent];
       })
     });
     
@@ -139,11 +141,20 @@ function invertTags() {
   
 }
 
-console.log(invertTags());
-
 function getIconAndTag(tags) {
+  
+
+  
   let markerIcon = "🎪";
-  let newTags = ["kunst", "molen"];
+  let newTags = [];
+  
+  tags.forEach(tag => {
+    console.log(tag, tagLookup[tag]);
+    newTags.push(tag);
+    newTags.concat(tagLookup[tag]);
+  })
+  
+  
 
   return {
     tags: newTags,
