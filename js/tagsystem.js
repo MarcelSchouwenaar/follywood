@@ -129,8 +129,11 @@ function invertTags() {
   let tagGrandparents = Object.entries(tags);
   
   tagGrandparents.forEach(([tagGrandparent, tagParents]) => {
+    
     tagLookup[tagGrandparent] = [];
+   
     Object.entries(tagParents).forEach(([tagParent,tagChildren]) => {
+      
       tagLookup[tagParent] = [tagGrandparent];
 
       tagChildren.forEach(tagChild =>{

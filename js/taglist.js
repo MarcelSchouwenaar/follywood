@@ -13,7 +13,7 @@ function createTag(tag, level) {
 
   tagEl.type = "checkbox";
   tagEl.name = tag;
-  tagEl.value = tag;
+  tagEl.value = tag.replace("-","").replace(" ","");
   tagEl.innerHTML = tag;
   tagEl.checked = true;
 
