@@ -93,10 +93,23 @@ function findCommonTags(arr1, arr2) {
   return arr1.some(item => arr2.includes(item));
 }
 
-function invertTagSystem(){
+function createTagLookupArray(){
   
   //create the following format:
+  /*
+    tagLookupArray[schwebebahn] = {tags: ["Mechanieken","Bouwwerk"], icon: "🚟"}
+    tagLookupArray[Mechanieken] = {tags: ["Bouwwerk"], icon: "🚟"}
+
   
+  
+  */
+  let tagLookupArray = [];
+  
+  let toplevelTags = Object.entries(tagsystem);
+  toplevel.forEach(([key, value]) => {
+    console.log(key); // 'one'
+    console.log(value); // 1
+  });
   
   
 }
