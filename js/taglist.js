@@ -17,7 +17,7 @@ async function createTagList() {
   
   */
   
-  Object.entries(tagsystem).forEach(tagObj => {
+  Object.entries(tags).forEach(tagObj => {
     
     let [tag, value] = tagObj;
     tag = tag.toLowerCase();

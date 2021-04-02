@@ -83,6 +83,7 @@ let emojis = {
 			gradierwerk: "🧂",
 			schwebebahn: "🚟"
 };
+
 let tags = {};
 
 tags.uitzicht = {
@@ -117,23 +118,28 @@ function findCommonTags(arr1, arr2) {
 
 function invertTags() {
 
-  let tagLookupArray = [];
+  let tagLookup = {};
 
-  let grandparents = Object.entries(tags);
+  let tagGrandparents = Object.entries(tags);
   
-  grandparents.forEach(([grandparent, parents]) => {
-    
-    let _parents = Object.entries(parents);
-    tagLooupArray[parent] = [grandparent];
-    
-    _parents.forEach(([parent,children]) => {
-      
+  tagGrandparents.forEach(([tagGrandparent, tagParents]) => {
+        
+    Object.entries(tagParents).forEach(([tagParent,children]) => {
+      tagLookup[parent] = [tagGrandparent];
+
+      children.forEach(child =>{
+        tagLookup[child] = [parent, tagGrandparent];
+      })
     });
     
     
   });
   
+  return tagLookup;
+  
 }
+
+console.log(invertTags());
 
 function getIconAndTag(tags) {
   let markerIcon = "🎪";
