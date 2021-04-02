@@ -1,4 +1,3 @@
-uitzicht []
 
 const tagsystem = {
   "❤️": "❤️",
@@ -123,7 +122,7 @@ function createTagLookupArray() {
 
 function getIconAndTag(tags) {
   let markerIcon = "🎪";
-  let newTags = ["Kunst", "molen"];
+  let newTags = ["kunst", "molen"];
 
   return {
     tags: newTags,
