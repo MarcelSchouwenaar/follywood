@@ -41,9 +41,9 @@ let emojis = {
 
 	kunst : "📐",
 		
-		// "land-art": "🌍",
-			landart: "🌍",
-			land: "🌍",
+		// "land-art": "🗿",
+			landart: "🗿",
+			land: "🗿",
 			grot: "🕳️",
 			rots: "🗿",
 			steen: "🗿",
