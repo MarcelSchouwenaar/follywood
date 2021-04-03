@@ -55,6 +55,7 @@ let emojis = {
       crash: "💥",
 			abstract: "📐",
 			kinetisch: "🏁",
+			strandbeest: "🦂",
 			kormeling: "🏠",
 			conceptueel: "💡",
       muurschildering: "🎨",
@@ -91,7 +92,6 @@ let emojis = {
 		mechanieken: "⚙️",
 			molen: "⚙️",
 			radiotelescoop: "📡",
-			strandbeest: "🦂",
 			gradierwerk: "🧂",
 			schwebebahn: "🚟"
 };
