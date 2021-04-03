@@ -10,7 +10,8 @@ let emojis = {
 
 	tuin: "🦚",
 
-		planten: "🌳",
+		planten: "🦚",
+    japansetuin: "🌸",
 			// tuin: "🦚", //can't have duplicate entries
 			kwekerij: "🛒",
 			
