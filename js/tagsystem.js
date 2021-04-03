@@ -11,15 +11,21 @@ let emojis = {
 
 	tuin: "🦚",
 
-		planten: "🦚",
-    japansetuin: "🌸",
-			// tuin: "🦚", //can't have duplicate entries
-			kwekerij: "🛒",
-			
-		bomen: "🌲",
-			boom: "🌳",
+    tuinen: "🦚",
+      japansetuin: "🌸",
+      kwekerij: "🛒",
 			arboretum: "🌳",
 			pinetum: "🌲",
+      bomen: "🌳",
+  		begraafplaats: "🎚️",
+			speeltuin: "🍄",
+
+    natuur: "",
+      strand: "",
+      bos: "🌲",
+      hei: "",
+      griend: "",
+      
 		
 		stenen: "🗿",
 			grot: "🕳️",
@@ -70,7 +76,7 @@ let emojis = {
 		monumenten: "🗽",
 			monument: "🗽",
       museum: "💈",
-			begraafplaats: "🎚️",
+
 
 	bouwwerk : "🧱",
 
@@ -92,7 +98,7 @@ let emojis = {
 			huis: "🏠",
 			architectuur: "🏢",
 			folly: "🎪",
-			speeltuin: "🍄",
+
 			poort: "⛩️",
 
 		mechanieken: "⚙️",
@@ -174,8 +180,6 @@ function getIconAndTag(_tags) {
     
     tag = tag.replace("-","").replace(" ","").toLowerCase();
     
-    console.log(tag, tagLookup[tag]);
-
     newTags.push(tag);
     newTags.concat(tagLookup[tag]);
     
@@ -186,10 +190,7 @@ function getIconAndTag(_tags) {
   
   if(markerIcon == "") markerIcon = "🎪";
 
-  console.log(_tags, "became",{
-    tags: newTags,
-    icon: markerIcon
-  });
+  console.log(`${_tags} became ${markerIcon} - ${newTags.join(", ")}`);
   
   return {
     tags: newTags,
