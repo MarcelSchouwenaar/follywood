@@ -52,6 +52,7 @@ let emojis = {
 			ei: "🥚",
   		bal: "🎱",
 			vuur: "🔥",
+      crash: "💥",
 			abstract: "📐",
 			kinetisch: "🏁",
 			kormeling: "🏠",
