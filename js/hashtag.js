@@ -1,5 +1,6 @@
 function getHashTags(inputText) {
   let regex = /\#([a-zA-Z\d]+)/gm;
+  \#([a-zA-Z\d]+)
 
   let matches = [];
   let match;

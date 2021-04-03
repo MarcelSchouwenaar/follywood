@@ -4,6 +4,7 @@ let emojis = {
 		
 		uitkijktorens: "🗼",
 			uitkijktoren: "🗼", //can't have duplicate entries
+      uitkijkplatform: "🗼", //can't have duplicate entries
 		
     bergen: "⛰️",
 			berg: "⛰️",
@@ -40,7 +41,7 @@ let emojis = {
 	
 	kunst : "📐",
 		
-		"land-art": "🌍",
+		// "land-art": "🌍",
 			landart: "🌍",
 			land: "🌍",
 
@@ -119,7 +120,7 @@ tags.tuin = {
 }
 
 tags.kunst = {
-	"land art"		: ["landart","land","land-art"],
+	landart		    : ["landart","land-art"],
 	sculpturen		: ["figuratief", "vos", "vogel", "schedel", "ei", "abstract", "kormeling", "conceptueel"],
 	monumenten		: ["monument", "begraafplaats"]
 }
@@ -170,6 +171,9 @@ function getIconAndTag(_tags) {
   let newTags = [];
   
   _tags.forEach(tag => {
+    
+    tag = tag.replace("-","").replace(" ","").toLowerCase();
+    
     console.log(tag, tagLookup[tag]);
 
     newTags.push(tag);
