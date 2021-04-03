@@ -53,9 +53,12 @@ let emojis = {
 			kinetisch: "🏁",
 			kormeling: "🏠",
 			conceptueel: "💡",
+      muurschildering: "🎨",
+      kijker: "🔭",
 	
 		monumenten: "🗽",
 			monument: "🗽",
+      museum: "💈",
 			begraafplaats: "🎚️",
 
 	bouwwerk : "🧱",
