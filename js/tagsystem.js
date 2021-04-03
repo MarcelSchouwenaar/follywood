@@ -19,6 +19,8 @@ let emojis = {
       bomen: "🌳",
   		begraafplaats: "🎚️",
 			speeltuin: "🍄",
+      natuurspeeltuin: "🐊",
+      alligator: "🐊",
 
     natuur: "🌿",
       strand: "🏖️",
@@ -68,6 +70,7 @@ let emojis = {
       boeket: "💐",
       mier: "🐜",
       miereneter: "🐜",
+      aardvarken: "🐖",
       olifanten: "🐘",
 			strandbeest: "🦂",
 			kormeling: "🏠",
@@ -79,6 +82,7 @@ let emojis = {
       walking: "🚶‍♀️",
       walvis: "🐋",
       kabel: "🔌",
+      fiets: "🚲",
     
     museum: "🏛️",
     schilderij: "🖼️",
@@ -122,14 +126,14 @@ tags.uitzicht = {
 }
 
 tags.tuin = {
-	tuinen		: ["tuin","japansetuin","arboretum","pinetum","kwekerij","begraafplaats","speeltuin"],
+	tuinen		: ["tuin","japansetuin","arboretum","pinetum","kwekerij","begraafplaats","speeltuin","natuurspeeltuin","alligator"],
 	natuur		: ["strand","bos","hei","griend","water","vijver"],
 	dieren		: ["flamingos","parkieten","bruinvissen","zeehonden","honden","zeearenden","zwanen","eenden"]
 }
 
 tags.kunst = {
 	landart		: ["landart","land-art","grot","rots","steen","kunstberg","waterval","schilderij"],
-	sculpturen	: ["figuratief","abstract","kinetisch","conceptueel","museum","vos","kabel","vogel","schedel","ei","bal","vuur","olifanten","crash","tennis","boeket","strandbeest","walvis","standing","walking","miereneter","kormeling", "kijker","muurschildering"]
+	sculpturen	: ["figuratief","abstract","kinetisch","conceptueel","museum","vos","aardvarken","kabel","vogel","schedel","ei","bal","vuur","olifanten","crash","tennis","boeket","strandbeest","walvis","standing","walking","miereneter","kormeling", "kijker","muurschildering","fiets"]
 }
 
 tags.bouwwerk = {
