@@ -2,7 +2,7 @@ let emojis = {
 	
 	uitzicht: "🗼",
 		
-		uitkijktoren: "🗼",
+		uitkijktorens: "🗼",
 			uitkijktoren: "🗼", //can't have duplicate entries
 		
     bergen: "⛰️",
@@ -47,7 +47,10 @@ let emojis = {
 			vogel: "🦅",
 			schedel: "💀",
 			ei: "🥚",
+  		bal: "🎱",
+			vuur: "🔥",
 			abstract: "📐",
+			kinetisch: "🏁",
 			kormeling: "🏠",
 			conceptueel: "💡",
 	
