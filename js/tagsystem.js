@@ -20,40 +20,42 @@ let emojis = {
   		begraafplaats: "🎚️",
 			speeltuin: "🍄",
 
-    natuur: "",
-      strand: "",
+    natuur: "🌿",
+      strand: "🏖️",
       bos: "🌲",
-      hei: "",
-      griend: "",
-      
-		
-		stenen: "🗿",
-			grot: "🕳️",
-			rots: "🗿",
-			steen: "🗿",
-
-		paden: "🛤️",
+      hei: "🌱",
+      griend: "🎋",
 			pad: "🛤️",
-		
+		  water: "💧",
+
 		dieren: "🦜",
 			flamingos: "🦩",
 			parkieten: "🦜",
+			bruinvissen: "🐬",
+			zeehonden: "🦭",
+			zeearenden: "🦅",
+			honden: "🐕",
 			zwanen: "🦢",
-		
-		water: "💧",
-			fontein: "⛲",
-			waterval: "🌊",
-			vijver: "🦢",
-	
+			eenden: "🦆",
+      
+
 	kunst : "📐",
 		
 		// "land-art": "🌍",
 			landart: "🌍",
 			land: "🌍",
+			grotto: "🕳️",
+			rots: "🗿",
+			steen: "🗿",
+			kunstberg: "🗿",
+			waterval: "🌊",  
+  
 
-		
 		sculpturen: "🧍",
 			figuratief: "🧍",
+			conceptueel: "💡",
+			abstract: "📐",
+			kinetisch: "🏁",
 			vos: "🦊",
 			vogel: "🦅",
 			schedel: "💀",
@@ -65,31 +67,28 @@ let emojis = {
       boeket: "💐",
       mier: "🐜",
       miereneter: "🐜",
-			abstract: "📐",
-			kinetisch: "🏁",
 			strandbeest: "🦂",
 			kormeling: "🏠",
-			conceptueel: "💡",
       muurschildering: "🎨",
       kijker: "🔭",
-	
-		monumenten: "🗽",
+			fontein: "⛲",
 			monument: "🗽",
-      museum: "💈",
+    
+    museum: "🏛️",
+    schilderij: "🖼️",
 
 
 	bouwwerk : "🧱",
 
-		bruggen : "🧲",
+		  bruggen : "🧲",
 			brug: "🧲",
 			eurobrug: "💶",
 	
-		tempels: "",
 			tempel: "🏛️",
 			kerk: "⛪",
 			kapel: "💒",
 
-		gebouwen : "🧱",
+		  gebouw : "🧱",
 			toren: "🛢️",
 			paviljoen: "🎪",
 			kasteel: "🏰",
@@ -98,10 +97,7 @@ let emojis = {
 			huis: "🏠",
 			architectuur: "🏢",
 			folly: "🎪",
-
-			poort: "⛩️",
-
-		mechanieken: "⚙️",
+			poort: "⛩️", 
 			molen: "⚙️",
 			radiotelescoop: "📡",
 			gradierwerk: "🧂",
@@ -113,29 +109,24 @@ let tags = {};
 tags["❤️"] = "";
 
 tags.uitzicht = {
-	uitkijktoren	: ["uitkijktoren"],
-	bergen 			  : ["berg"]
+	uitkijktorens	: ["uitkijktoren","uitkijkplatform"],
+	bergen 		: ["berg"]
 }
 
 tags.tuin = {
-	planten			  : ["tuin","kwekerij"],
-	bomen			    : ["boom","arboretum", "pinetum"],
-	stenen			  : ["grot", "rots", "steen"],
-	vogels			  : ["flamingo", "parkiet", "zwaan"],
-	water			    : ["fontein", "waterval", "vijver"]
+	tuinen		: ["tuin","japansetuin","arboretum","pinetum","kwekerij","begraafplaats","speeltuin"],
+	natuur		: ["strand","bos","hei","griend","water"],
+	dieren		: ["flamingos","parkieten","bruinvissen","zeehonden","honden","zeearenden","zwanen","eenden"]
 }
 
 tags.kunst = {
-	landart		    : ["landart","land-art"],
-	sculpturen		: ["figuratief", "vos", "vogel", "schedel", "ei", "abstract", "kormeling", "conceptueel"],
-	monumenten		: ["monument", "begraafplaats"]
+	landart		: ["landart","land-art","grotto","rots","steen","kunstberg","waterval"],
+	sculpturen	: ["figuratief","abstract","kinetisch","conceptueel","vos","vogel","schedel","ei","bal","vuur","crash","tennis","boeket","strandbeest","miereneter","kormeling", "kijker","muurschildering"]
 }
 
 tags.bouwwerk = {
-	bruggen			  : ["brug", "eurobrug"],
-	tempels			  : ["tempel","kerk","kapel"],
-	gebouwen		  : ["toren","paviljoen","kasteel","glijbaan","ruïne","huis","architectuur","folly","speeltuin","poort"],
-	mechanieken		: ["molen","radiotelescoop","strandbeest","gradierwerk","schwebebahn"]
+	bruggen		: ["brug", "eurobrug"],
+	gebouwen	: ["tempel","kerk","kapel","toren","paviljoen","kasteel","glijbaan","ruïne","huis","architectuur","folly","speeltuin","poort","molen","radiotelescoop","gradierwerk","schwebebahn"]
 }
 
 let tagLookup = invertTags();
@@ -181,19 +172,19 @@ function getIconAndTag(_tags) {
     tag = tag.replace("-","").replace(" ","").toLowerCase();
     
     newTags.push(tag);
-    newTags.concat(tagLookup[tag]);
-    
+    newTags = newTags.concat(tagLookup[tag]);
+        
     if(markerIcon == ""){
       if(emojis[tag]) markerIcon = emojis[tag];
     }
   })
   
   if(markerIcon == "") markerIcon = "🎪";
-
-  console.log(`${_tags} became ${markerIcon} - ${newTags.join(", ")}`);
+  let newTagsUnique = [... new Set(newTags)]; 
+  newTagsUnique = newTagsUnique.filter(tag => !!tag);
   
   return {
-    tags: newTags,
+    tags: newTagsUnique,
     icon: markerIcon
   };
 }
