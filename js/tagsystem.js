@@ -19,15 +19,18 @@ let emojis = {
 			arboretum: "🌳",
 			pinetum: "🌲",
 		
-		stenen: "🪨",
+		stenen: "🗿",
 			grot: "🕳️",
 			rots: "🗿",
 			steen: "🗿",
+
+		paden: "🛤️",
+			pad: "🛤️",
 		
-		vogels: "🦜",
-			flamingo: "🦩",
-			parkiet: "🦜",
-			zwaan: "🦢",
+		dieren: "🦜",
+			flamingos: "🦩",
+			parkieten: "🦜",
+			zwanen: "🦢",
 		
 		water: "💧",
 			fontein: "⛲",
