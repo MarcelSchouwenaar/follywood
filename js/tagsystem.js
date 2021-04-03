@@ -44,7 +44,7 @@ let emojis = {
 		// "land-art": "🌍",
 			landart: "🌍",
 			land: "🌍",
-			grotto: "🕳️",
+			grot: "🕳️",
 			rots: "🗿",
 			steen: "🗿",
 			kunstberg: "🗿",
@@ -126,8 +126,8 @@ tags.tuin = {
 }
 
 tags.kunst = {
-	landart		: ["landart","land-art","grotto","rots","steen","kunstberg","waterval"],
-	sculpturen	: ["figuratief","abstract","kinetisch","conceptueel","vos","vogel","schedel","ei","bal","vuur","olifanten","crash","tennis","boeket","strandbeest","walvis","standing","walking","miereneter","kormeling", "kijker","muurschildering"]
+	landart		: ["landart","land-art","grot","rots","steen","kunstberg","waterval","schilderij"],
+	sculpturen	: ["figuratief","abstract","kinetisch","conceptueel","museum","vos","vogel","schedel","ei","bal","vuur","olifanten","crash","tennis","boeket","strandbeest","walvis","standing","walking","miereneter","kormeling", "kijker","muurschildering"]
 }
 
 tags.bouwwerk = {
