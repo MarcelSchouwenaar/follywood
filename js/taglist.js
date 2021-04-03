@@ -20,7 +20,8 @@ function createTag(tag, level) {
   tagLbl.for = tag;
   tagLbl.className = "tagLbl";
 
-  tagSpan.className = "tag";
+  tagSpan.className = "tag"; 
+  tagSpan.classList.add("noselect");
   
   if(level == 1 && tag != "❤️") tagSpan.classList.add("tag-mobile");
   if(level == 2 && tag != "❤️") tagSpan.classList.add("tag-desktop");

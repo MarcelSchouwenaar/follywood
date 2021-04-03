@@ -34,6 +34,15 @@ h1{
 h2{
   font-size: 1.5em;
 }
+.noselect {
+  -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+     -khtml-user-select: none; /* Konqueror HTML */
+       -moz-user-select: none; /* Old versions of Firefox */
+        -ms-user-select: none; /* Internet Explorer/Edge */
+            user-select: none; /* Non-prefixed version, currently
+                                  supported by Chrome, Edge, Opera and Firefox */
+}
 .title{
   font-size: 6vw;
   text-align: center;
@@ -298,7 +307,9 @@ h2{
   transition: all .25s;
 }
 .tag-mobile{
-/*   display: none; */
+  display: none;
+/*   border: 3px solid red; */
+  
 }
 #filter .tag:hover{
   transform: scale(1.1);
