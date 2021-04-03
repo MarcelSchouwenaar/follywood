@@ -171,17 +171,23 @@ function getIconAndTag(_tags) {
     
     tag = tag.replace("-","").replace(" ","").toLowerCase();
     
-    newTags.push(tag);
     newTags = newTags.concat(tagLookup[tag]);
+    newTags.push(tag);
         
-    if(markerIcon == ""){
-      if(emojis[tag]) markerIcon = emojis[tag];
-    }
+    // if(markerIcon == ""){
+    if(emojis[tag]) markerIcon = emojis[tag];
+    // }
   })
   
-  if(markerIcon == "") markerIcon = "🎪";
   let newTagsUnique = [... new Set(newTags)]; 
   newTagsUnique = newTagsUnique.filter(tag => !!tag);
+  
+  newTagsUnique.forEach(tag => {
+    if(emojis[tag]) markerIcon = emojis[tag];
+  })
+  if(markerIcon == "") markerIcon = "🎪";
+
+
   
   return {
     tags: newTagsUnique,
