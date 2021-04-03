@@ -39,6 +39,7 @@ let emojis = {
 			honden: "🐕",
 			zwanen: "🦢",
 			eenden: "🦆",
+      schapen: "🐑",
       
 
 	kunst : "📐",
@@ -128,7 +129,7 @@ tags.uitzicht = {
 tags.tuin = {
 	tuinen		: ["tuin","japansetuin","arboretum","pinetum","kwekerij","begraafplaats","speeltuin","natuurspeeltuin","alligator"],
 	natuur		: ["strand","bos","hei","griend","water","vijver"],
-	dieren		: ["flamingos","parkieten","bruinvissen","zeehonden","honden","zeearenden","zwanen","eenden"]
+	dieren		: ["flamingos","parkieten","bruinvissen","zeehonden","honden","zeearenden","zwanen","eenden","schapen"]
 }
 
 tags.kunst = {
