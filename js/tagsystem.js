@@ -170,9 +170,9 @@ function getIconAndTag(_tags) {
   _tags.forEach(tag => {
     
     tag = tag.replace("-","").replace(" ","").toLowerCase();
-    
+   
+    newTags.push(tag); 
     newTags = newTags.concat(tagLookup[tag]);
-    newTags.push(tag);
         
     // if(markerIcon == ""){
     if(emojis[tag]) markerIcon = emojis[tag];
@@ -183,7 +183,7 @@ function getIconAndTag(_tags) {
   newTagsUnique = newTagsUnique.filter(tag => !!tag);
   
   newTagsUnique.forEach(tag => {
-    if(emojis[tag]) markerIcon = emojis[tag];
+    if(emojis[tag] && markerIcon == "") markerIcon = emojis[tag];
   })
   if(markerIcon == "") markerIcon = "🎪";
 
