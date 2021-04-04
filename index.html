@@ -260,15 +260,15 @@
         map.on("zoomend", filter);
         map.on("moveend", filter);
         
-        map.on("zoomend", e => {
+//         map.on("zoomend", e => {
           
-          //12 is fully zoomed in, 7 is zoomed out to NL-level
-          //standard marker-font-size is: 32px ; so 7 = 32, 12 = 42?
+//           //12 is fully zoomed in, 7 is zoomed out to NL-level
+//           //standard marker-font-size is: 32px ; so 7 = 32, 12 = 42?
          
-          let newFontSize = 32 * (map.getZoom() / 7);
-          document.querySelectorAll(".marker").forEach(el => el.style.fontSize = newFontSize + "px" );
+//           let newFontSize = 32 * (map.getZoom() / 7);
+//           document.querySelectorAll(".marker").forEach(el => el.style.fontSize = newFontSize + "px" );
           
-        });
+//         });
 
 
 
