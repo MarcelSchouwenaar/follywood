@@ -40,7 +40,8 @@ let emojis = {
 			zwanen: "🦢",
 			eenden: "🦆",
       schapen: "🐑",
-      
+      wolven: "🐺",
+      nachtzwaluwen: "🐦",
 
 	kunst : "📐",
 		
