@@ -88,6 +88,8 @@ let emojis = {
       telefoon: "☎️",
       paard: "🐎",
       mossel: "🦪",
+      blob: "🦠",
+      shelter: "⚱️",
  
     
     museum: "🏛️",
@@ -139,7 +141,7 @@ tags.tuin = {
 
 tags.kunst = {
 	landart		: ["landart","land-art","grot","rots","steen","kunstberg","waterval","schilderij"],
-	sculpturen	: ["figuratief","abstract","kinetisch","conceptueel","museum","vos","aardvarken","kabel","vogel","schedel","ei","bal","vuur","olifanten","crash","tennis","boeket","strandbeest","walvis","standing","walking","miereneter","kormeling", "kijker","muurschildering","fiets","telefoon","paard","mossel"]
+	sculpturen	: ["figuratief","abstract","kinetisch","conceptueel","museum","vos","aardvarken","kabel","vogel","schedel","ei","bal","vuur","olifanten","crash","tennis","boeket","strandbeest","walvis","standing","walking","miereneter","kormeling", "kijker","muurschildering","fiets","telefoon","paard","mossel","shelter","blob"]
 }
 
 tags.bouwwerk = {
