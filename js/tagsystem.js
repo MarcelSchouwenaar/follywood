@@ -5,6 +5,7 @@ let emojis = {
 		uitkijktorens: "🗼",
 			uitkijktoren: "🗼", //can't have duplicate entries
       uitkijkplatform: "🗼", //can't have duplicate entries
+      masker: "👺", //can't have duplicate entries
 		
     bergen: "⛰️",
 			berg: "⛰️",
