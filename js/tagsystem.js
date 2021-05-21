@@ -43,6 +43,7 @@ let emojis = {
       schapen: "🐑",
       wolven: "🐺",
       nachtzwaluwen: "🐦",
+      kippen: "🐓",
 
 	kunst : "📐",
 		
@@ -93,6 +94,9 @@ let emojis = {
       shelter: "⚱️",
       baksteen: "🧱",
       sculptuur: "🗿",  
+      schaar: "✂️",  
+      vuurtoren: "🕯️", 
+      giraffe: "🦒", 
 
 
     museum: "🏛️",
