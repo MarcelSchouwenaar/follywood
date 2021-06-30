@@ -129,7 +129,8 @@ let emojis = {
 			molen: "⚙️",
 			radiotelescoop: "📡",
 			gradierwerk: "🧂",
-			schwebebahn: "🚟"
+			schwebebahn: "🚟",
+  	  bushalte: "🚏"
 };
 
 let tags = {};
@@ -154,7 +155,7 @@ tags.kunst = {
 
 tags.bouwwerk = {
 	bruggen		: ["brug", "eurobrug"],
-	gebouwen	: ["tempel","kerk","kapel","toren","paviljoen","kasteel","glijbaan","ruïne","huis","architectuur","constructie","muur","folly","speeltuin","poort","molen","radiotelescoop","gradierwerk","schwebebahn"]
+	gebouwen	: ["tempel","kerk","kapel","toren","paviljoen","kasteel","glijbaan","ruïne","huis","architectuur","constructie","muur","folly","speeltuin","poort","molen","radiotelescoop","gradierwerk","schwebebahn","bushalte"]
 }
 
 let tagLookup = invertTags();
