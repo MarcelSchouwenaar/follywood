@@ -38,10 +38,10 @@ function setState(state) {
   
   }
   
-  gtag('event', "pageView",  {
-      'event_category' : 'navigation',
-      'event_label' : new URL(window.location)
-    });
+//   gtag('event', "pageView",  {
+//       'event_category' : 'navigation',
+//       'event_label' : new URL(window.location)
+//     });
        
        
        
