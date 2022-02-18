@@ -119,7 +119,7 @@ let emojis = {
 			eurobrug: "💶",
 	
 			tempel: "🏛️",
-			kerk: "⛪",
+			kerk: "💒",
 			kapel: "💒",
 
 		  gebouw : "🧱",
