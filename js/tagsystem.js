@@ -44,6 +44,7 @@ let emojis = {
       wolven: "🐺",
       nachtzwaluwen: "🐦",
       kippen: "🐓",
+      motocross:"🏍️",
 
 	kunst : "📐",
 		
