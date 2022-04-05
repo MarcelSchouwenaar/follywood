@@ -154,7 +154,7 @@ tags.uitzicht = {
 tags.tuin = {
 	tuinen		: ["tuin","japansetuin","arboretum","pinetum","kwekerij","begraafplaats","speeltuin","natuurspeeltuin","alligator"],
 	natuur		: ["strand","bos","hei","griend","water","vijver","pad"],
-	dieren		: ["flamingos","parkieten","bruinvissen","zeehonden","honden","zeearenden","zwanen","eenden","schapen","wolven","nachtzwaluwen","kippen"]
+	dieren		: ["flamingos","parkieten","bruinvissen","zeehonden","honden","zeearenden","zwanen","eenden","schapen","wolven","nachtzwaluwen","kippen","motocross"]
 }
 
 tags.kunst = {
