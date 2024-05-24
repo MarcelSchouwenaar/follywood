@@ -58,7 +58,8 @@ async function processLocations(_locations) {
     if (!_location.properties.gx_media_links){
       _location.properties.gx_media_links = ["https://cdn.glitch.com/35c0f702-4b7f-4512-89ca-8f32ca8189c1%2Fplaceholder.svg?v=1616877460566"];
     } else {
-      _location.properties.gx_media_links = _location.properties.gx_media_links.split(" ");
+      let _images = _location.properties.gx_media_links.split(" ");
+      _location.properties.gx_media_links = _images.map(img => `https://follymaps.glitch.me/proxy?url=${img}`);
     }
    
     let locationIconAndTag             = getIconAndTag(_location.properties.tags);
